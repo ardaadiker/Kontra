@@ -52,10 +52,10 @@ export const ready: Promise<void> = (async () => {
   const state = { v: from };
   await new Promise<void>((resolve) => {
     const tl = gsap.timeline({ onComplete: resolve });
-    tl.from(letters, { yPercent: 110, stagger: 0.06, duration: 1, ease: 'expo.out' })
+    tl.from(letters, { yPercent: 170, stagger: 0.06, duration: 1, ease: 'expo.out' })
       .to(state, { v: to, duration: 1.2, ease: 'power2.inOut', onUpdate: () => (num.textContent = String(Math.round(state.v))) }, 0.15)
       .to(bar, { scaleX: 1, duration: 1.2, ease: 'power2.inOut' }, 0.15)
-      .to(letters, { yPercent: -110, stagger: 0.04, duration: 0.7, ease: 'expo.in' }, '+=0.15')
+      .to(letters, { yPercent: -170, stagger: 0.04, duration: 0.7, ease: 'expo.in' }, '+=0.15')
       .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut' }, '-=0.35');
   });
   try {
@@ -75,7 +75,7 @@ export function splitLines(el: HTMLElement, vars: gsap.TweenVars = {}, trigger: 
     autoSplit: true,
     onSplit(self) {
       return gsap.from(self.lines, {
-        yPercent: 105,
+        yPercent: 170,
         stagger: 0.09,
         duration: 1.25,
         ...vars,

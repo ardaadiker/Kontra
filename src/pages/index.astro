@@ -653,8 +653,8 @@ const countries = ['Brezilya', 'İtalya', 'İspanya', 'Suriye', 'Fas', 'Fransa']
   }
   .statement__line {
     display: block;
-    overflow: hidden;
-    padding-bottom: 0.04em;
+    /* overflow yerine geniş clip-path: D'nin kavisi ve eğik z'nin tepesi kesilmesin */
+    clip-path: inset(-0.34em -0.3em -0.38em -0.3em);
   }
   .statement__line span {
     display: block;

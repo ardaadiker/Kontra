@@ -1254,10 +1254,18 @@ html.no-loader .loader {
   opacity: 1;
   clip-path: inset(0 0 100% 0);
 }
-.split-line {
-  overflow: clip;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+/* Metin maskeleri. Josefin'in sıkı satır aralığında harf uçları (f'nin tepesi, ş/ç çengeli,
+   ğ/İ işaretleri, eğik harfler) satır kutusundan taşar. overflow ile kırpılırsa bu uçlar kesilir;
+   bunun yerine kutudan geniş bir clip-path kullanılır: yerleşim değişmez, harfler kesilmez.
+   Alttan gelen satırlar bu payı aşacak kadar aşağıdan başlar (yPercent 170). */
+.split-line-mask,
+.sa-mask {
+  overflow: visible !important;
+  clip-path: inset(-0.34em -0.25em -0.38em -0.25em);
+}
+.loader__word {
+  overflow: visible;
+  clip-path: inset(-0.3em -0.2em -0.34em -0.2em);
 }
 
 /* ------------------------------------------------------------------ view transitions */

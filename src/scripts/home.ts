@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, SplitText, lenis, reduced, ready } from './core';
+import { gsap, ScrollTrigger, SplitText, lenis, reduced, ready, splitLines } from './core';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends HTMLElement = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
@@ -46,12 +46,12 @@ function startSlogans() {
   const splits = slogans.map((s) => ({
     el: s,
     ad: SplitText.create($('.slogan__ad .strike', s)!, { type: 'words', wordsClass: 'sw' }),
-    answer: SplitText.create($('.slogan__answer', s)!, { type: 'words', mask: 'words' }),
+    answer: SplitText.create($('.slogan__answer', s)!, { type: 'words', mask: 'words', wordsClass: 'sa' }),
     strike: $('.slogan__ad .strike', s)!,
   }));
   splits.forEach(({ el, strike, answer }) => {
     gsap.set(strike, { '--s': 0 });
-    gsap.set(answer.words, { yPercent: 110 });
+    gsap.set(answer.words, { yPercent: 170 });
     el.style.visibility = 'hidden';
   });
 
@@ -65,9 +65,9 @@ function startSlogans() {
       .to(strike, { color: '#a3a3a3', duration: 0.5, ease: 'power2.out' }, '-=0.2')
       .to(answer.words, { yPercent: 0, stagger: 0.07, duration: 0.9, ease: 'expo.out' }, '-=0.25')
       .to({}, { duration: 2.3 })
-      .to([ad.words, answer.words], { yPercent: -110, opacity: 0, stagger: 0.02, duration: 0.55, ease: 'expo.in' })
+      .to([ad.words, answer.words], { yPercent: -170, opacity: 0, stagger: 0.02, duration: 0.55, ease: 'expo.in' })
       .set(el, { visibility: 'hidden' })
-      .set(answer.words, { yPercent: 110, opacity: 1 });
+      .set(answer.words, { yPercent: 170, opacity: 1 });
     master.add(t);
   });
   // ekran dışındayken durdur
@@ -124,7 +124,7 @@ ready.then(() => {
     const ad = $('.statement__ad', st)!;
     const small = $('.statement__small', st)!;
     const lines = $$('.statement__line span', st);
-    gsap.set(lines, { yPercent: 150 });
+    gsap.set(lines, { yPercent: 175 });
     gsap.set(small, { opacity: 0, y: 20 });
     const tl = gsap.timeline({ scrollTrigger: { trigger: st, start: 'top top', end: 'bottom bottom', scrub: 0.8 } });
     tl.fromTo(ad, { scale: 1.08 }, { scale: 1, duration: 0.3, ease: 'none' }, 0)
@@ -180,16 +180,8 @@ ready.then(() => {
     const sp = Number(col.dataset.speed) || 10;
     gsap.fromTo(col, { yPercent: -sp }, { yPercent: sp, ease: 'none', scrollTrigger: { trigger: '.gcols', start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  const center = $('.gcols__center h2');
-  if (center) {
-    SplitText.create(center, {
-      type: 'lines',
-      mask: 'lines',
-      autoSplit: true,
-      onSplit: (self) =>
-        gsap.from(self.lines, { yPercent: 105, stagger: 0.12, duration: 1.3, scrollTrigger: { trigger: center, start: 'top 75%', once: true } }),
-    });
-  }
+  const center = $<HTMLElement>('.gcols__center h2');
+  if (center) splitLines(center, { stagger: 0.12, duration: 1.3 }, { start: 'top 75%' });
 });
 
 /* ------------------------------------------------------------------ "herkes için yapacak bir iş var" */
