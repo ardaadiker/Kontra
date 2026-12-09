@@ -38,11 +38,20 @@ npm run build
 
 Yayına hazır site `dist/` klasörüne çıkar. `npm run preview` ile kontrol edilebilir.
 
+`dist/` içindeki `index.html` dosyaya çift tıklanarak açılmaz: site bir sunucudan yayınlanmak için yazıldı, tarayıcı dosyadan açılan sayfada yazı tiplerini, stilleri ve betikleri yüklemez. Sunucusuz göstermek (ör. zip olarak göndermek) için:
+
+```bash
+npm run build:offline
+```
+
+`dist-offline/` klasörü çıkar; içindeki `index.html` çift tıklanınca tüm site animasyonlarıyla çalışır. Bu kopya herhangi bir sunucuya da olduğu gibi yüklenebilir.
+
 ## Klasörler
 
 ```
 data/raw/            WordPress'ten alınan ham içerik (yazılar, sayfalar): asıl kaynak
 scripts/import-wp.mjs içeriği temizleyip src/data/*.json ve public/media/ üretir
+scripts/offline.mjs  dist/'ten çift tıklayınca açılan dist-offline/ kopyasını üretir
 src/data/            sitenin okuduğu JSON (çalışmalar, dönemler, videolar)
 src/pages/           sayfalar: ana sayfa, nedir, çalışmalar, dönemler, video, galeri, 404
 src/components/      başlık, alt bilgi, çalışma kartı

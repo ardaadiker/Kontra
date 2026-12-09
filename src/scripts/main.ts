@@ -2,6 +2,8 @@ import { gsap, ScrollTrigger, SplitText, lenis, reduced, finePointer, ready, spl
 import { initLightbox } from './lightbox';
 
 const root = document.documentElement;
+// head'deki güvenlik ağına "betikler çalışıyor" sinyali
+(window as unknown as { __kontra: boolean }).__kontra = true;
 
 /* ---------------------------------------------------------------- header: kaydırma yönüne göre gizle */
 const header = document.querySelector<HTMLElement>('.site-header');

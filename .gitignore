@@ -3,3 +3,4 @@ dist/
 .astro/
 data/cache/
 .DS_Store
+dist-offline/

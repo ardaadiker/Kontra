@@ -49,6 +49,13 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL(url('/media/20
           seen = sessionStorage.getItem('kontra-intro') === '1';
         } catch (e) {}
         if (!loader || seen || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-loader');
+        // güvenlik ağı: betikler yüklenemezse (ağ hatası, engelleyici) içerik gizli kalmasın
+        setTimeout(function () {
+          if (!window.__kontra) {
+            d.classList.remove('js');
+            d.classList.add('no-loader');
+          }
+        }, 4000);
       })();
     </script>
   </head>
