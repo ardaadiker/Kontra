@@ -1,0 +1,205 @@
+---
+import Base from '../layouts/Base.astro';
+import { allVideos, years, url, duration, totals } from '../lib/data';
+const yearsWithVideo = years.filter((y) => y.videos > 0);
+---
+
+<Base title="video" description={`Kontra dersinde üretilen ${totals.videos} antireklam spotu ve video. Genellikle bir dakikadan kısa sosyal spotlar.`}>
+  <div class="night vpage" data-dark>
+    <section class="page-head">
+      <div class="wrap page-head__row">
+        <h1 class="t-giant" data-split="now">video</h1>
+        <p class="page-head__lead" data-reveal="up">
+          Televizyon ve internet için üretilmiş, çoğu bir dakikadan kısa <strong data-vcount>{allVideos.length}</strong> spot. İzlemek için tıklayın; ok tuşlarıyla bir sonrakine geçebilirsiniz.
+        </p>
+      </div>
+    </section>
+
+    <section class="vlist">
+      <div class="wrap">
+        <div class="chips vfilter" role="group" aria-label="döneme göre süz" data-reveal="up">
+          <button type="button" class="chip" data-vyear="" aria-pressed="true">hepsi</button>
+          {
+            yearsWithVideo.map((y) => (
+              <button type="button" class="chip" data-vyear={y.year} aria-pressed="false">
+                {y.year}
+                <sup>{y.videos}</sup>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="vgrid" data-lb-group>
+          {
+            allVideos.map((v) => (
+              <button
+                type="button"
+                class="vcard"
+                data-year={v.work.year}
+                data-lb="video"
+                data-provider={v.provider}
+                data-id={v.id}
+                data-ratio={v.ratio}
+                data-caption={v.label}
+                data-href={url(`/calismalar/${v.work.slug}/`)}
+                data-work={v.work.title}
+                data-cursor="izle"
+              >
+                <span class="vcard__media media bw">
+                  {v.thumb ? (
+                    <img src={url(v.thumb.thumb)} width="640" height={Math.round((640 / v.thumb.w) * v.thumb.h)} alt="" loading="lazy" style={`background:${v.thumb.color}`} />
+                  ) : (
+                    <span class="vcard__noimg">{v.label}</span>
+                  )}
+                  {v.duration > 0 && <span class="vcard__dur">{duration(v.duration)}</span>}
+                  <span class="card__play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </span>
+                <span class="vcard__meta">
+                  <span class="vcard__title">{v.label}</span>
+                  <span class="vcard__sub">
+                    {v.work.year}
+                    {v.label !== v.work.title ? `, ${v.work.title}` : ''}
+                  </span>
+                </span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  .vpage {
+    padding-bottom: clamp(96px, 12vw, 180px);
+  }
+  .vpage .page-head__lead {
+    color: #bdbdbd;
+  }
+  .vlist {
+    padding: 0 var(--gutter);
+  }
+  .vfilter {
+    padding-block: 20px 28px;
+    border-top: 1px solid #fff;
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .vpage .chip {
+    border-color: var(--night-line);
+  }
+  .vpage .chip:hover {
+    border-color: #fff;
+  }
+  .vgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: clamp(32px, 3vw, 48px) clamp(16px, 1.8vw, 28px);
+  }
+  .vcard {
+    display: grid;
+    gap: 12px;
+    text-align: left;
+    align-content: start;
+  }
+  .vcard[hidden] {
+    display: none;
+  }
+  .vcard__media {
+    aspect-ratio: 16 / 10;
+    border-radius: 2px;
+    background: var(--night-2);
+  }
+  .vcard__media img {
+    position: absolute;
+    inset: 0;
+    opacity: 0.85;
+    transition: transform 1.2s var(--ease-out), opacity 0.5s;
+  }
+  .vcard:hover .vcard__media img {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  .vcard:hover .card__play {
+    transform: scale(1.12);
+    background: var(--red);
+    color: #fff;
+  }
+  .vcard__noimg {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 100;
+    line-height: 1.05;
+    color: #bbb;
+  }
+  .vcard__dur {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    font-size: 14px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .vcard__meta {
+    display: grid;
+    gap: 2px;
+  }
+  .vcard__title {
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.25;
+  }
+  .vcard__sub {
+    font-size: 15px;
+    color: #8f8f8f;
+  }
+</style>
+
+<script>
+  import { gsap, Flip, ScrollTrigger, reduced, ready } from '../scripts/core';
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-vyear]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.vcard')];
+  const count = document.querySelector('[data-vcount]');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const y = b.dataset.vyear || '';
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const st = reduced ? null : Flip.getState(cards.filter((c) => !c.hidden));
+      let n = 0;
+      cards.forEach((c) => {
+        c.hidden = !!y && c.dataset.year !== y;
+        if (!c.hidden) n++;
+      });
+      if (count) count.textContent = String(n);
+      if (st)
+        Flip.from(st, {
+          duration: 0.7,
+          ease: 'expo.inOut',
+          absolute: true,
+          onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.02 }),
+          onLeave: (els) => gsap.to(els, { opacity: 0, duration: 0.3 }),
+          onComplete: () => ScrollTrigger.refresh(),
+        });
+    }),
+  );
+  ready.then(() => {
+    if (reduced) return;
+    ScrollTrigger.batch(cards, {
+      start: 'top 94%',
+      once: true,
+      onEnter: (els) => gsap.from(els, { opacity: 0, y: 50, stagger: 0.06, duration: 1.1, clearProps: 'opacity,transform' }),
+    });
+  });
+</script>

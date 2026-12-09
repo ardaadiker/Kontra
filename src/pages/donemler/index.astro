@@ -1,0 +1,153 @@
+---
+import Base from '../../layouts/Base.astro';
+import { years, url, totals } from '../../lib/data';
+---
+
+<Base title="dönemler" description={`Kontra dersinin ${totals.first}–${totals.last} arasındaki ${totals.periods} dönemi ve her dönemde üretilen çalışmalar.`}>
+  <section class="page-head">
+    <div class="wrap page-head__row page-head__row--stack">
+      <h1 class="t-giant" style="--chars:8" data-split="now">dönemler</h1>
+      <p class="page-head__lead" data-reveal="up">Her yıl yeni bir sınıf, yeni sorunlar ve yeni kontralar. Bir döneme tıklayarak o yılın bütün çalışmalarını görebilirsiniz.</p>
+    </div>
+  </section>
+
+  <section class="ylist" data-ylist>
+    <div class="wrap">
+      <ul class="ylist__rows">
+        {
+          years.map((y) => (
+            <li>
+              <a class="yrow" href={url(`/donemler/${y.year}/`)} data-cover={y.cover ? url(y.cover.thumb) : ''} data-reveal="up">
+                <span class="yrow__year">{y.year}</span>
+                <span class="yrow__titles">{y.titles.slice(0, 4).join(', ')}{y.count > 4 ? '…' : ''}</span>
+                <span class="yrow__count">
+                  <strong>{y.count}</strong> çalışma
+                  {y.videos > 0 && (
+                    <>
+                      <br />
+                      {y.videos} video
+                    </>
+                  )}
+                </span>
+                <span class="yrow__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="hover-img hover-img--year" aria-hidden="true"><img alt="" /></div>
+  </section>
+</Base>
+
+<style is:global>
+  .ylist {
+    padding: 0 var(--gutter) clamp(96px, 12vw, 180px);
+  }
+  .ylist__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .yrow {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2fr) 48px;
+    align-items: center;
+    gap: 24px;
+    padding: clamp(18px, 2vw, 28px) 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    isolation: isolate;
+    transition: color 0.4s var(--ease), padding 0.5s var(--ease);
+  }
+  .yrow::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--gutter) * -1);
+    background: var(--ink);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.55s var(--ease);
+    z-index: -1;
+  }
+  .yrow:hover {
+    color: #fff;
+  }
+  .yrow:hover::before {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  .yrow__year {
+    font-size: clamp(64px, 10vw, 168px);
+    font-weight: 100;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.6s var(--ease);
+  }
+  .yrow:hover .yrow__year {
+    transform: translateX(16px);
+  }
+  .yrow__titles {
+    font-size: 16px;
+    color: var(--mute);
+    line-height: 1.5;
+  }
+  .yrow__count {
+    font-size: 16px;
+    color: var(--mute);
+  }
+  .yrow__count strong {
+    font-weight: 400;
+    color: inherit;
+  }
+  .yrow:hover .yrow__count,
+  .yrow:hover .yrow__titles {
+    color: #bdbdbd;
+  }
+  .yrow__arrow {
+    font-size: 26px;
+    text-align: right;
+    transition: transform 0.5s var(--ease), color 0.3s;
+  }
+  .yrow:hover .yrow__arrow {
+    transform: rotate(-45deg);
+    color: var(--red);
+  }
+  @media (max-width: 760px) {
+    .yrow {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .yrow__titles,
+    .yrow__arrow {
+      display: none;
+    }
+  }
+  .hover-img--year {
+    width: 340px;
+  }
+</style>
+
+<script>
+  import { gsap, reduced } from '../../scripts/core';
+  const hover = document.querySelector<HTMLElement>('.hover-img')!;
+  const img = hover.querySelector('img')!;
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
+    const xTo = gsap.quickTo(hover, 'x', { duration: 0.6, ease: 'power3' });
+    const yTo = gsap.quickTo(hover, 'y', { duration: 0.6, ease: 'power3' });
+    document.addEventListener('pointermove', (e) => {
+      xTo(e.clientX - 170);
+      yTo(e.clientY - 128);
+    });
+    document.querySelectorAll<HTMLElement>('.yrow').forEach((row) => {
+      row.addEventListener('pointerenter', () => {
+        const src = row.dataset.cover;
+        if (!src) return;
+        img.src = src;
+        gsap.to(hover, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3' });
+      });
+      row.addEventListener('pointerleave', () => gsap.to(hover, { opacity: 0, scale: 0.85, duration: 0.3 }));
+    });
+  }
+</script>

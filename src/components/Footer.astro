@@ -1,0 +1,52 @@
+---
+import { url, years, totals } from '../lib/data';
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="footer-stone" href="https://ethemozguven.com" target="_blank" rel="noopener" aria-label="ethem özgüven web sitesi" data-parallax="18" style="pointer-events:auto" data-cursor="ethem özgüven">
+      <img src={url('/img/stone.webp')} width="700" height="457" alt="" loading="lazy" />
+    </a>
+    <p class="footer-statement" data-split>
+      tüm hakları <span class="strike is-pending">saklıdır</span> kamuya aittir.
+    </p>
+
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h3>kontra</h3>
+        <p>
+          İstanbul Bilgi Üniversitesi TVJ 291–292 “Kontra: Social Spots for Television” dersinde {totals.first}’den bu yana üretilen antireklam spotları, afişler ve
+          kampanyalar.
+        </p>
+        <p>Spotların ve kampanyaların tüm hakları karşılıksız olarak kamuya devredilmiştir.</p>
+      </div>
+      <div>
+        <h3>site</h3>
+        <ul>
+          <li><a class="hlink" href={url('/nedir/')}>nedir?</a></li>
+          <li><a class="hlink" href={url('/calismalar/')}>çalışmalar</a></li>
+          <li><a class="hlink" href={url('/video/')}>video</a></li>
+          <li><a class="hlink" href={url('/galeri/')}>galeri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>dönemler</h3>
+        <ul style="grid-template-columns:repeat(2,max-content);column-gap:28px">
+          {years.map((y) => <li><a class="hlink" href={url(`/donemler/${y.year}/`)}>{y.year}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>bağlantılar</h3>
+        <ul>
+          <li><a class="hlink" href="https://ethemozguven.com" target="_blank" rel="noopener">ethem özgüven ↗</a></li>
+          <li><a class="hlink" href="https://www.bilgi.edu.tr" target="_blank" rel="noopener">bilgi üniversitesi ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>kontra {totals.first}–{totals.last}</span>
+      <button class="to-top hlink" type="button" data-top>başa dön ↑</button>
+    </div>
+  </div>
+</footer>

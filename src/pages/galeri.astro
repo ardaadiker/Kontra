@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import { allImages, years, url, totals } from '../lib/data';
+const yearsWithImages = years.filter((y) => allImages.some((i) => i.work.year === y.year));
+---
+
+<Base title="galeri" description={`Kontra çalışmalarından ${totals.images} afiş, fotoğraf ve kampanya görseli.`}>
+  <section class="page-head">
+    <div class="wrap page-head__row">
+      <h1 class="t-giant" data-split="now">galeri</h1>
+      <p class="page-head__lead" data-reveal="up">
+        Afişler, billboard tasarımları, kampanya ve atölye fotoğrafları: <strong data-gcount>{allImages.length}</strong> görsel. Büyütmek için tıklayın.
+      </p>
+    </div>
+  </section>
+
+  <section class="gpage">
+    <div class="wrap">
+      <div class="chips gfilter" role="group" aria-label="döneme göre süz" data-reveal="up">
+        <button type="button" class="chip" data-gyear="" aria-pressed="true">hepsi</button>
+        {
+          yearsWithImages.map((y) => (
+            <button type="button" class="chip" data-gyear={y.year} aria-pressed="false">
+              {y.year}
+            </button>
+          ))
+        }
+      </div>
+      <div class="masonry" data-lb-group>
+        {
+          allImages.map((img) => (
+            <a
+              class="mitem"
+              href={url(img.src)}
+              data-year={img.work.year}
+              data-lb="image"
+              data-src={url(img.src)}
+              data-w={img.w}
+              data-h={img.h}
+              data-caption={img.caption || img.work.title}
+              data-href={url(`/calismalar/${img.work.slug}/`)}
+              data-work={img.work.title}
+              data-cursor="büyüt"
+            >
+              <span class="mitem__media media bw" style={`aspect-ratio:${img.w}/${img.h}`}>
+                <img src={url(img.thumb)} width="720" height={Math.round((720 / img.w) * img.h)} alt={img.alt || img.work.title} loading="lazy" decoding="async" style={`background:${img.color}`} />
+              </span>
+              <span class="mitem__cap">
+                <span>{img.work.title}</span>
+                <span class="mute">{img.work.year}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .gpage {
+    padding: 0 var(--gutter) clamp(96px, 12vw, 180px);
+  }
+  .gfilter {
+    padding-block: 20px 28px;
+    border-top: 1px solid var(--ink);
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .masonry {
+    columns: 4 260px;
+    column-gap: clamp(12px, 1.4vw, 24px);
+  }
+  .mitem {
+    display: block;
+    break-inside: avoid;
+    margin-bottom: clamp(12px, 1.4vw, 24px);
+  }
+  .mitem[hidden] {
+    display: none;
+  }
+  .mitem__media {
+    display: block;
+    border-radius: 2px;
+  }
+  .mitem__media img {
+    transition: transform 1.2s var(--ease-out), filter 0.8s var(--ease);
+  }
+  .mitem:hover .mitem__media img {
+    transform: scale(1.05);
+  }
+  .mitem__cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+    padding-top: 8px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.4s, transform 0.5s var(--ease);
+  }
+  .mitem:hover .mitem__cap,
+  .mitem:focus-visible .mitem__cap {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: none) {
+    .mitem__cap {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, reduced, ready } from '../scripts/core';
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-gyear]')];
+  const items = [...document.querySelectorAll<HTMLElement>('.mitem')];
+  const count = document.querySelector('[data-gcount]');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const y = b.dataset.gyear || '';
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let n = 0;
+      items.forEach((el) => {
+        el.hidden = !!y && el.dataset.year !== y;
+        if (!el.hidden) n++;
+      });
+      if (count) count.textContent = String(n);
+      if (!reduced) gsap.fromTo(items.filter((i) => !i.hidden).slice(0, 16), { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: 0.04, duration: 0.9 });
+      ScrollTrigger.refresh();
+    }),
+  );
+  ready.then(() => {
+    if (reduced) return;
+    ScrollTrigger.batch(items, {
+      start: 'top 95%',
+      once: true,
+      onEnter: (els) => gsap.from(els, { opacity: 0, y: 60, stagger: 0.05, duration: 1.2, clearProps: 'opacity,transform' }),
+    });
+  });
+</script>

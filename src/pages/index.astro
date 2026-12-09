@@ -1,0 +1,1146 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, hero, years, totals, allVideos, allImages, duration } from '../lib/data';
+
+// reklamın söylediği -> kontranın cevabı (metinler sitenin "nedir?" yazısından)
+const pairs: [string, string][] = [
+  ['sürekli daha fazla iste!', 'belki de daha az istemeliyiz.'],
+  ['ne istiyorsan al, tüket.', 'tüketimi azalt, paylaş.'],
+  ['kirlenmek güzeldir!', 'belki de kirlenmek güzel değildir.'],
+  ['sen özelsin, farklısın.', 'tüketim kültürü bizi aynılaştırıyor.'],
+  ['en güzeli, en güçlüsü, en büyüğü.', 'arkalarda kalanlar, mağdurlar.'],
+  ['kullanmazsan aptalsın.', 'dayanışma, paylaşma, örgütlenme.'],
+];
+const adWords = ['ne istiyorsan al', 'tüket', 'sürekli daha fazla iste', 'kirlenmek güzeldir', 'sen özelsin', 'kullanmazsan aptalsın', 'performans', 'verimlilik', 'başarı'];
+const kontraWords = ['daha az iste', 'paylaş', 'dayanışma', 'örgütlenme', 'barış', 'hakça paylaşım', 'ekolojik denge', 'mağdurun sesi'];
+
+// her dönemden bir spot: kapaklı ve kısa olanlar öne
+const featured = (() => {
+  const pool = allVideos.filter((v) => v.thumb).sort((a, b) => (a.duration && a.duration < 240 ? 0 : 1) - (b.duration && b.duration < 240 ? 0 : 1));
+  const picked: typeof allVideos = [];
+  const seenYears = new Set<number>();
+  for (const v of pool) {
+    if (seenYears.has(v.work.year) || picked.length === 9) continue;
+    seenYears.add(v.work.year);
+    picked.push(v);
+  }
+  for (const v of pool) if (picked.length < 9 && !picked.includes(v)) picked.push(v);
+  // büyük kart 2x2 yer kaplar: 3 sütunlu ızgarada boşluk kalmasın (3, 6, 9 ...)
+  return picked.slice(0, Math.max(3, picked.length - (picked.length % 3))).sort((a, b) => b.work.year - a.work.year);
+})();
+
+// galeri sütunları: her çalışmadan bir görsel
+const galleryPick = (() => {
+  const seen = new Set<string>();
+  return allImages.filter((i) => {
+    const r = i.w / i.h;
+    if (i.w < 700 || r < 0.55 || r > 2 || seen.has(i.work.slug)) return false;
+    seen.add(i.work.slug);
+    return true;
+  });
+})().slice(0, 20);
+const columns = [0, 1, 2, 3].map((c) => galleryPick.filter((_, i) => i % 4 === c));
+
+const tasks = ['sorunu araştırmak', 'tanımlamak', 'metni oluşturmak', 'senaryo yazmak', 'iletişimleri sağlamak', 'fotoğrafları çekmek', 'basmak', 'web sayfasını yapmak'];
+const countries = ['Brezilya', 'İtalya', 'İspanya', 'Suriye', 'Fas', 'Fransa'];
+---
+
+<Base loader bodyClass="home">
+  <!-- ============================================================ hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <p class="hero__kicker" data-hero-in>
+        İstanbul Bilgi Üniversitesi<br />TVJ 291–292 Kontra dersi
+      </p>
+      <div class="slogans" data-hero-in aria-label="reklam sloganları ve kontra cevapları">
+        {
+          pairs.map(([ad, answer], i) => (
+            <p class="slogan" data-i={i} aria-hidden={i > 0 ? 'true' : undefined}>
+              <span class="slogan__ad">
+                <span class="strike">{ad}</span>
+              </span>
+              <span class="slogan__answer">{answer}</span>
+            </p>
+          ))
+        }
+      </div>
+      <p class="hero__lead" data-hero-in>
+        Öğrencilerin {totals.first}’den bu yana ürettiği antireklam spotları, afişleri ve kampanyaları. Tüketimi değil paylaşmayı, en güçlüyü değil arkada kalanı anlatan{' '}
+        {totals.works} çalışma.
+      </p>
+      <div class="hero__cta" data-hero-in>
+        <a class="btn btn--solid" href={url('/calismalar/')} data-magnetic="0.25">
+          çalışmalar
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a class="btn" href={url('/nedir/')} data-magnetic="0.25">kontra nedir?</a>
+      </div>
+    </div>
+
+    <figure class="hero__media media">
+      <img
+        src={url(hero.david.src)}
+        width={hero.david.w}
+        height={hero.david.h}
+        alt="Maskeli Davut heykeli kabartması, gri bir duvar üzerinde"
+        fetchpriority="high"
+        style={`background:${hero.david.color}`}
+      />
+    </figure>
+
+    <h1 class="hero__word" id="hero-title" aria-label="kontra">
+      <span class="hero__k" aria-hidden="true"><span class="hero__k-in">k</span></span>{
+        'kontra'.split('').map((c) => (
+          <span class="hero__ch" aria-hidden="true">
+            {c}
+          </span>
+        ))
+      }
+    </h1>
+    <a href="#nedir" class="hero__scroll" aria-label="aşağı kaydır">
+      <span>kaydır</span><i></i>
+    </a>
+  </section>
+
+  <!-- ============================================================ marquee -->
+  <section class="marquee" aria-label="reklam sloganları">
+    <div class="marquee__row" data-dir="-1">
+      <div class="marquee__track">
+        {
+          [0, 1].map(() => (
+            <div class="marquee__set">
+              {adWords.map((w) => (
+                <span class="marquee__item">
+                  <span class="strike">{w}</span>
+                  <span class="marquee__k">k</span>
+                </span>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="marquee__row marquee__row--answer" data-dir="1">
+      <div class="marquee__track">
+        {
+          [0, 1].map(() => (
+            <div class="marquee__set">
+              {kontraWords.map((w) => (
+                <span class="marquee__item">
+                  {w}
+                  <span class="marquee__dot" />
+                </span>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ nedir -->
+  <section class="manifesto night" id="nedir">
+    <div class="manifesto__bg media" aria-hidden="true">
+      <img src={url(hero.forest.src)} width={hero.forest.w} height={hero.forest.h} alt="" loading="lazy" data-parallax="10" />
+    </div>
+    <div class="wrap manifesto__inner">
+      <h2 class="manifesto__label">nedir?</h2>
+      <p class="manifesto__text" data-scrub>
+        Reklamlar hep aynı cümlelerle özellikle çocuğun ama aslında bireyin ve tüm toplumun şekillenmesinde, belleğin; kültürel ve toplumsal belleğin oluşumunda, tarihin ve
+        ahlakın yeniden yaratımında ve yazılımında azımsanmayacak bir rol oynuyor. Çok basit olarak şunu söylüyor reklamlar:
+      </p>
+      <ul class="manifesto__ads" aria-label="reklamların söyledikleri">
+        <li><span class="strike is-pending">Ne istiyorsan al, tüket,</span></li>
+        <li><span class="strike is-pending">kişisel hazların dışında hiç bir şey önemli değildir.</span></li>
+        <li><span class="strike is-pending">Almak istediğin şeyi almak için her yolu kullanabilirsin.</span></li>
+        <li><span class="strike is-pending">Kullanmazsan bu aptallıktır. Kullanmazsan aptalsın.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ pinned statement -->
+  <section class="statement" aria-label="daha az istemeliyiz">
+    <div class="statement__pin">
+      <p class="statement__ad"><span class="strike is-pending" data-statement-strike>Sürekli daha fazla iste!</span></p>
+      <p class="statement__answer">
+        <span class="statement__small">belki de</span>
+        <span class="statement__line"><span>Daha</span></span>
+        <span class="statement__line statement__line--az"><span>az</span></span>
+        <span class="statement__line"><span>istemeliyiz!</span></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ definition -->
+  <section class="band define">
+    <div class="wrap define__grid">
+      <div>
+        <p class="t-lead define__text" data-split>
+          Özellikle kitle iletişim araçlarını kullanarak insanları etkilemeyi hedefleyen afişler, logolar, web sayfaları, radyo spotları ve genellikle bir dakikadan kısa{' '}
+          <em>antireklam</em> spotlarına bizim verdiğimiz ad <strong class="define__kontra">kontra</strong>.
+        </p>
+        <p class="define__sub" data-reveal="up">
+          Bu çalışmalar tüketimi azaltmayı, paylaşmayı öneriyor. En güzel olmayanı, en güçlü olmayanı, en büyük olmayanı, aksine arkalarda kalanları, mağduru özne edinen
+          kampanyalar, spotlar ve tasarımlar bunlar.
+        </p>
+        <a class="ulink define__more" href={url('/nedir/')} data-reveal="up">yazının tamamı →</a>
+      </div>
+      <dl class="figures">
+        <div data-reveal="up"><dt>çalışma</dt><dd data-count-to={totals.works}>{totals.works}</dd></div>
+        <div data-reveal="up"><dt>spot ve video</dt><dd data-count-to={totals.videos}>{totals.videos}</dd></div>
+        <div data-reveal="up"><dt>afiş ve fotoğraf</dt><dd data-count-to={totals.images}>{totals.images}</dd></div>
+        <div data-reveal="up"><dt>dönem, {totals.first}–{totals.last}</dt><dd data-count-to={totals.periods}>{totals.periods}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================ years (horizontal) -->
+  <section class="years night" aria-labelledby="years-title">
+    <div class="years__pin">
+      <div class="years__track">
+        <div class="years__intro">
+          <h2 class="t-display" id="years-title">dönemler</h2>
+          <p class="years__intro-text">Her güz ve bahar dönemi yeni bir sınıf, yeni sorunlar, yeni kontralar. {totals.first}’den {totals.last}’e kadar arşiv.</p>
+          <span class="years__hint" aria-hidden="true">kaydırdıkça ilerle →</span>
+        </div>
+        {
+          years.map((y) => (
+            <a class="year-card" href={url(`/donemler/${y.year}/`)} data-cursor="aç">
+              <span class="year-card__num">{y.year}</span>
+              <div class="year-card__media media bw">
+                {y.cover ? (
+                  <img src={url(y.cover.thumb)} width="720" height={Math.round((720 / y.cover.w) * y.cover.h)} alt="" loading="lazy" style={`background:${y.cover.color}`} />
+                ) : (
+                  <span class="year-card__empty">{y.year}</span>
+                )}
+              </div>
+              <span class="year-card__count">
+                {y.count} çalışma{y.videos ? `, ${y.videos} video` : ''}
+              </span>
+              <ul class="year-card__titles">
+                {y.titles.slice(0, 3).map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </a>
+          ))
+        }
+        <a class="years__end" href={url('/donemler/')}>
+          <span class="t-title">tüm<br />dönemler</span>
+          <span class="years__end-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ spots -->
+  <section class="band spots" aria-labelledby="spots-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="t-display" id="spots-title" data-split>spotlar</h2>
+        <div class="section-head__side" data-reveal="up">
+          <p>Genellikle bir dakikadan kısa, televizyon ve internet için üretilmiş antireklam filmleri.</p>
+          <a class="btn" href={url('/video/')} data-magnetic="0.25">tüm videolar ({totals.videos})</a>
+        </div>
+      </div>
+      <div class="spots__grid" data-lb-group>
+        {
+          featured.map((v, i) => (
+            <button
+              type="button"
+              class:list={['spot', { 'spot--big': i === 0 }]}
+              data-lb="video"
+              data-provider={v.provider}
+              data-id={v.id}
+              data-ratio={v.ratio}
+              data-caption={v.label}
+              data-href={url(`/calismalar/${v.work.slug}/`)}
+              data-work={v.work.title}
+              data-cursor="izle"
+              data-reveal="up"
+            >
+              <span class="spot__media media bw">
+                <img src={url(i === 0 ? v.thumb!.src : v.thumb!.thumb)} width={v.thumb!.w} height={v.thumb!.h} alt="" loading="lazy" style={`background:${v.thumb!.color}`} />
+                <span class="card__play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </span>
+              <span class="spot__meta">
+                <span class="spot__title">{v.label}</span>
+                <span class="mute">
+                  {v.work.year}
+                  {v.duration ? `, ${duration(v.duration)}` : ''}
+                </span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ gallery columns -->
+  <section class="gcols night" aria-labelledby="gcols-title">
+    <div class="gcols__grid" aria-hidden="true">
+      {
+        columns.map((col, c) => (
+          <div class="gcols__col" data-speed={[-14, 10, -22, 6][c]}>
+            {col.map((img) => (
+              <div class="gcols__img media">
+                <img src={url(img.thumb)} width="720" height={Math.round((720 / img.w) * img.h)} alt="" loading="lazy" style={`background:${img.color}`} />
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="gcols__center">
+      <h2 class="t-display" id="gcols-title">afişler,<br />fotoğraflar,<br />kampanyalar</h2>
+      <a class="btn btn--light" href={url('/galeri/')} data-magnetic="0.25">galeriye git</a>
+    </div>
+  </section>
+
+  <!-- ============================================================ join -->
+  <section class="band join" aria-labelledby="join-title">
+    <div class="wrap join__grid">
+      <div>
+        <h2 class="t-title" id="join-title" data-split>Herkes için yapacak bir iş var:</h2>
+        <div class="rotator" aria-live="off">
+          <div class="rotator__list">
+            {tasks.map((t) => <span class="rotator__item">{t}</span>)}
+          </div>
+        </div>
+        <p class="join__text" data-reveal="up">
+          Ekolojik ve etik sorunları gerçek anlamda önemsiyor, bu kavramlardan “sosyal sorumluluk”, “misyon”, “insani bir borç” değil de, hakikaten gerçek bir soruna dair bir
+          yaratım sürecinin parçası olmak anlamında etkileniyor ve size benzer insanlarla birlikte olmayı anlamlı buluyorsanız bize katılabilirsiniz.
+        </p>
+      </div>
+      <div class="reach" data-reveal="up">
+        <p class="reach__lead">
+          Kampanyalar ve spotlar neredeyse tüm ulusal medyada, ana akım ve yerel televizyonlarda gösterildi. Uluslararası alanda festivaller, STK’lar ve üniversiteler
+          tarafından kullanıldı, kullanılıyor:
+        </p>
+        <ul class="reach__list">
+          {countries.map((c) => <li>{c}</li>)}
+          <li class="mute">ve birçok farklı ülke</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  /* ---------------- hero */
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: max(100svh, 680px);
+    padding-left: var(--gutter);
+    overflow: hidden;
+  }
+  .hero__copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding: calc(var(--header-h) + 3vh) clamp(24px, 4vw, 72px) 2vh 0;
+    display: grid;
+    gap: clamp(18px, 2.2vw, 32px);
+    max-width: 820px;
+  }
+  .hero__kicker {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--mute);
+    margin: 0;
+  }
+  .slogans {
+    display: grid;
+    font-size: clamp(30px, 3.5vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .slogan {
+    grid-area: 1 / 1;
+    margin: 0;
+    display: grid;
+    align-content: start;
+    gap: 0.18em;
+  }
+  .js .slogan:not([data-i='0']) {
+    visibility: hidden;
+  }
+  html:not(.js) .slogan:not([data-i='0']) {
+    display: none;
+  }
+  .slogan__ad {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .slogan__answer {
+    font-weight: 100;
+  }
+  .hero__lead {
+    max-width: 46ch;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero__media {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    height: 100%;
+    min-height: 100%;
+  }
+  .hero__media img {
+    object-position: 62% 40%;
+    transform-origin: 60% 40%;
+  }
+  .hero__word {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    font-size: clamp(96px, 22.5vw, 400px);
+    font-weight: 100;
+    line-height: 0.74;
+    letter-spacing: -0.05em;
+    color: #fff;
+    mix-blend-mode: difference;
+    margin: 0 0 -0.02em -0.04em;
+    padding-bottom: 0.06em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .hero__k {
+    display: inline-block;
+    transform: scaleX(-1);
+    opacity: 0.35;
+    margin-right: 0.01em;
+  }
+  .hero__k-in {
+    display: inline-block;
+  }
+  .hero__ch,
+  .hero__k-in {
+    will-change: transform;
+  }
+  .hero__scroll {
+    position: absolute;
+    right: calc(var(--gutter) * 0.6);
+    bottom: 28px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+  .hero__scroll i {
+    width: 1px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero__scroll i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    animation: scrollhint 2.2s var(--ease) infinite;
+  }
+  @media (max-width: 860px) {
+    .hero__scroll {
+      display: none;
+    }
+  }
+  @keyframes scrollhint {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(100%);
+    }
+  }
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      padding-right: var(--gutter);
+      min-height: 0;
+    }
+    .hero__word {
+      grid-row: 1;
+      grid-column: 1;
+      padding-top: calc(var(--header-h) + 4vh);
+      font-size: clamp(88px, 29vw, 240px);
+      margin-bottom: -0.16em;
+    }
+    .hero__media {
+      grid-row: 2;
+      grid-column: 1;
+      height: 62svh;
+      margin-inline: calc(var(--gutter) * -1);
+    }
+    .hero__copy {
+      grid-row: 3;
+      padding: 32px 0 56px;
+    }
+  }
+
+  /* ---------------- marquee */
+  .marquee {
+    border-block: 1px solid var(--line);
+    padding-block: clamp(18px, 2.4vw, 34px);
+    overflow: hidden;
+    display: grid;
+    gap: 6px;
+    user-select: none;
+  }
+  .marquee__row {
+    overflow: hidden;
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+  }
+  .marquee__set {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(20px, 2.4vw, 40px);
+    padding-right: clamp(20px, 2.4vw, 40px);
+    font-size: clamp(34px, 4.6vw, 76px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .marquee__row--answer .marquee__item {
+    font-weight: 100;
+  }
+  .marquee__k {
+    display: inline-block;
+    transform: scaleX(-1);
+    font-weight: 100;
+    color: var(--mute);
+  }
+  .marquee__dot {
+    width: 0.16em;
+    height: 0.16em;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  /* ---------------- manifesto */
+  .manifesto {
+    position: relative;
+    padding: clamp(96px, 14vw, 220px) var(--gutter);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .manifesto__bg {
+    position: absolute;
+    inset: 0;
+    background: var(--night);
+  }
+  .manifesto__bg img {
+    position: absolute;
+    inset: -12% 0;
+    height: 124%;
+    opacity: 0.22;
+  }
+  .manifesto__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 32px 48px;
+  }
+  .manifesto__label {
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 300;
+    color: #a9a9a9;
+    padding-top: 0.4em;
+  }
+  .manifesto__text {
+    font-size: clamp(28px, 3.4vw, 56px);
+    font-weight: 200;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .manifesto__ads {
+    grid-column: 2;
+    list-style: none;
+    padding: 0;
+    margin: clamp(20px, 3vw, 40px) 0 0;
+    display: grid;
+    gap: 0.35em;
+    font-size: clamp(22px, 2.2vw, 34px);
+    font-style: italic;
+    font-weight: 300;
+    color: #e9e9e9;
+  }
+  .scrub-word {
+    opacity: 0.16;
+  }
+  @media (max-width: 860px) {
+    .manifesto__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .manifesto__ads {
+      grid-column: 1;
+    }
+  }
+
+  /* ---------------- statement */
+  .statement {
+    position: relative;
+    height: 260vh;
+  }
+  .statement__pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    padding: var(--header-h) var(--gutter) 24px;
+    overflow: hidden;
+  }
+  .statement__ad {
+    grid-area: 1 / 1;
+    font-size: clamp(44px, 9.4vw, 170px);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin: 0;
+    max-width: 11ch;
+  }
+  .statement__answer {
+    grid-area: 1 / 1;
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    font-size: clamp(64px, 15vw, 260px);
+    font-weight: 100;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+  }
+  .statement__small {
+    font-size: clamp(22px, 2vw, 32px);
+    letter-spacing: 0;
+    font-weight: 300;
+    margin-bottom: 0.4em;
+    color: var(--mute);
+  }
+  .statement__line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+  }
+  .statement__line span {
+    display: block;
+  }
+  .statement__line--az span {
+    color: var(--red);
+    font-style: italic;
+  }
+  html:not(.js) .statement {
+    height: auto;
+  }
+  html:not(.js) .statement__pin {
+    position: relative;
+    height: auto;
+    gap: 40px;
+  }
+  html:not(.js) .statement__ad,
+  html:not(.js) .statement__answer {
+    grid-area: auto;
+  }
+  /* hareket azaltıldığında sahne yok: soru ve cevap alt alta */
+  @media (prefers-reduced-motion: reduce) {
+    .statement {
+      height: auto;
+    }
+    .statement__pin {
+      position: relative;
+      height: auto;
+      gap: 48px;
+      padding-block: clamp(96px, 12vw, 180px);
+    }
+    .statement__ad,
+    .statement__answer {
+      grid-area: auto;
+    }
+  }
+
+  /* ---------------- definition */
+  .define__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 64px clamp(40px, 7vw, 120px);
+    align-items: end;
+  }
+  .define__text {
+    margin-bottom: 1em;
+  }
+  .define__text em {
+    font-style: italic;
+    font-weight: 300;
+  }
+  .define__kontra {
+    font-weight: 200;
+    background: linear-gradient(var(--red), var(--red)) no-repeat 0 92% / 100% 0.07em;
+  }
+  .define__sub {
+    max-width: 52ch;
+    color: var(--ink-2);
+  }
+  .define__more {
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .figures {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+  .figures div {
+    padding: 18px 0 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .figures div:nth-child(odd) {
+    padding-right: 16px;
+  }
+  .figures dt {
+    font-size: 15px;
+    color: var(--mute);
+  }
+  .figures dd {
+    margin: 4px 0 0;
+    font-size: clamp(56px, 6vw, 104px);
+    font-weight: 100;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 860px) {
+    .define__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------------- years */
+  .years {
+    overflow: hidden;
+  }
+  .years__pin {
+    height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+  .years__track {
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    gap: clamp(20px, 2.4vw, 40px);
+    padding: calc(var(--header-h) + 20px) var(--gutter) 40px;
+    height: 100%;
+    width: max-content;
+  }
+  .years__intro {
+    width: min(78vw, 520px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding-right: 4vw;
+  }
+  .years__intro-text {
+    color: #bdbdbd;
+    max-width: 30ch;
+    margin: 0;
+  }
+  .years__hint {
+    color: #777;
+    font-size: 15px;
+  }
+  .years__track > * {
+    flex-shrink: 0;
+  }
+  .year-card {
+    width: clamp(260px, 26vw, 400px);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--night-line);
+    transition: border-color 0.6s var(--ease);
+  }
+  .year-card:hover {
+    border-color: #fff;
+  }
+  .year-card__num {
+    font-size: clamp(64px, 7vw, 120px);
+    font-weight: 100;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .year-card__media {
+    min-height: 140px;
+  }
+  .year-card__media img {
+    position: absolute;
+    inset: 0;
+    transition: transform 1.2s var(--ease-out), filter 0.8s var(--ease);
+  }
+  .year-card:hover .year-card__media img {
+    transform: scale(1.06);
+  }
+  .year-card__empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 64px;
+    font-weight: 100;
+    color: #444;
+  }
+  .year-card__count {
+    font-size: 16px;
+    color: #cfcfcf;
+  }
+  .year-card__titles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    color: #8a8a8a;
+    line-height: 1.5;
+    min-height: 4.5em;
+  }
+  .year-card__titles li {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .years__end {
+    width: clamp(240px, 24vw, 360px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding-left: 2vw;
+  }
+  .years__end-arrow {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 1px solid #555;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    transition: background 0.4s, color 0.4s, transform 0.6s var(--ease);
+  }
+  .years__end:hover .years__end-arrow {
+    background: var(--red);
+    border-color: var(--red);
+    transform: rotate(-45deg);
+  }
+  @media (max-width: 860px) {
+    .years__pin {
+      height: auto;
+      display: block;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .years__pin::-webkit-scrollbar {
+      display: none;
+    }
+    .years__track {
+      height: auto;
+      padding-block: 72px;
+    }
+    .year-card,
+    .years__intro,
+    .years__end {
+      scroll-snap-align: start;
+    }
+    .year-card {
+      grid-template-rows: auto 220px auto auto;
+      width: 74vw;
+    }
+    .years__hint {
+      display: none;
+    }
+  }
+
+  /* hareket azaltıldığında masaüstünde de yatay şerit elle kaydırılır */
+  @media (min-width: 861px) and (prefers-reduced-motion: reduce) {
+    .years__pin {
+      height: auto;
+      display: block;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-color: #555 transparent;
+    }
+    .years__track {
+      height: auto;
+      padding-block: clamp(96px, 10vw, 140px);
+    }
+    .year-card {
+      grid-template-rows: auto 440px auto auto;
+      scroll-snap-align: start;
+    }
+    .years__hint {
+      display: none;
+    }
+  }
+
+  /* ---------------- spots */
+  .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    align-items: end;
+    gap: 24px 48px;
+    margin-bottom: clamp(40px, 5vw, 80px);
+  }
+  .section-head__side p {
+    color: var(--ink-2);
+  }
+  .spots__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 32px);
+  }
+  .spot {
+    display: grid;
+    gap: 14px;
+    text-align: left;
+    align-content: start;
+  }
+  .spot--big {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .spot__media {
+    aspect-ratio: 16 / 10;
+    border-radius: 2px;
+  }
+  .spot--big .spot__media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 320px;
+  }
+  .spot--big {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .spot__media img {
+    position: absolute;
+    inset: 0;
+    transition: transform 1.2s var(--ease-out);
+  }
+  .spot:hover .spot__media img {
+    transform: scale(1.06);
+  }
+  .spot:hover .card__play {
+    transform: scale(1.12);
+    background: var(--red);
+    color: #fff;
+  }
+  .spot__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 17px;
+  }
+  .spot__title {
+    font-weight: 400;
+  }
+  .spot--big .spot__title {
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 300;
+  }
+  @media (max-width: 860px) {
+    .section-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .spots__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .spot--big {
+      grid-row: auto;
+    }
+    .spot--big .spot__media {
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+    }
+  }
+  @media (max-width: 520px) {
+    .spots__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .spot--big {
+      grid-column: auto;
+    }
+  }
+
+  /* ---------------- gallery columns */
+  .gcols {
+    height: 130vh;
+    overflow: hidden;
+    position: relative;
+  }
+  .gcols__grid {
+    position: absolute;
+    inset: -20vh var(--gutter);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 24px);
+  }
+  .gcols__col {
+    display: grid;
+    gap: clamp(10px, 1.4vw, 24px);
+    align-content: start;
+  }
+  .gcols__col:nth-child(2) {
+    margin-top: 18vh;
+  }
+  .gcols__col:nth-child(4) {
+    margin-top: 10vh;
+  }
+  .gcols__img {
+    border-radius: 2px;
+  }
+  .gcols__img img {
+    opacity: 0.55;
+    filter: grayscale(1);
+  }
+  .gcols__center {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 36px;
+    text-align: center;
+    padding: var(--gutter);
+    background: radial-gradient(closest-side, rgba(11, 11, 11, 0.85), rgba(11, 11, 11, 0));
+  }
+  @media (max-width: 760px) {
+    .gcols {
+      height: 100svh;
+    }
+    .gcols__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .gcols__col:nth-child(4) {
+      display: none;
+    }
+  }
+
+  /* ---------------- join */
+  .join__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 64px clamp(40px, 7vw, 120px);
+    align-items: end;
+  }
+  .rotator {
+    height: 1.15em;
+    overflow: hidden;
+    font-size: clamp(36px, 5.2vw, 84px);
+    font-weight: 100;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0.1em 0 0.7em;
+    position: relative;
+  }
+  .rotator__list {
+    display: grid;
+  }
+  .rotator.is-static {
+    height: auto;
+    font-size: clamp(28px, 3.4vw, 52px);
+  }
+  .rotator.is-static .rotator__item {
+    height: auto;
+    white-space: normal;
+  }
+  .rotator__item {
+    display: block;
+    height: 1.15em;
+    white-space: nowrap;
+  }
+  .rotator__item::before {
+    content: '';
+    display: inline-block;
+    width: 0.22em;
+    height: 0.22em;
+    border-radius: 50%;
+    background: var(--red);
+    margin-right: 0.3em;
+    vertical-align: 0.18em;
+  }
+  .join__text {
+    max-width: 58ch;
+    color: var(--ink-2);
+  }
+  .reach {
+    border-top: 1px solid var(--ink);
+    padding-top: 20px;
+  }
+  .reach__lead {
+    font-size: 17px;
+    color: var(--ink-2);
+  }
+  .reach__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: clamp(30px, 3vw, 48px);
+    font-weight: 100;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  .reach__list li.mute {
+    font-size: 0.5em;
+    letter-spacing: 0;
+    margin-top: 0.6em;
+    font-weight: 300;
+  }
+  @media (max-width: 860px) {
+    .join__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/home';
+</script>

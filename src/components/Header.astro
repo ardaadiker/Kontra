@@ -1,0 +1,40 @@
+---
+import { url, years } from '../lib/data';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/nedir/', label: 'nedir' },
+  { href: '/calismalar/', label: 'çalışmalar' },
+  { href: '/donemler/', label: 'dönemler' },
+  { href: '/video/', label: 'video' },
+  { href: '/galeri/', label: 'galeri' },
+];
+const current = (href: string) => path.startsWith(url(href));
+---
+
+<a class="skip" href="#main">içeriğe geç</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <a href={url('/')} class="logo" aria-label="kontra ana sayfa" data-magnetic="0.2">
+    <span class="logo__k" aria-hidden="true">k</span>kontra
+  </a>
+  <nav class="nav" aria-label="ana menü">
+    {links.map((l) => <a href={url(l.href)} aria-current={current(l.href) ? 'page' : undefined}>{l.label}</a>)}
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="overlay-menu">
+    <span class="menu-btn__label">menü</span><span class="menu-btn__lines" aria-hidden="true"></span>
+  </button>
+</header>
+
+<div class="overlay-menu" id="overlay-menu">
+  <nav aria-label="mobil menü">
+    <a href={url('/')}><span>ana sayfa</span></a>
+    {links.map((l) => <a href={url(l.href)}><span>{l.label}</span></a>)}
+  </nav>
+  <div class="overlay-menu__years">
+    {years.map((y) => <a href={url(`/donemler/${y.year}/`)}>{y.year}</a>)}
+  </div>
+  <div class="overlay-menu__foot">
+    <span>istanbul bilgi üniversitesi, tvj 291–292</span>
+    <a href="https://ethemozguven.com" target="_blank" rel="noopener">ethem özgüven ↗</a>
+  </div>
+</div>

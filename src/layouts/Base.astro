@@ -1,0 +1,114 @@
+---
+import '@fontsource-variable/josefin-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url, totals } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  loader?: boolean;
+  bodyClass?: string;
+}
+const {
+  title,
+  description = 'İstanbul Bilgi Üniversitesi TVJ 291–292 Kontra dersinde öğrencilerin ürettiği antireklam spotları, afişler, kampanyalar ve yazılar. 2012’den bugüne arşiv.',
+  image,
+  loader = false,
+  bodyClass,
+} = Astro.props;
+const fullTitle = title ? `${title} | kontra` : 'kontra | antireklam arşivi';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : new URL(url('/media/2022/04/dd.webp'), Astro.site).href;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline define:vars={{ loader }}>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem('kontra-intro') === '1';
+        } catch (e) {}
+        if (!loader || seen || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-loader');
+      })();
+    </script>
+  </head>
+  <body class={bodyClass}>
+    {
+      loader && (
+        <div class="loader" aria-hidden="true">
+          <div class="loader__inner">
+            <div class="loader__word">
+              {'kontra'.split('').map((c) => (
+                <span>{c}</span>
+              ))}
+            </div>
+            <div class="loader__count">
+              <span data-count data-from={totals.first} data-to={totals.last}>
+                {totals.first}
+              </span>
+              <span class="loader__bar">
+                <i />
+              </span>
+              <span>{totals.last}</span>
+            </div>
+          </div>
+        </div>
+      )
+    }
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="görüntüleyici" aria-hidden="true">
+      <div class="lightbox__bar">
+        <span class="lightbox__count"></span>
+        <button class="lightbox__close" type="button">kapat <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="lightbox__stage">
+        <div class="lightbox__content"></div>
+        <button class="lightbox__nav lightbox__prev" type="button" aria-label="önceki"
+          ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"></path></svg></button
+        >
+        <button class="lightbox__nav lightbox__next" type="button" aria-label="sonraki"
+          ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"></path></svg></button
+        >
+      </div>
+      <div class="lightbox__caption">
+        <span class="lightbox__title"></span>
+        <a class="lightbox__link ulink" href="#" hidden></a>
+      </div>
+    </div>
+
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__dot"></div>
+      <div class="cursor__ring"><span class="cursor__label"></span></div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,216 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { works, url, typeLabel, formatDate, enhanceHtml, neighbors, type Work } from '../../lib/data';
+
+export function getStaticPaths() {
+  return works.map((w) => ({ params: { slug: w.slug }, props: { work: w } }));
+}
+interface Props {
+  work: Work;
+}
+const { work: w } = Astro.props;
+const html = enhanceHtml(w);
+const { newer, older } = neighbors(w);
+const related = works.filter((x) => x.year === w.year && x.slug !== w.slug).slice(0, 3);
+// Video çalışmalarında oynatıcı zaten içerikte; kapak görseli yalnızca görsel/yazı çalışmalarında başta durur
+const showCover = !!w.cover && !w.cover.fromVideo && !w.videos.length && !w.html.trimStart().startsWith('<figure') && !w.html.trimStart().startsWith('<div class="k-gallery"');
+const metaDesc = w.excerpt || `${w.title}: Kontra ${w.year} dönemi çalışması.`;
+---
+
+<Base title={w.title} description={metaDesc} image={w.cover ? url(w.cover.src) : undefined}>
+  <article class="work" lang={w.lang}>
+    <header class="work__head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="konum" data-reveal="up">
+          <a href={url('/calismalar/')}>çalışmalar</a><span class="sep">/</span><a href={url(`/donemler/${w.year}/`)}>kontra {w.year}</a>
+        </nav>
+        <h1 class="work__title" data-split="now">{w.title}</h1>
+        <dl class="work__meta" data-reveal="up">
+          <div><dt>dönem</dt><dd><a class="ulink" href={url(`/donemler/${w.year}/`)}>{w.year}</a></dd></div>
+          <div><dt>yayın</dt><dd>{formatDate(w.date)}</dd></div>
+          <div><dt>tür</dt><dd>{w.types.map((t) => typeLabel[t]).join(', ')}</dd></div>
+          {w.words > 160 && <div><dt>okuma</dt><dd>{w.readMin} dk</dd></div>}
+          {w.videos.length > 0 && <div><dt>video</dt><dd>{w.videos.length}</dd></div>}
+          {w.lang === 'en' && <div><dt>dil</dt><dd>english</dd></div>}
+        </dl>
+      </div>
+    </header>
+
+    {
+      showCover && w.cover && (
+        <figure class="work__cover media" data-vt-media style="view-transition-name:work-cover" data-vt-keep>
+          <img src={url(w.cover.src)} width={w.cover.w} height={w.cover.h} alt="" style={`background:${w.cover.color}`} data-parallax="6" />
+        </figure>
+      )
+    }
+
+    <div class="work__body">
+      <div class="prose" data-lb-group set:html={html} />
+      {
+        !w.html.trim() && (
+          <p class="prose mute">Bu çalışmanın arşivde yalnızca başlığı bulunuyor.</p>
+        )
+      }
+    </div>
+  </article>
+
+  <nav class="work-nav" aria-label="diğer çalışmalar">
+    <a class="work-nav__link" href={url(`/calismalar/${newer.slug}/`)} data-vt>
+      <span class="work-nav__label">← daha yeni</span>
+      <span class="work-nav__title">{newer.title}</span>
+      <span class="work-nav__year">{newer.year}</span>
+    </a>
+    <a class="work-nav__link work-nav__link--next" href={url(`/calismalar/${older.slug}/`)} data-vt>
+      <span class="work-nav__label">daha eski →</span>
+      <span class="work-nav__title">{older.title}</span>
+      <span class="work-nav__year">{older.year}</span>
+    </a>
+  </nav>
+
+  {
+    related.length > 0 && (
+      <section class="band related" aria-labelledby="related-title">
+        <div class="wrap">
+          <div class="related__head">
+            <h2 class="t-title" id="related-title" data-split>
+              kontra {w.year}’ten
+            </h2>
+            <a class="btn" href={url(`/donemler/${w.year}/`)} data-magnetic="0.25">
+              dönemin tümü
+            </a>
+          </div>
+          <div class="grid">
+            {related.map((r) => (
+              <WorkCard work={r} showYear={false} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style is:global>
+  .work__head {
+    padding: calc(var(--header-h) + clamp(48px, 7vw, 110px)) var(--gutter) clamp(32px, 4vw, 64px);
+  }
+  .work__title {
+    font-size: clamp(44px, 7.4vw, 128px);
+    font-weight: 100;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    max-width: 16ch;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .work__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px clamp(24px, 4vw, 64px);
+    margin: clamp(28px, 4vw, 56px) 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
+  }
+  .work__meta dt {
+    font-size: 14px;
+    color: var(--mute);
+  }
+  .work__meta dd {
+    margin: 2px 0 0;
+    font-size: 18px;
+  }
+  .work__cover {
+    margin: 0 var(--gutter);
+    height: min(78vh, 760px);
+    border-radius: 2px;
+  }
+  .work__cover img {
+    position: absolute;
+    inset: -6% 0;
+    height: 112%;
+  }
+  .work__body {
+    padding: clamp(48px, 6vw, 96px) var(--gutter) clamp(80px, 9vw, 140px);
+  }
+  .work-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .work-nav__link {
+    display: grid;
+    gap: 8px;
+    padding: clamp(32px, 4vw, 64px) var(--gutter);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.5s var(--ease);
+  }
+  .work-nav__link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: translateY(101%);
+    transition: transform 0.6s var(--ease);
+    z-index: -1;
+  }
+  .work-nav__link:hover {
+    color: #fff;
+  }
+  .work-nav__link:hover::before {
+    transform: none;
+  }
+  .work-nav__link--next {
+    text-align: right;
+    border-left: 1px solid var(--line);
+  }
+  .work-nav__label,
+  .work-nav__year {
+    font-size: 15px;
+    color: var(--mute);
+  }
+  .work-nav__title {
+    font-size: clamp(24px, 3vw, 48px);
+    font-weight: 200;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  @media (max-width: 640px) {
+    .work-nav {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .work-nav__link--next {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+  .related {
+    border-top: 1px solid var(--line);
+  }
+  .related__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: clamp(32px, 4vw, 64px);
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, reduced, ready } from '../../scripts/core';
+  ready.then(() => {
+    if (reduced) return;
+    // içerikteki görseller ve videolar aşağıdan belirir
+    document.querySelectorAll<HTMLElement>('.prose .k-figure, .prose .k-video').forEach((el) => {
+      gsap.from(el, { opacity: 0, y: 60, duration: 1.2, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+    });
+    const cover = document.querySelector<HTMLElement>('.work__cover');
+    if (cover && !document.startViewTransition) {
+      gsap.from(cover, { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' });
+    }
+    ScrollTrigger.refresh();
+  });
+</script>

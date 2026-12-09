@@ -1,0 +1,29 @@
+{
+  "name": "kontra",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "import": "node scripts/import-wp.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/josefin-sans": "^5.3.1",
+    "astro": "^7.4.14",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "cheerio": "^1.2.0",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
