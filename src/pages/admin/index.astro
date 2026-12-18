@@ -1,0 +1,27 @@
+---
+// Yönetim paneli. Sitenin geri kalanından bağımsızdır: kendi stili, kendi betiği.
+import App from '../../admin/App';
+import '../../admin/styles.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repo = process.env.GITHUB_REPOSITORY || 'ardaadiker/Kontra';
+const config = { base, repo, branch: 'main', siteUrl: new URL(import.meta.env.BASE_URL, Astro.site).href };
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f6f6f8" />
+    <title>kontra · yönetim paneli</title>
+    <link rel="icon" href={`${base}/favicon.svg`} />
+  </head>
+  <body>
+    <div id="root">
+      <App client:only="react" config={config} />
+    </div>
+    <noscript>Yönetim paneli için tarayıcıda JavaScript açık olmalı.</noscript>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* Panelin tasarım dili: sade, yumuşak yüzeyler, tek siyah birincil düğme, pastel durum renkleri.
+   Yaşlı bir kullanıcı da rahat okusun diye taban yazı 15 px, kontroller 44–48 px. */
+:root {
+  --wso-bg: #f6f6f8;
+  --wso-surface: #ffffff;
+  --wso-surface-muted: #f2f2f5;
+  --wso-surface-hover: #f7f7fa;
+  --wso-border: rgb(0 0 0 / 0.06);
+  --wso-border-strong: rgb(0 0 0 / 0.1);
+  --wso-hairline: rgb(0 0 0 / 0.05);
+
+  --wso-text: #111113;
+  --wso-text-secondary: #5c5c68;
+  --wso-text-muted: #73737f;
+
+  --wso-primary: #111113;
+  --wso-primary-foreground: #ffffff;
+  --wso-accent: #5b5bd6;
+  --wso-ring: rgb(91 91 214 / 0.45);
+
+  --wso-brand-from: #c9c3f5;
+  --wso-brand-to: #f7d4c4;
+  --wso-wash-from: rgb(201 195 245 / 0.35);
+  --wso-wash-to: rgb(247 212 196 / 0.35);
+
+  --wso-success-bg: #e6f6ec;
+  --wso-success-fg: #137a3b;
+  --wso-warning-bg: #fff4dc;
+  --wso-warning-fg: #9a6400;
+  --wso-danger-bg: #fde8e8;
+  --wso-danger-fg: #b42318;
+  --wso-info-bg: #e8eeff;
+  --wso-info-fg: #2f4cc7;
+  --wso-neutral-bg: #f0f0f3;
+  --wso-neutral-fg: #55555f;
+
+  --wso-kontra-red: #e10600;
+
+  --wso-radius-card: 20px;
+  --wso-radius-control: 10px;
+  --wso-shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.04);
+  --wso-shadow-card-hover: 0 1px 2px rgb(0 0 0 / 0.05), 0 14px 32px rgb(0 0 0 / 0.07);
+  --wso-shadow-pop: 0 10px 40px rgb(0 0 0 / 0.12);
+
+  --wso-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --wso-duration: 200ms;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  --text-help: 14px;
+  --text-help--line-height: 1.55;
+
+  --color-bg: var(--wso-bg);
+  --color-surface: var(--wso-surface);
+  --color-surface-muted: var(--wso-surface-muted);
+  --color-surface-hover: var(--wso-surface-hover);
+  --color-border: var(--wso-border);
+  --color-border-strong: var(--wso-border-strong);
+  --color-hairline: var(--wso-hairline);
+  --color-text: var(--wso-text);
+  --color-text-secondary: var(--wso-text-secondary);
+  --color-text-muted: var(--wso-text-muted);
+  --color-primary: var(--wso-primary);
+  --color-primary-foreground: var(--wso-primary-foreground);
+  --color-accent: var(--wso-accent);
+  --color-ring: var(--wso-ring);
+  --color-success-bg: var(--wso-success-bg);
+  --color-success-fg: var(--wso-success-fg);
+  --color-warning-bg: var(--wso-warning-bg);
+  --color-warning-fg: var(--wso-warning-fg);
+  --color-danger-bg: var(--wso-danger-bg);
+  --color-danger-fg: var(--wso-danger-fg);
+  --color-info-bg: var(--wso-info-bg);
+  --color-info-fg: var(--wso-info-fg);
+  --color-neutral-bg: var(--wso-neutral-bg);
+  --color-neutral-fg: var(--wso-neutral-fg);
+  --color-kontra: var(--wso-kontra-red);
+
+  --radius-card: var(--wso-radius-card);
+  --radius-control: var(--wso-radius-control);
+  --shadow-card: var(--wso-shadow-card);
+  --shadow-card-hover: var(--wso-shadow-card-hover);
+  --shadow-pop: var(--wso-shadow-pop);
+  --ease-wso: var(--wso-ease-out);
+
+  --animate-shimmer: wso-shimmer 1.6s ease-in-out infinite;
+  --animate-rise: wso-rise 250ms var(--wso-ease-out) both;
+  --animate-fade: wso-fade 150ms var(--wso-ease-out) both;
+  --animate-pop: wso-pop 180ms var(--wso-ease-out) both;
+  --animate-sheet: wso-sheet 260ms var(--wso-ease-out) both;
+  --animate-up: wso-up 260ms var(--wso-ease-out) both;
+}
+
+@keyframes wso-rise { from { opacity: .6; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes wso-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wso-pop { from { opacity: .6; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes wso-sheet { from { opacity: .6; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes wso-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes wso-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  fieldset { min-inline-size: 0; }
+  body {
+    background: var(--wso-bg);
+    color: var(--wso-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--wso-accent); outline-offset: 2px; }
+  ::selection { background: rgb(91 91 214 / 0.18); }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+}
+
+/* Biçimli metin kutusu (kalın, italik, üstü çizili, bağlantı) */
+.rt { outline: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rt:empty::before { content: attr(data-placeholder); color: var(--wso-text-muted); pointer-events: none; }
+.rt b, .rt strong { font-weight: 650; }
+.rt a { color: var(--wso-accent); text-decoration: underline; text-underline-offset: 2px; }
+.rt s, .rt del { text-decoration: line-through; text-decoration-color: var(--wso-kontra-red); text-decoration-thickness: 2px; }
+.rt .tok { display: inline-block; padding: 0 6px; margin: 0 1px; border-radius: 999px; background: var(--wso-info-bg); color: var(--wso-info-fg); font-size: .9em; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

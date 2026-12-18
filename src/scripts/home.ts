@@ -7,32 +7,31 @@ const $$ = <T extends HTMLElement = HTMLElement>(s: string, root: ParentNode = d
 const word = $('.hero__word')!;
 const chars = $$('.hero__ch', word);
 const k = $('.hero__k-in', word)!;
-const media = $('.hero__media')!;
-const mediaImg = $('img', media)!;
+const media = $('.hero__media');
+const mediaImg = media ? $('img', media) : null;
 const heroIn = $$('[data-hero-in]');
 
 if (!reduced) {
   gsap.set(chars, { yPercent: 105 });
   gsap.set(k, { rotationY: 180, transformOrigin: '50% 50%', transformPerspective: 800 });
   gsap.set('.hero__k', { opacity: 0 });
-  gsap.set(media, { clipPath: 'inset(100% 0 0 0)' });
-  gsap.set(mediaImg, { scale: 1.3 });
+  if (media) gsap.set(media, { clipPath: 'inset(100% 0 0 0)' });
+  if (mediaImg) gsap.set(mediaImg, { scale: 1.3 });
   gsap.set(heroIn, { opacity: 0, y: 30 });
 }
 
 ready.then(() => {
   if (reduced) return startSlogans();
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.to(media, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut' }, 0)
-    .to(mediaImg, { scale: 1, duration: 2.2 }, 0.2)
-    .to(chars, { yPercent: 0, stagger: 0.07, duration: 1.4 }, 0.5)
+  if (media && mediaImg) tl.to(media, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut' }, 0).to(mediaImg, { scale: 1, duration: 2.2 }, 0.2);
+  tl.to(chars, { yPercent: 0, stagger: 0.07, duration: 1.4 }, 0.5)
     .to('.hero__k', { opacity: 0.35, duration: 0.6 }, 0.9)
     .to(k, { rotationY: 0, duration: 1.4, ease: 'expo.inOut' }, 1.0)
     .to(heroIn, { opacity: 1, y: 0, stagger: 0.1, duration: 1.2 }, 0.9)
     .add(startSlogans, 1.3);
 
   // kaydırırken: görsel yavaşça kayar, kelime sola süzülür
-  gsap.to(mediaImg, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (mediaImg) gsap.to(mediaImg, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to(word, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 });
 
@@ -139,8 +138,9 @@ ready.then(() => {
   /* -------------------------------------------------------------- dönemler: yatay şerit */
   const mm = gsap.matchMedia();
   mm.add('(min-width: 861px)', () => {
-    const section = $('.years')!;
-    const track = $('.years__track', section)!;
+    const section = $('.years');
+    const track = section && $('.years__track', section);
+    if (!section || !track) return;
     const distance = () => track.scrollWidth - window.innerWidth;
     const tween = gsap.to(track, {
       x: () => -distance(),

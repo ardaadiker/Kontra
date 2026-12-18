@@ -29,6 +29,8 @@ if (!readFileSync(join(SRC, 'index.html'), 'utf8').includes('"/_astro/')) {
 
 rmSync(OUT, { recursive: true, force: true });
 cpSync(SRC, OUT, { recursive: true });
+// yönetim paneli internet (GitHub) ister; çevrimdışı kopyada işe yaramaz
+rmSync(join(OUT, 'admin'), { recursive: true, force: true });
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((n) => {

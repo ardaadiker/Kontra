@@ -28,6 +28,8 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      # panelden eklenen yeni videoların başlık ve kapaklarını getir
+      - run: node scripts/video-meta.mjs
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}

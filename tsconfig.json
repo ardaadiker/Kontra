@@ -2,5 +2,5 @@
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist", "dist-offline", "data/cache"],
-  "compilerOptions": { "resolveJsonModule": true, "types": ["node"] }
+  "compilerOptions": { "resolveJsonModule": true, "types": ["node"], "jsx": "react-jsx", "jsxImportSource": "react" }
 }

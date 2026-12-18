@@ -75,16 +75,20 @@ const countries = h.join.countries.filter(Boolean);
       </div>
     </div>
 
-    <figure class="hero__media media">
-      <img
-        src={url(heroImg.src)}
-        width={heroImg.w}
-        height={heroImg.h}
-        alt={heroImg.alt || ''}
-        fetchpriority="high"
-        style={`background:${heroImg.color}`}
-      />
-    </figure>
+    {
+      heroImg?.src && (
+        <figure class="hero__media media">
+          <img
+            src={url(heroImg.src)}
+            width={heroImg.w}
+            height={heroImg.h}
+            alt={heroImg.alt || ''}
+            fetchpriority="high"
+            style={`background:${heroImg.color || '#eee'}`}
+          />
+        </figure>
+      )
+    }
 
     <h1 class="hero__word" id="hero-title" aria-label="kontra">
       <span class="hero__k" aria-hidden="true"><span class="hero__k-in">k</span></span>{
