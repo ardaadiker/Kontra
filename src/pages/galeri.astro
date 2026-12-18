@@ -1,16 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { allImages, years, url, totals } from '../lib/data';
+import { allImages, years, url, site, md, fill } from '../lib/data';
+const pg = site.pages.gallery;
 const yearsWithImages = years.filter((y) => allImages.some((i) => i.work.year === y.year));
 ---
 
-<Base title="galeri" description={`Kontra çalışmalarından ${totals.images} afiş, fotoğraf ve kampanya görseli.`}>
+<Base title={pg.title} description={fill(pg.description)}>
   <section class="page-head">
     <div class="wrap page-head__row">
-      <h1 class="t-giant" data-split="now">galeri</h1>
-      <p class="page-head__lead" data-reveal="up">
-        Afişler, billboard tasarımları, kampanya ve atölye fotoğrafları: <strong data-gcount>{allImages.length}</strong> görsel. Büyütmek için tıklayın.
-      </p>
+      <h1 class="t-giant" data-split="now">{pg.title}</h1>
+      <p class="page-head__lead" data-reveal="up" set:html={md(pg.lead).replace(`<strong>${allImages.length}</strong>`, `<strong data-gcount>${allImages.length}</strong>`)} />
     </div>
   </section>
 

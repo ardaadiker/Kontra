@@ -1,17 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { allVideos, years, url, duration, totals } from '../lib/data';
+import { allVideos, years, url, duration, site, md, fill } from '../lib/data';
+const pg = site.pages.video;
 const yearsWithVideo = years.filter((y) => y.videos > 0);
 ---
 
-<Base title="video" description={`Kontra dersinde üretilen ${totals.videos} antireklam spotu ve video. Genellikle bir dakikadan kısa sosyal spotlar.`}>
+<Base title={pg.title} description={fill(pg.description)}>
   <div class="night vpage" data-dark>
     <section class="page-head">
       <div class="wrap page-head__row">
-        <h1 class="t-giant" data-split="now">video</h1>
-        <p class="page-head__lead" data-reveal="up">
-          Televizyon ve internet için üretilmiş, çoğu bir dakikadan kısa <strong data-vcount>{allVideos.length}</strong> spot. İzlemek için tıklayın; ok tuşlarıyla bir sonrakine geçebilirsiniz.
-        </p>
+        <h1 class="t-giant" data-split="now">{pg.title}</h1>
+        <p class="page-head__lead" data-reveal="up" set:html={md(pg.lead).replace(`<strong>${allVideos.length}</strong>`, `<strong data-vcount>${allVideos.length}</strong>`)} />
       </div>
     </section>
 

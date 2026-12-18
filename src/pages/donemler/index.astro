@@ -1,13 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { years, url, totals } from '../../lib/data';
+import { years, url, site, md, fill } from '../../lib/data';
+const pg = site.pages.years;
 ---
 
-<Base title="dönemler" description={`Kontra dersinin ${totals.first}–${totals.last} arasındaki ${totals.periods} dönemi ve her dönemde üretilen çalışmalar.`}>
+<Base title={pg.title} description={fill(pg.description)}>
   <section class="page-head">
     <div class="wrap page-head__row page-head__row--stack">
-      <h1 class="t-giant" style="--chars:8" data-split="now">dönemler</h1>
-      <p class="page-head__lead" data-reveal="up">Her yıl yeni bir sınıf, yeni sorunlar ve yeni kontralar. Bir döneme tıklayarak o yılın bütün çalışmalarını görebilirsiniz.</p>
+      <h1 class="t-giant" style={`--chars:${Math.max(6, [...pg.title].length)}`} data-split="now">{pg.title}</h1>
+      <p class="page-head__lead" data-reveal="up" set:html={md(pg.lead)} />
     </div>
   </section>
 

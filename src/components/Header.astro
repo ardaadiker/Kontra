@@ -1,12 +1,13 @@
 ---
-import { url, years } from '../lib/data';
+import { url, years, site } from '../lib/data';
+const m = site.menu;
 const path = Astro.url.pathname;
 const links = [
-  { href: '/nedir/', label: 'nedir' },
-  { href: '/calismalar/', label: 'çalışmalar' },
-  { href: '/donemler/', label: 'dönemler' },
-  { href: '/video/', label: 'video' },
-  { href: '/galeri/', label: 'galeri' },
+  { href: '/nedir/', label: m.about },
+  { href: '/calismalar/', label: m.works },
+  { href: '/donemler/', label: m.years },
+  { href: '/video/', label: m.video },
+  { href: '/galeri/', label: m.gallery },
 ];
 const current = (href: string) => path.startsWith(url(href));
 ---
@@ -27,14 +28,14 @@ const current = (href: string) => path.startsWith(url(href));
 
 <div class="overlay-menu" id="overlay-menu">
   <nav aria-label="mobil menü">
-    <a href={url('/')}><span>ana sayfa</span></a>
+    <a href={url('/')}><span>{m.home}</span></a>
     {links.map((l) => <a href={url(l.href)}><span>{l.label}</span></a>)}
   </nav>
   <div class="overlay-menu__years">
     {years.map((y) => <a href={url(`/donemler/${y.year}/`)}>{y.year}</a>)}
   </div>
   <div class="overlay-menu__foot">
-    <span>istanbul bilgi üniversitesi, tvj 291–292</span>
-    <a href="https://ethemozguven.com" target="_blank" rel="noopener">ethem özgüven ↗</a>
+    <span>{m.footnote}</span>
+    {m.teacherUrl && <a href={m.teacherUrl} target="_blank" rel="noopener">{m.teacherLabel}</a>}
   </div>
 </div>

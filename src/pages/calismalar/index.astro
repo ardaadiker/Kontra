@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import WorkCard from '../../components/WorkCard.astro';
-import { works, years, url, typeLabel, searchKey, totals } from '../../lib/data';
+import { works, years, url, typeLabel, searchKey, site, md, fill } from '../../lib/data';
+const pg = site.pages.works;
 
 const typeCounts = {
   video: works.filter((w) => w.types.includes('video')).length,
@@ -10,13 +11,11 @@ const typeCounts = {
 };
 ---
 
-<Base title="çalışmalar" description={`Kontra dersinde ${totals.first}–${totals.last} arasında üretilen ${totals.works} çalışma: antireklam spotları, afişler, kampanyalar ve yazılar.`}>
+<Base title={pg.title} description={fill(pg.description)}>
   <section class="page-head">
     <div class="wrap page-head__row page-head__row--stack">
-      <h1 class="t-giant" style="--chars:10" data-split="now">çalışmalar</h1>
-      <p class="page-head__lead" data-reveal="up">
-        {totals.first}’den {totals.last}’e, {totals.periods} dönemde üretilen <strong data-result-count>{totals.works}</strong> çalışma.
-      </p>
+      <h1 class="t-giant" style={`--chars:${Math.max(6, [...pg.title].length)}`} data-split="now">{pg.title}</h1>
+      <p class="page-head__lead" data-reveal="up" set:html={md(pg.lead).replace(`<strong>${works.length}</strong>`, `<strong data-result-count>${works.length}</strong>`)} />
     </div>
   </section>
 
@@ -54,7 +53,7 @@ const typeCounts = {
             <label class="search">
               <span class="sr-only">çalışmalarda ara</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
-              <input type="search" id="archive-search" placeholder="ara: plastik, mülteci, şiddet…" autocomplete="off" />
+              <input type="search" id="archive-search" placeholder={pg.search} autocomplete="off" />
             </label>
             <div class="view-toggle" role="group" aria-label="görünüm">
               <button type="button" data-view="grid" aria-pressed="true" aria-label="ızgara görünümü">

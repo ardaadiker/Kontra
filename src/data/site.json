@@ -1,0 +1,524 @@
+{
+ "seo": {
+  "title": "kontra | antireklam arşivi",
+  "titleSuffix": " | kontra",
+  "description": "İstanbul Bilgi Üniversitesi TVJ 291–292 Kontra dersinde öğrencilerin ürettiği antireklam spotları, afişler, kampanyalar ve yazılar. {ilk}’den bugüne arşiv.",
+  "image": {
+   "src": "/media/2022/04/dd.webp",
+   "thumb": "/media/2022/04/dd-t.webp",
+   "w": 1597,
+   "h": 1996,
+   "color": "rgb(168,168,168)",
+   "alt": "Maskeli Davut heykeli kabartması, gri bir duvar üzerinde"
+  }
+ },
+ "menu": {
+  "about": "nedir",
+  "works": "çalışmalar",
+  "years": "dönemler",
+  "video": "video",
+  "gallery": "galeri",
+  "home": "ana sayfa",
+  "footnote": "istanbul bilgi üniversitesi, tvj 291–292",
+  "teacherLabel": "ethem özgüven ↗",
+  "teacherUrl": "https://ethemozguven.com"
+ },
+ "home": {
+  "show": {
+   "marquee": true,
+   "manifesto": true,
+   "statement": true,
+   "define": true,
+   "years": true,
+   "spots": true,
+   "gallery": true,
+   "join": true
+  },
+  "kicker": "İstanbul Bilgi Üniversitesi\nTVJ 291–292 Kontra dersi",
+  "slogans": [
+   {
+    "ad": "sürekli daha fazla iste!",
+    "answer": "belki de daha az istemeliyiz."
+   },
+   {
+    "ad": "ne istiyorsan al, tüket.",
+    "answer": "tüketimi azalt, paylaş."
+   },
+   {
+    "ad": "kirlenmek güzeldir!",
+    "answer": "belki de kirlenmek güzel değildir."
+   },
+   {
+    "ad": "sen özelsin, farklısın.",
+    "answer": "tüketim kültürü bizi aynılaştırıyor."
+   },
+   {
+    "ad": "en güzeli, en güçlüsü, en büyüğü.",
+    "answer": "arkalarda kalanlar, mağdurlar."
+   },
+   {
+    "ad": "kullanmazsan aptalsın.",
+    "answer": "dayanışma, paylaşma, örgütlenme."
+   }
+  ],
+  "lead": "Öğrencilerin {ilk}’den bu yana ürettiği antireklam spotları, afişleri ve kampanyaları. Tüketimi değil paylaşmayı, en güçlüyü değil arkada kalanı anlatan {calisma} çalışma.",
+  "primaryButton": "çalışmalar",
+  "secondaryButton": "kontra nedir?",
+  "heroImage": {
+   "src": "/media/2022/04/dd.webp",
+   "thumb": "/media/2022/04/dd-t.webp",
+   "w": 1597,
+   "h": 1996,
+   "color": "rgb(168,168,168)",
+   "alt": "Maskeli Davut heykeli kabartması, gri bir duvar üzerinde"
+  },
+  "marqueeAds": [
+   "ne istiyorsan al",
+   "tüket",
+   "sürekli daha fazla iste",
+   "kirlenmek güzeldir",
+   "sen özelsin",
+   "kullanmazsan aptalsın",
+   "performans",
+   "verimlilik",
+   "başarı"
+  ],
+  "marqueeAnswers": [
+   "daha az iste",
+   "paylaş",
+   "dayanışma",
+   "örgütlenme",
+   "barış",
+   "hakça paylaşım",
+   "ekolojik denge",
+   "mağdurun sesi"
+  ],
+  "manifesto": {
+   "title": "nedir?",
+   "text": "Reklamlar hep aynı cümlelerle özellikle çocuğun ama aslında bireyin ve tüm toplumun şekillenmesinde, belleğin; kültürel ve toplumsal belleğin oluşumunda, tarihin ve ahlakın yeniden yaratımında ve yazılımında azımsanmayacak bir rol oynuyor. Çok basit olarak şunu söylüyor reklamlar:",
+   "ads": [
+    "Ne istiyorsan al, tüket,",
+    "kişisel hazların dışında hiç bir şey önemli değildir.",
+    "Almak istediğin şeyi almak için her yolu kullanabilirsin.",
+    "Kullanmazsan bu aptallıktır. Kullanmazsan aptalsın."
+   ],
+   "image": {
+    "src": "/media/2022/04/engin-akyurt-am7pcobpuie-unsplash-2.webp",
+    "thumb": "/media/2022/04/engin-akyurt-am7pcobpuie-unsplash-2-t.webp",
+    "w": 1800,
+    "h": 1350,
+    "color": "rgb(152,152,152)",
+    "alt": ""
+   }
+  },
+  "statement": {
+   "ad": "Sürekli daha fazla iste!",
+   "small": "belki de",
+   "lines": [
+    "Daha",
+    "az",
+    "istemeliyiz!"
+   ]
+  },
+  "define": {
+   "text": "Özellikle kitle iletişim araçlarını kullanarak insanları etkilemeyi hedefleyen afişler, logolar, web sayfaları, radyo spotları ve genellikle bir dakikadan kısa *antireklam* spotlarına bizim verdiğimiz ad **kontra**.",
+   "sub": "Bu çalışmalar tüketimi azaltmayı, paylaşmayı öneriyor. En güzel olmayanı, en güçlü olmayanı, en büyük olmayanı, aksine arkalarda kalanları, mağduru özne edinen kampanyalar, spotlar ve tasarımlar bunlar.",
+   "more": "yazının tamamı →",
+   "figures": {
+    "works": "çalışma",
+    "videos": "spot ve video",
+    "images": "afiş ve fotoğraf",
+    "periods": "dönem, {ilk}–{son}"
+   }
+  },
+  "years": {
+   "title": "dönemler",
+   "text": "Her güz ve bahar dönemi yeni bir sınıf, yeni sorunlar, yeni kontralar. {ilk}’den {son}’e kadar arşiv.",
+   "hint": "kaydırdıkça ilerle →",
+   "end": "tüm\ndönemler"
+  },
+  "spots": {
+   "title": "spotlar",
+   "text": "Genellikle bir dakikadan kısa, televizyon ve internet için üretilmiş antireklam filmleri.",
+   "button": "tüm videolar ({video})",
+   "mode": "auto",
+   "picks": []
+  },
+  "gallery": {
+   "title": "afişler,\nfotoğraflar,\nkampanyalar",
+   "button": "galeriye git"
+  },
+  "join": {
+   "title": "Herkes için yapacak bir iş var:",
+   "tasks": [
+    "sorunu araştırmak",
+    "tanımlamak",
+    "metni oluşturmak",
+    "senaryo yazmak",
+    "iletişimleri sağlamak",
+    "fotoğrafları çekmek",
+    "basmak",
+    "web sayfasını yapmak"
+   ],
+   "text": "Ekolojik ve etik sorunları gerçek anlamda önemsiyor, bu kavramlardan “sosyal sorumluluk”, “misyon”, “insani bir borç” değil de, hakikaten gerçek bir soruna dair bir yaratım sürecinin parçası olmak anlamında etkileniyor ve size benzer insanlarla birlikte olmayı anlamlı buluyorsanız bize katılabilirsiniz.",
+   "reach": "Kampanyalar ve spotlar neredeyse tüm ulusal medyada, ana akım ve yerel televizyonlarda gösterildi. Uluslararası alanda festivaller, STK’lar ve üniversiteler tarafından kullanıldı, kullanılıyor:",
+   "countries": [
+    "Brezilya",
+    "İtalya",
+    "İspanya",
+    "Suriye",
+    "Fas",
+    "Fransa"
+   ],
+   "countriesMore": "ve birçok farklı ülke"
+  }
+ },
+ "pages": {
+  "works": {
+   "title": "çalışmalar",
+   "lead": "{ilk}’den {son}’e, {donem} dönemde üretilen **{calisma}** çalışma.",
+   "search": "ara: plastik, mülteci, şiddet…",
+   "description": "Kontra dersinde {ilk}–{son} arasında üretilen {calisma} çalışma: antireklam spotları, afişler, kampanyalar ve yazılar."
+  },
+  "years": {
+   "title": "dönemler",
+   "lead": "Her yıl yeni bir sınıf, yeni sorunlar ve yeni kontralar. Bir döneme tıklayarak o yılın bütün çalışmalarını görebilirsiniz.",
+   "description": "Kontra dersinin {ilk}–{son} arasındaki {donem} dönemi ve her dönemde üretilen çalışmalar."
+  },
+  "video": {
+   "title": "video",
+   "lead": "Televizyon ve internet için üretilmiş, çoğu bir dakikadan kısa **{video}** spot. İzlemek için tıklayın; ok tuşlarıyla bir sonrakine geçebilirsiniz.",
+   "description": "Kontra dersinde üretilen {video} antireklam spotu ve video. Genellikle bir dakikadan kısa sosyal spotlar."
+  },
+  "gallery": {
+   "title": "galeri",
+   "lead": "Afişler, billboard tasarımları, kampanya ve atölye fotoğrafları: **{gorsel}** görsel. Büyütmek için tıklayın.",
+   "description": "Kontra çalışmalarından {gorsel} afiş, fotoğraf ve kampanya görseli."
+  },
+  "notFound": {
+   "title": "~~aradığın sayfa~~ burada değil.",
+   "text": "Belki de daha azına ihtiyacın vardır. Yine de arşiv burada:"
+  }
+ },
+ "about": {
+  "title": "nedir?",
+  "description": "Kontra nedir? Reklamın diline karşı antireklam spotları, afişler ve kampanyalar üreten bir öğretim süreci ve bir grup.",
+  "image": {
+   "src": "/media/2022/04/dd.webp",
+   "thumb": "/media/2022/04/dd-t.webp",
+   "w": 1597,
+   "h": 1996,
+   "color": "rgb(168,168,168)",
+   "alt": "Maskeli Davut heykeli kabartması, gri bir duvar üzerinde"
+  },
+  "tr": {
+   "button": "çalışmalara git",
+   "blocks": [
+    {
+     "type": "lead",
+     "text": "Reklamlar hep aynı cümlelerle özellikle çocuğun ama aslında bireyin ve tüm toplumun şekillenmesinde, belleğin; kültürel ve toplumsal belleğin oluşumunda, tarihin ve ahlakın yeniden yaratımında ve yazılımında azımsanmayacak bir rol oynuyor. Çok basit olarak şunu söylüyor reklamlar: *Ne istiyorsan al, tüket, kişisel hazların dışında hiç bir şey önemli değildir. Almak istediğin şeyi almak için her yolu kullanabilirsin. Kullanmazsan bu aptallıktır. Kullanmazsan aptalsın.*"
+    },
+    {
+     "type": "ad",
+     "text": "Sürekli daha fazla iste!"
+    },
+    {
+     "type": "p",
+     "text": "Doğa bize bir süredir bitmekte olduğunun ciddi işaretlerini gönderiyor ve biz büyük bir gayretle süreci hızlandırıyoruz. Adı gelişmiş olan ülkeler bu delirium sürecinde en başı çekiyor. İşte BP, Shell, Facebook. Kanada’nın Alberta Eyaleti’ndeki petrol çamuru üretimi, Hollanda’nın başı çektiği hibrit tohum endüstrisi, nükleer enerji ve silahlanma."
+    },
+    {
+     "type": "p",
+     "text": "Yeni bakışlar, alternatif yaşam biçimleri alternatif enerjiler bulmak ve geliştirmek zorundayız."
+    },
+    {
+     "type": "pull",
+     "text": "belki de **Daha *az* istemeliyiz!**"
+    },
+    {
+     "type": "p",
+     "text": "Barışamıyoruz. Barışamadığımız gibi, aksine şiddetin ve sömürünün arttığına dair çok somut veriler var. Tüm bunlardan, tüm bu adaletsizlik ve eşitsizlikten, tamamen semirmeye ve büyümeye terkedilmiş azgın bir tüketim kültüründen ve onun ekini ve çevreyi çölleştiren etkisinden şüphesiz sistem, reklamlar ve ÇÜŞ (çok uluslu şirketler) önemli derecede sorumlu."
+    },
+    {
+     "type": "p",
+     "text": "Herkesin çok özgün, özel ve farklı olduğu söylemi arkasında bu tüketim kültürü bireyleri aynılaştırıyor ekini ve ekolojik çevreyi yok ediyor. Hem de koruduğunu söyleyerek. Kavramları ve dili anlaşılmaz bir karmaşa haline getiriyor, elimizdeki tek geçerli sözlük sahte bir terminoloji ve sahte açıklamalarla dolu. ~~Şeffaflık~~, ~~geri dönüşüm~~, ~~sürdürülebilirlik~~, ~~verimlilik~~, ~~performans~~, ~~başarı~~. Tüm bunların ne demek olduğuna baktığımızda elimizdeki sözlük yalan söylüyor. Şeffaf toplum teşhircilik aslında. Performans kriterleri tam da hasta bir toplum yaratıyor. Verimlilik mutsuzluk…"
+    },
+    {
+     "type": "p",
+     "text": "Mağdurun sesi gittikçe daha kısılıyor, hiç duyulmaz oluyor, haklar sürekli ihlal ediliyor ve bu neredeyse normal bir durum haline geliyor. Örgütlenmenin önünde, anadillerin önünde, cinsel seçimlerin önünde, çalışanın haklarının önünde ciddi engeller var. Ve bütün bu eşitsizliği kanıksamaya başlayan bir toplum var. “dayanışma”, “paylaşma”, “örgütlenme” kelimeleri unutuldu."
+    },
+    {
+     "type": "statement",
+     "text": "**kontra** ekolojik denge ve çeşitliliğin, ötekinin haklarına duyulan içten saygının, barış ve uygarlığın temel koşulu olduğunu kabul eder."
+    },
+    {
+     "type": "p",
+     "text": "Kontra sivil toplum kuruluşlarının en azından önemli bir kısmının ve bir çok sosyal sorumluluk projelerinin baş aktör ve özne değil ama tartışılan konulardan bazıları olarak ele alındığı bir öğretim süreci. Bu tür bir eleştirel bakış “yeşil badana” (green washing) sürecinin olağanüstü bir yaygınlık kazandığı bu süreçte anlamlı ve gerekli olabilir diye düşünüyoruz. Hiç şüphesiz sivil alan da kirlenmeden tamamen muaf olamaz."
+    },
+    {
+     "type": "pull",
+     "text": "Belki de ***kirlenmek güzel değildir!***"
+    },
+    {
+     "type": "p",
+     "text": "Özellikle kitle iletişim araçlarını (medyayı) kullanarak insanları etkilemeyi hedefleyen afişler, logolar, web sayfaları, radyo spotları ve genellikle bir dakikadan kısa ***antireklam*** spotlarına bizim verdiğimiz ad ***kontra***. Bu çalışmalar tüketimi azaltmayı, paylaşmayı öneriyor. En güzel olmayanı, en güçlü olmayanı, en büyük olmayanı, aksine arkalarda kalanları, mağduru özne edinen kampanyalar, spotlar ve tasarımlar bunlar. Barış ve dayanışma öneriyorlar. Yeni bir tüketim anlayışı ve bakış öneriyorlar."
+    },
+    {
+     "type": "p",
+     "text": "Yaklaşık yirmi yıldır bu konularla ilgili, içinde mühendis, doktor, mimar, sanatçı, öğrenci, eğiticilerin bulunduğu bir grubuz. Bu propaganda formatını geliştirmeye çalışıyor ve yoğun olarak kullanıyor, spotlar, web sayfaları, afiş tasarımları yapıyoruz: Ekolojik ve etik sorunları gerçek anlamda önemsiyor, bu kavramlardan “iyi bir insanın yapması gereken bir ödev” ya da “sosyal sorumluluk”, “misyon”, “insani bir borç” değil de, hakikaten gerçek bir soruna dair bir yaratım sürecinin parçası olmak anlamında etkileniyor ve size benzer insanlarla birlikte olmayı anlamlı buluyorsanız bize katılabilirsiniz. Herkes için yapacak bir iş var: sorunu araştırmak, tanımlamak, metni oluşturmak, senaryo yazmak, iletişimleri sağlamak, fotoğrafları çekmek, basmak, web sayfasını yapmak…"
+    },
+    {
+     "type": "p",
+     "text": "Yaptığımız kampanyalar, spotlar neredeyse tüm ulusal medyada ve sanal ortamlarda yer aldı, ana akım ve yerel televizyonlarda gösterildi. Uluslararası alanda Brezilya / Belo Horizonte Eyaleti Rede Minas Televizyonu, İtalya’da, İspanya, Suriye, Fas, Fransa ve birçok farklı ülkede festivaller, STK’lar, üniversiteler tarafından kullanıldı, kullanılıyor."
+    },
+    {
+     "type": "p",
+     "text": "Konuları çoklukla durum ve ihtiyaçlar belirledi, amaçlanan daha barışçı ve adil bir dünya, dayanışma, hakça paylaşım. Spotların ve kampanyaların tüm haklarını karşılıksız olarak gerçek sahiplerine; kamuya devrettik."
+    },
+    {
+     "type": "end",
+     "text": "Bu mecrada geçtiğimiz yıllarda üretilen öğrenci çalışmalarının önemli bir kısmını bulabilirsiniz."
+    }
+   ]
+  },
+  "en": {
+   "button": "see the works",
+   "blocks": [
+    {
+     "type": "lead",
+     "text": "Advertisements, always employing the same phrases and tactics, play a significant role in shaping children—and thus individuals and the entire society—as well as in forming memory, cultural and social memory, and in recreating and rewriting history and morality. Essentially, advertisements simply tell us: *Take whatever you desire, consume it; nothing beyond personal pleasure is important. Do whatever it takes to get what you want. If you don't, you're foolish. If you don't, you're stupid.*"
+    },
+    {
+     "type": "ad",
+     "text": "Always desire more!"
+    },
+    {
+     "type": "p",
+     "text": "Nature has been sending us serious signals that it's nearing its end, yet we are actively accelerating this process. Countries labeled \"developed\" are leading this madness. Just look at BP, Shell, the pollution spreading from the Gulf of Mexico, the exploitative and polluting practices in Nigeria, Congo, Kenya, and other countries. Consider oil sand production in Alberta, Canada; the hybrid seed industry led by the Netherlands; nuclear armament; the destruction of forests; cattle feed shipped from Argentina to the EU..."
+    },
+    {
+     "type": "p",
+     "text": "We must find and develop new perspectives, alternative lifestyles, and alternative energies. Perhaps, contrary to what advertisements claim:"
+    },
+    {
+     "type": "pull",
+     "text": "**We should desire** ***less!***"
+    },
+    {
+     "type": "p",
+     "text": "We fail to achieve peace. Not only are we failing, but concrete evidence shows violence and exploitation are increasing. Advertising, as the smiling face of large corporations, bears significant responsibility for all these injustices and inequalities, for this unchecked culture of consumption, and its devastating effect on agriculture and the environment."
+    },
+    {
+     "type": "p",
+     "text": "The discourse claiming everyone is unique, special, and different masks a terrifying culture of consumption that homogenizes individuals and destroys both culture and ecology, ironically claiming to protect them. It muddles concepts and language into incomprehensible confusion, forcing slogans like \"getting dirty is good.\" Mix ink, mud, or anything else into a glass of drinking water, then reconsider this slogan. See if getting dirty really is good."
+    },
+    {
+     "type": "ad",
+     "text": "Getting dirty is good!"
+    },
+    {
+     "type": "p",
+     "text": "The voices of victims are increasingly silenced, becoming inaudible; rights are constantly violated, and this has become normalized. There are significant barriers against organizing, native languages, sexual orientations, and workers' rights. Society has grown accustomed to this inequality. Concepts like solidarity, sharing, and organizing are forgotten."
+    },
+    {
+     "type": "statement",
+     "text": "**\"kontra\"** accepts ecological balance, diversity, genuine respect for the rights of others, and peace as fundamental conditions of civilization."
+    },
+    {
+     "type": "p",
+     "text": "\"kontra\" views NGOs and social responsibility projects not always as the primary actors, but as subjects worthy of discussion within educational processes when necessary. Undoubtedly, civil spaces are also polluted, sometimes even more so than commercial and mainstream areas."
+    },
+    {
+     "type": "pull",
+     "text": "Undoubtedly, ***getting dirty is not good!***"
+    },
+    {
+     "type": "p",
+     "text": "We call \"kontra\" the posters, logos, web pages, radio spots, and anti-advertisement videos generally shorter than a minute, aimed at influencing people through mass media and social media. These works propose reducing consumption and sharing. They emphasize not the most beautiful, strongest, or largest but rather those left behind, the victims. They promote peace and solidarity, proposing new ethics and an alternative consumption model."
+    },
+    {
+     "type": "p",
+     "text": "For about thirty-five years, we—a group of artists, students, educators, and activists—have been addressing these issues, developing this propaganda format. We've supported workers, villagers, and produced campaigns on numerous social and environmental themes. Our campaigns have been featured in national and international media."
+    },
+    {
+     "type": "p",
+     "text": "All rights of these spots and campaigns have been unconditionally transferred to their true owners: the public."
+    },
+    {
+     "type": "end",
+     "text": "These films have no reserved rights. All rights belong to the public."
+    }
+   ]
+  },
+  "contributorsTitle": "katkıda bulunanlar",
+  "contributorsText": "Yıllar içinde kontraya emek veren sanatçılar, yazarlar, öğrenciler, eğitimciler ve aktivistlerden bazıları.",
+  "contributors": [
+   "Abu Ali",
+   "Ahu Yoğtu",
+   "Alcalica",
+   "Ali İhsan Sayın",
+   "Adil Çetinkaya",
+   "Alp Üçok",
+   "Alaattin Timur",
+   "Ali Nesin",
+   "Aziz Nesin",
+   "Alicem Şimşek",
+   "Alin Taşciyan",
+   "Alper Maral",
+   "Arif Şavklı",
+   "Aslı Odman",
+   "Aksel Anıl",
+   "Altuğ Ünüvar",
+   "Asime Can Özözer",
+   "Ayşegül Selenga",
+   "Ayşe Nacar",
+   "Aykan Özener",
+   "Bahar Çuhadar",
+   "Banu Acun",
+   "Banu Güven",
+   "Berrin Demir",
+   "Beyza Aksoy",
+   "Beyza Kabadayı",
+   "Bülent Özcan",
+   "Birol Demir",
+   "Birhan Taşkıran",
+   "Can Aydın",
+   "Cem Hakverdi",
+   "Dilek Gürsoy",
+   "Dursun Gökdağ",
+   "Delizia Flaccavento",
+   "Deniz Kurşunlu",
+   "Dylan Pank",
+   "Eduardo Jesus",
+   "Elif Canan Onat",
+   "Efi Latsoudi",
+   "Egecan Çitim",
+   "Elif Selen Ay",
+   "Emre Kongar",
+   "Ergi İşbilen",
+   "Esra Açıkgöz",
+   "Erol Katırcıoğlu",
+   "Evin Özgüven",
+   "Ekremcan Bakır",
+   "Erden Özer Yalçınkaya",
+   "Erwin Lucius",
+   "Feyyaz Yaman",
+   "Figen Marangoz",
+   "Filiz Özcan",
+   "Funda Alp",
+   "Gabrielle Soucheyere",
+   "Gaetano Capizzi",
+   "Gökhan Eryaman",
+   "Gökçe Uysal",
+   "Güneş Çoban",
+   "Halil Kandemir",
+   "Hasan Saltık",
+   "Hilmi Etikan",
+   "Işın Önol",
+   "İsmail Duman",
+   "İlknur Ulutak",
+   "İrem Şimşek",
+   "Jakub Michalski",
+   "Ilgın Akarsu",
+   "Kaan Okçuoğlu",
+   "Kamil Saka",
+   "Kiborg",
+   "Kenan Ağyel",
+   "Levent Menekay",
+   "Levent Kömür",
+   "Lothar Schmidt",
+   "Margerete Bidlingmeier",
+   "Maya Bogojevic",
+   "Mehmet Payaslıoğlu",
+   "Mert Kaan Bıldırcın",
+   "Mesut Kılıç",
+   "Nabi Avcı",
+   "Naci Güçhan",
+   "Nigar Ağyel",
+   "Nazmi Ulutak",
+   "Nevzat Arı",
+   "Nisan Şir",
+   "Nurçay Türkoğlu",
+   "Oğuz Yenen",
+   "Oğuz Peri",
+   "Ozan Adam",
+   "Ömer Faruk Arabacı",
+   "Özcan Germiyanoğlu",
+   "Özlem Özen",
+   "Osman Umuroğlu",
+   "Osman Varolsun",
+   "Pavlina Lazaridou",
+   "Petra Holzer",
+   "Pınar Akıskalıoğlu",
+   "Replikas",
+   "Seda Portakal",
+   "Selen Şentürk",
+   "Serdar Gürmen",
+   "Simge Yıldırım",
+   "Selçuk Gürışık",
+   "Selçuk Erzurumlu",
+   "Seçkin Uysal",
+   "Seçkin Çelebi",
+   "Seray Genç",
+   "Serkan Çiftçi",
+   "Sofia Verza",
+   "Solange Farkas",
+   "Süleyman Evran",
+   "Taylan Özgür Ukşal",
+   "Tolga Böyük",
+   "Tuğrul Eryılmaz",
+   "Walter Pucher",
+   "Ulaş Beşoklar",
+   "Yiğit Ekmekçi",
+   "Zafer Topaloğlu",
+   "Zekiye Tüge Topçu"
+  ],
+  "teacher": {
+   "show": true,
+   "kicker": "dersi veren",
+   "name": "Ethem Özgüven",
+   "bio": [
+    "Anadolu Üniversitesi ve Marmara Üniversitesi’nde sinema ve televizyon okudu, İstanbul Bilgi Üniversitesi’nde ders veriyor. Belgeselci olarak 1990’lardan bu yana siyasi ve çevresel direnişleri, insan hakları ve emek hakları hareketlerini izliyor. Video sanatçısı olarak çağdaş metropollerde insan hayatının meselelerini ele alıyor: teknik ve görsel iktidar, bireyin yalnızlaşması, korku ve empati kaybı.",
+    "90’larda videonun görsel olanaklarını araştırırken ve o yıllarda yeni kurulan özel televizyonların gençlere ve devlet televizyonunda sesi duyulmayanlara verdiği (hemen bozulan) çeşitlilik ve erişim vaadi karşısında KONTRA kavramını geliştirdi. Bu kavram ticari reklamcılığın pek çok öğesini kullanıyor; ancak ajansların tüketim nesnelerine dayanan yıpranmış yollarını reddedip onların yerine toplumsal, çevresel ve haklarla ilgili meseleleri koyuyor.",
+    "Belgeselleri ve video çalışmaları 50’den fazla ülkede birçok önemli festival ve platformda gösterildi. BIFED – Uluslararası Bozcaada Ekolojik Belgesel Festivali’nin koordinatörü."
+   ],
+   "linkLabel": "ethemozguven.com ↗",
+   "url": "https://ethemozguven.com",
+   "image": {
+    "src": "/img/stone.webp",
+    "thumb": "/img/stone.webp",
+    "w": 700,
+    "h": 457,
+    "color": "rgb(200,200,200)",
+    "alt": "Üzerine balık resmedilmiş taş"
+   }
+  }
+ },
+ "footer": {
+  "statement": "tüm hakları ~~saklıdır~~ kamuya aittir.",
+  "aboutTitle": "kontra",
+  "about": [
+   "İstanbul Bilgi Üniversitesi TVJ 291–292 “Kontra: Social Spots for Television” dersinde {ilk}’den bu yana üretilen antireklam spotları, afişler ve kampanyalar.",
+   "Spotların ve kampanyaların tüm hakları karşılıksız olarak kamuya devredilmiştir."
+  ],
+  "linksTitle": "bağlantılar",
+  "links": [
+   {
+    "label": "ethem özgüven ↗",
+    "url": "https://ethemozguven.com"
+   },
+   {
+    "label": "bilgi üniversitesi ↗",
+    "url": "https://www.bilgi.edu.tr"
+   }
+  ],
+  "image": {
+   "src": "/img/stone.webp",
+   "thumb": "/img/stone.webp",
+   "w": 700,
+   "h": 457,
+   "color": "rgb(200,200,200)",
+   "alt": "Üzerine balık resmedilmiş taş"
+  }
+ },
+ "years": {}
+}

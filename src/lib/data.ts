@@ -1,38 +1,17 @@
 import worksJson from '../data/works.json';
-import yearsJson from '../data/years.json';
-import heroJson from '../data/hero.json';
+import siteJson from '../data/site.json';
+import videosJson from '../data/videos.json';
+import { deriveWork, deriveYears, sortWorks, type WorkSource, type VideoMeta, type YearNote, type Work, type Img, type Video, type Year, type WorkType } from './content';
+import { fill as fillTokens, inline as inlineFmt, type InlineOptions, type Counts } from './text';
 
-export type Img = { src: string; thumb: string; w: number; h: number; color: string; alt?: string; caption?: string; fromVideo?: boolean };
-export type Video = {
-  provider: 'vimeo' | 'youtube';
-  id: string;
-  title: string;
-  author: string;
-  duration: number;
-  ratio: number;
-  thumb: Img | null;
-};
-export type WorkType = 'video' | 'gorsel' | 'yazi';
-export type Work = {
-  slug: string;
-  title: string;
-  date: string;
-  year: number;
-  excerpt: string;
-  html: string;
-  cover: Img | null;
-  images: Img[];
-  videos: Video[];
-  types: WorkType[];
-  words: number;
-  readMin: number;
-  lang: 'tr' | 'en';
-};
-export type Year = { year: number; count: number; videos: number; images: number; cover: Img | null; titles: string[] };
+export type { Work, Img, Video, Year, WorkType };
 
-export const works = worksJson as unknown as Work[];
-export const years = yearsJson as unknown as Year[];
-export const hero = heroJson as unknown as { david: Img; forest: Img };
+const meta = videosJson as unknown as Record<string, VideoMeta>;
+export const site = siteJson as unknown as SiteContent;
+
+/** Yalnızca "yayında" olan çalışmalar sitede görünür. */
+export const works: Work[] = sortWorks((worksJson as unknown as WorkSource[]).filter((w) => (w.status || 'yayinda') === 'yayinda').map((w) => deriveWork(w, meta)));
+export const years: Year[] = deriveYears(works, site.years as Record<string, YearNote>);
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 /** Site içi yol: alt klasöre yayınlamada (BASE_PATH) doğru çalışır. */
@@ -71,14 +50,21 @@ export function searchKey(s: string) {
     .trim();
 }
 
+const yearNums = years.map((y) => y.year);
 export const totals = {
   works: works.length,
   videos: works.reduce((n, w) => n + w.videos.length, 0),
   images: works.reduce((n, w) => n + w.images.filter((i) => !i.fromVideo).length, 0),
-  first: Math.min(...years.map((y) => y.year)),
-  last: Math.max(...years.map((y) => y.year)),
+  first: yearNums.length ? Math.min(...yearNums) : new Date().getFullYear(),
+  last: yearNums.length ? Math.max(...yearNums) : new Date().getFullYear(),
   periods: years.length,
 };
+
+const counts: Counts = { ilk: totals.first, son: totals.last, calisma: totals.works, video: totals.videos, gorsel: totals.images, donem: totals.periods };
+/** Paneldeki metin: sayıları yerleştirir (düz metin). */
+export const fill = (s: string) => fillTokens(s, counts);
+/** Paneldeki metin: sayılar + kalın/italik/üstü çizili/bağlantı (HTML). */
+export const md = (s: string, o: InlineOptions = {}) => inlineFmt(fillTokens(s, counts), { base: BASE, ...o });
 
 export type VideoEntry = Video & { work: Work; label: string };
 export const allVideos: VideoEntry[] = works.flatMap((w) =>
@@ -123,3 +109,49 @@ export function neighbors(w: Work) {
   const i = works.indexOf(w);
   return { newer: works[i - 1] || works[works.length - 1], older: works[i + 1] || works[0] };
 }
+
+// ---------------------------------------------------------------- site.json türleri
+export type SiteImg = Img & { alt?: string };
+export type AboutBlock = { type: 'lead' | 'p' | 'pull' | 'ad' | 'statement' | 'end'; text: string };
+export type SiteContent = {
+  seo: { title: string; titleSuffix: string; description: string; image: SiteImg };
+  menu: { about: string; works: string; years: string; video: string; gallery: string; home: string; footnote: string; teacherLabel: string; teacherUrl: string };
+  home: {
+    show: Record<'marquee' | 'manifesto' | 'statement' | 'define' | 'years' | 'spots' | 'gallery' | 'join', boolean>;
+    kicker: string;
+    slogans: { ad: string; answer: string }[];
+    lead: string;
+    primaryButton: string;
+    secondaryButton: string;
+    heroImage: SiteImg;
+    marqueeAds: string[];
+    marqueeAnswers: string[];
+    manifesto: { title: string; text: string; ads: string[]; image: SiteImg };
+    statement: { ad: string; small: string; lines: string[] };
+    define: { text: string; sub: string; more: string; figures: { works: string; videos: string; images: string; periods: string } };
+    years: { title: string; text: string; hint: string; end: string };
+    spots: { title: string; text: string; button: string; mode: 'auto' | 'manual'; picks: string[] };
+    gallery: { title: string; button: string };
+    join: { title: string; tasks: string[]; text: string; reach: string; countries: string[]; countriesMore: string };
+  };
+  pages: {
+    works: { title: string; lead: string; search: string; description: string };
+    years: { title: string; lead: string; description: string };
+    video: { title: string; lead: string; description: string };
+    gallery: { title: string; lead: string; description: string };
+    notFound: { title: string; text: string };
+  };
+  about: {
+    title: string;
+    description: string;
+    image: SiteImg;
+    tr: { button: string; blocks: AboutBlock[] };
+    en: { button: string; blocks: AboutBlock[] };
+    contributorsTitle: string;
+    contributorsText: string;
+    contributors: string[];
+    teacher: { show: boolean; kicker: string; name: string; bio: string[]; linkLabel: string; url: string; image: SiteImg };
+  };
+  footer: { statement: string; aboutTitle: string; about: string[]; linksTitle: string; links: { label: string; url: string }[]; image: SiteImg };
+  years: Record<string, YearNote>;
+};

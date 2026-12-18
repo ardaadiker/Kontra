@@ -8,8 +8,7 @@
     "build": "astro build",
     "build:offline": "astro build && node scripts/offline.mjs",
     "preview": "astro preview",
-    "check": "astro check",
-    "import": "node scripts/import-wp.mjs"
+    "check": "astro check"
   },
   "dependencies": {
     "@fontsource-variable/josefin-sans": "^5.3.1",

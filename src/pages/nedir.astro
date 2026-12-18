@@ -1,180 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
-import { url, hero } from '../lib/data';
+import { url, site, md, fill, type AboutBlock } from '../lib/data';
 
-// ethemozguven.com/kontra sayfasındaki katkıda bulunanlar listesi
-const contributors =
-  'Abu Ali, Ahu Yoğtu, Alcalica, Ali İhsan Sayın, Adil Çetinkaya, Alp Üçok, Alaattin Timur, Ali Nesin, Aziz Nesin, Alicem Şimşek, Alin Taşciyan, Alper Maral, Arif Şavklı, Aslı Odman, Aksel Anıl, Altuğ Ünüvar, Asime Can Özözer, Ayşegül Selenga, Ayşe Nacar, Aykan Özener, Bahar Çuhadar, Banu Acun, Banu Güven, Berrin Demir, Beyza Aksoy, Beyza Kabadayı, Bülent Özcan, Birol Demir, Birhan Taşkıran, Can Aydın, Cem Hakverdi, Dilek Gürsoy, Dursun Gökdağ, Delizia Flaccavento, Deniz Kurşunlu, Dylan Pank, Eduardo Jesus, Elif Canan Onat, Efi Latsoudi, Egecan Çitim, Elif Selen Ay, Emre Kongar, Ergi İşbilen, Esra Açıkgöz, Erol Katırcıoğlu, Evin Özgüven, Ekremcan Bakır, Erden Özer Yalçınkaya, Erwin Lucius, Feyyaz Yaman, Figen Marangoz, Filiz Özcan, Funda Alp, Gabrielle Soucheyere, Gaetano Capizzi, Gökhan Eryaman, Gökçe Uysal, Güneş Çoban, Halil Kandemir, Hasan Saltık, Hilmi Etikan, Işın Önol, İsmail Duman, İlknur Ulutak, İrem Şimşek, Jakub Michalski, Ilgın Akarsu, Kaan Okçuoğlu, Kamil Saka, Kiborg, Kenan Ağyel, Levent Menekay, Levent Kömür, Lothar Schmidt, Margerete Bidlingmeier, Maya Bogojevic, Mehmet Payaslıoğlu, Mert Kaan Bıldırcın, Mesut Kılıç, Nabi Avcı, Naci Güçhan, Nigar Ağyel, Nazmi Ulutak, Nevzat Arı, Nisan Şir, Nurçay Türkoğlu, Oğuz Yenen, Oğuz Peri, Ozan Adam, Ömer Faruk Arabacı, Özcan Germiyanoğlu, Özlem Özen, Osman Umuroğlu, Osman Varolsun, Pavlina Lazaridou, Petra Holzer, Pınar Akıskalıoğlu, Replikas, Seda Portakal, Selen Şentürk, Serdar Gürmen, Simge Yıldırım, Selçuk Gürışık, Selçuk Erzurumlu, Seçkin Uysal, Seçkin Çelebi, Seray Genç, Serkan Çiftçi, Sofia Verza, Solange Farkas, Süleyman Evran, Taylan Özgür Ukşal, Tolga Böyük, Tuğrul Eryılmaz, Walter Pucher, Ulaş Beşoklar, Yiğit Ekmekçi, Zafer Topaloğlu, Zekiye Tüge Topçu'.split(
-    ', ',
-  );
+const ab = site.about;
+const contributors = ab.contributors.map((c) => c.trim()).filter(Boolean);
+const t = ab.teacher;
+const cls: Record<AboutBlock['type'], string> = { lead: 'nd-lead', p: '', pull: 'nd-pull', ad: 'nd-pull nd-pull--ad', statement: 'nd-statement', end: 'nd-end' };
+const html = (b: AboutBlock) => (b.type === 'ad' ? `<span class="strike is-pending">${md(b.text, { strike: 'strike' })}</span>` : md(b.text, { strike: 'strike strike--thin is-pending', stagger: 0.1 }));
+const langs = [
+  { code: 'tr', label: 'türkçe', data: ab.tr },
+  { code: 'en', label: 'english', data: ab.en },
+].filter((l) => l.data.blocks.length > 0);
 ---
 
-<Base title="nedir?" description="Kontra nedir? Reklamın diline karşı antireklam spotları, afişler ve kampanyalar üreten bir öğretim süreci ve bir grup.">
+<Base title={ab.title} description={fill(ab.description)} image={ab.image?.src ? url(ab.image.src) : undefined}>
   <section class="page-head nd-head">
     <div class="wrap page-head__row">
-      <h1 class="t-giant" data-split="now">nedir?</h1>
-      <div class="nd-lang" role="group" aria-label="dil seçimi" data-reveal="up">
-        <button type="button" class="chip" aria-pressed="true" data-lang="tr">türkçe</button>
-        <button type="button" class="chip" aria-pressed="false" data-lang="en">english</button>
-      </div>
+      <h1 class="t-giant" data-split="now">{ab.title}</h1>
+      {
+        langs.length > 1 && (
+          <div class="nd-lang" role="group" aria-label="dil seçimi" data-reveal="up">
+            {langs.map((l, i) => (
+              <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-lang={l.code}>
+                {l.label}
+              </button>
+            ))}
+          </div>
+        )
+      }
     </div>
   </section>
 
   <section class="nd-body">
     <div class="wrap nd-grid">
       <aside class="nd-aside">
-        <figure class="nd-figure media" data-reveal="clip">
-          <img src={url(hero.david.src)} width={hero.david.w} height={hero.david.h} alt="Maskeli Davut heykeli kabartması" style={`background:${hero.david.color}`} />
-        </figure>
+        {
+          ab.image?.src && (
+            <figure class="nd-figure media" data-reveal="clip">
+              <img src={url(ab.image.src)} width={ab.image.w} height={ab.image.h} alt={ab.image.alt || ''} style={`background:${ab.image.color}`} />
+            </figure>
+          )
+        }
       </aside>
 
-      <!-- ===================================================== Türkçe (kontratvrp.wordpress.com ana sayfasındaki metin) -->
-      <article class="nd-text" lang="tr" data-lang-panel="tr">
-        <p class="nd-lead">
-          Reklamlar hep aynı cümlelerle özellikle çocuğun ama aslında bireyin ve tüm toplumun şekillenmesinde, belleğin; kültürel ve toplumsal belleğin oluşumunda, tarihin ve
-          ahlakın yeniden yaratımında ve yazılımında azımsanmayacak bir rol oynuyor. Çok basit olarak şunu söylüyor reklamlar: <em
-            >Ne istiyorsan al, tüket, kişisel hazların dışında hiç bir şey önemli değildir. Almak istediğin şeyi almak için her yolu kullanabilirsin. Kullanmazsan bu
-            aptallıktır. Kullanmazsan aptalsın.</em
-          >
-        </p>
-        <p class="nd-pull nd-pull--ad"><span class="strike is-pending">Sürekli daha fazla iste!</span></p>
-        <p>
-          Doğa bize bir süredir bitmekte olduğunun ciddi işaretlerini gönderiyor ve biz büyük bir gayretle süreci hızlandırıyoruz. Adı gelişmiş olan ülkeler bu delirium
-          sürecinde en başı çekiyor. İşte BP, Shell, Facebook. Kanada’nın Alberta Eyaleti’ndeki petrol çamuru üretimi, Hollanda’nın başı çektiği hibrit tohum endüstrisi,
-          nükleer enerji ve silahlanma.
-        </p>
-        <p>Yeni bakışlar, alternatif yaşam biçimleri alternatif enerjiler bulmak ve geliştirmek zorundayız.</p>
-        <p class="nd-pull">belki de <strong>Daha <em>az</em> istemeliyiz!</strong></p>
-        <p>
-          Barışamıyoruz. Barışamadığımız gibi, aksine şiddetin ve sömürünün arttığına dair çok somut veriler var. Tüm bunlardan, tüm bu adaletsizlik ve eşitsizlikten,
-          tamamen semirmeye ve büyümeye terkedilmiş azgın bir tüketim kültüründen ve onun ekini ve çevreyi çölleştiren etkisinden şüphesiz sistem, reklamlar ve ÇÜŞ (çok
-          uluslu şirketler) önemli derecede sorumlu.
-        </p>
-        <p>
-          Herkesin çok özgün, özel ve farklı olduğu söylemi arkasında bu tüketim kültürü bireyleri aynılaştırıyor ekini ve ekolojik çevreyi yok ediyor. Hem de koruduğunu
-          söyleyerek. Kavramları ve dili anlaşılmaz bir karmaşa haline getiriyor, elimizdeki tek geçerli sözlük sahte bir terminoloji ve sahte açıklamalarla dolu.{' '}
-          <span class="nd-words"
-            ><span class="strike strike--thin is-pending">Şeffaflık</span>, <span class="strike strike--thin is-pending" data-delay="0.25">geri dönüşüm</span>,{' '}
-            <span class="strike strike--thin is-pending" data-delay="0.35">sürdürülebilirlik</span>, <span class="strike strike--thin is-pending" data-delay="0.45"
-              >verimlilik</span
-            >, <span class="strike strike--thin is-pending" data-delay="0.55">performans</span>, <span class="strike strike--thin is-pending" data-delay="0.65">başarı</span
-            ></span
-          >. Tüm bunların ne demek olduğuna baktığımızda elimizdeki sözlük yalan söylüyor. Şeffaf toplum teşhircilik aslında. Performans kriterleri tam da hasta bir toplum
-          yaratıyor. Verimlilik mutsuzluk…
-        </p>
-        <p>
-          Mağdurun sesi gittikçe daha kısılıyor, hiç duyulmaz oluyor, haklar sürekli ihlal ediliyor ve bu neredeyse normal bir durum haline geliyor. Örgütlenmenin önünde,
-          anadillerin önünde, cinsel seçimlerin önünde, çalışanın haklarının önünde ciddi engeller var. Ve bütün bu eşitsizliği kanıksamaya başlayan bir toplum var.
-          “dayanışma”, “paylaşma”, “örgütlenme” kelimeleri unutuldu.
-        </p>
-        <p class="nd-statement">
-          <strong>kontra</strong> ekolojik denge ve çeşitliliğin, ötekinin haklarına duyulan içten saygının, barış ve uygarlığın temel koşulu olduğunu kabul eder.
-        </p>
-        <p>
-          Kontra sivil toplum kuruluşlarının en azından önemli bir kısmının ve bir çok sosyal sorumluluk projelerinin baş aktör ve özne değil ama tartışılan konulardan
-          bazıları olarak ele alındığı bir öğretim süreci. Bu tür bir eleştirel bakış “yeşil badana” (green washing) sürecinin olağanüstü bir yaygınlık kazandığı bu süreçte
-          anlamlı ve gerekli olabilir diye düşünüyoruz. Hiç şüphesiz sivil alan da kirlenmeden tamamen muaf olamaz.
-        </p>
-        <p class="nd-pull">Belki de <strong><em>kirlenmek güzel değildir!</em></strong></p>
-        <p>
-          Özellikle kitle iletişim araçlarını (medyayı) kullanarak insanları etkilemeyi hedefleyen afişler, logolar, web sayfaları, radyo spotları ve genellikle bir dakikadan
-          kısa <strong><em>antireklam</em></strong> spotlarına bizim verdiğimiz ad <strong><em>kontra</em></strong>. Bu çalışmalar tüketimi azaltmayı, paylaşmayı öneriyor. En
-          güzel olmayanı, en güçlü olmayanı, en büyük olmayanı, aksine arkalarda kalanları, mağduru özne edinen kampanyalar, spotlar ve tasarımlar bunlar. Barış ve dayanışma
-          öneriyorlar. Yeni bir tüketim anlayışı ve bakış öneriyorlar.
-        </p>
-        <p>
-          Yaklaşık yirmi yıldır bu konularla ilgili, içinde mühendis, doktor, mimar, sanatçı, öğrenci, eğiticilerin bulunduğu bir grubuz. Bu propaganda formatını
-          geliştirmeye çalışıyor ve yoğun olarak kullanıyor, spotlar, web sayfaları, afiş tasarımları yapıyoruz: Ekolojik ve etik sorunları gerçek anlamda önemsiyor, bu
-          kavramlardan “iyi bir insanın yapması gereken bir ödev” ya da “sosyal sorumluluk”, “misyon”, “insani bir borç” değil de, hakikaten gerçek bir soruna dair bir
-          yaratım sürecinin parçası olmak anlamında etkileniyor ve size benzer insanlarla birlikte olmayı anlamlı buluyorsanız bize katılabilirsiniz. Herkes için yapacak bir
-          iş var: sorunu araştırmak, tanımlamak, metni oluşturmak, senaryo yazmak, iletişimleri sağlamak, fotoğrafları çekmek, basmak, web sayfasını yapmak…
-        </p>
-        <p>
-          Yaptığımız kampanyalar, spotlar neredeyse tüm ulusal medyada ve sanal ortamlarda yer aldı, ana akım ve yerel televizyonlarda gösterildi. Uluslararası alanda
-          Brezilya / Belo Horizonte Eyaleti Rede Minas Televizyonu, İtalya’da, İspanya, Suriye, Fas, Fransa ve birçok farklı ülkede festivaller, STK’lar, üniversiteler
-          tarafından kullanıldı, kullanılıyor.
-        </p>
-        <p>
-          Konuları çoklukla durum ve ihtiyaçlar belirledi, amaçlanan daha barışçı ve adil bir dünya, dayanışma, hakça paylaşım. Spotların ve kampanyaların tüm haklarını
-          karşılıksız olarak gerçek sahiplerine; kamuya devrettik.
-        </p>
-        <p class="nd-end">
-          Bu mecrada geçtiğimiz yıllarda üretilen öğrenci çalışmalarının önemli bir kısmını bulabilirsiniz.
-          <a class="btn btn--solid" href={url('/calismalar/')} data-magnetic="0.25"
-            >çalışmalara git <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a
-          >
-        </p>
-      </article>
-
-      <!-- ===================================================== English (ethemozguven.com/kontra) -->
-      <article class="nd-text" lang="en" data-lang-panel="en" hidden>
-        <p class="nd-lead">
-          Advertisements, always employing the same phrases and tactics, play a significant role in shaping children—and thus individuals and the entire society—as well as in
-          forming memory, cultural and social memory, and in recreating and rewriting history and morality. Essentially, advertisements simply tell us: <em
-            >Take whatever you desire, consume it; nothing beyond personal pleasure is important. Do whatever it takes to get what you want. If you don't, you're foolish. If you
-            don't, you're stupid.</em
-          >
-        </p>
-        <p class="nd-pull nd-pull--ad"><span class="strike">Always desire more!</span></p>
-        <p>
-          Nature has been sending us serious signals that it's nearing its end, yet we are actively accelerating this process. Countries labeled "developed" are leading this
-          madness. Just look at BP, Shell, the pollution spreading from the Gulf of Mexico, the exploitative and polluting practices in Nigeria, Congo, Kenya, and other
-          countries. Consider oil sand production in Alberta, Canada; the hybrid seed industry led by the Netherlands; nuclear armament; the destruction of forests; cattle feed
-          shipped from Argentina to the EU...
-        </p>
-        <p>We must find and develop new perspectives, alternative lifestyles, and alternative energies. Perhaps, contrary to what advertisements claim:</p>
-        <p class="nd-pull"><strong>We should desire <em>less!</em></strong></p>
-        <p>
-          We fail to achieve peace. Not only are we failing, but concrete evidence shows violence and exploitation are increasing. Advertising, as the smiling face of large
-          corporations, bears significant responsibility for all these injustices and inequalities, for this unchecked culture of consumption, and its devastating effect on
-          agriculture and the environment.
-        </p>
-        <p>
-          The discourse claiming everyone is unique, special, and different masks a terrifying culture of consumption that homogenizes individuals and destroys both culture
-          and ecology, ironically claiming to protect them. It muddles concepts and language into incomprehensible confusion, forcing slogans like "getting dirty is good." Mix
-          ink, mud, or anything else into a glass of drinking water, then reconsider this slogan. See if getting dirty really is good.
-        </p>
-        <p class="nd-pull nd-pull--ad"><span class="strike">Getting dirty is good!</span></p>
-        <p>
-          The voices of victims are increasingly silenced, becoming inaudible; rights are constantly violated, and this has become normalized. There are significant barriers
-          against organizing, native languages, sexual orientations, and workers' rights. Society has grown accustomed to this inequality. Concepts like solidarity, sharing,
-          and organizing are forgotten.
-        </p>
-        <p class="nd-statement">
-          <strong>"kontra"</strong> accepts ecological balance, diversity, genuine respect for the rights of others, and peace as fundamental conditions of civilization.
-        </p>
-        <p>
-          "kontra" views NGOs and social responsibility projects not always as the primary actors, but as subjects worthy of discussion within educational processes when
-          necessary. Undoubtedly, civil spaces are also polluted, sometimes even more so than commercial and mainstream areas.
-        </p>
-        <p class="nd-pull">Undoubtedly, <strong><em>getting dirty is not good!</em></strong></p>
-        <p>
-          We call "kontra" the posters, logos, web pages, radio spots, and anti-advertisement videos generally shorter than a minute, aimed at influencing people through mass
-          media and social media. These works propose reducing consumption and sharing. They emphasize not the most beautiful, strongest, or largest but rather those left
-          behind, the victims. They promote peace and solidarity, proposing new ethics and an alternative consumption model.
-        </p>
-        <p>
-          For about thirty-five years, we—a group of artists, students, educators, and activists—have been addressing these issues, developing this propaganda format. We've
-          supported workers, villagers, and produced campaigns on numerous social and environmental themes. Our campaigns have been featured in national and international
-          media.
-        </p>
-        <p>All rights of these spots and campaigns have been unconditionally transferred to their true owners: the public.</p>
-        <p class="nd-end">
-          These films have no reserved rights. All rights belong to the public.
-          <a class="btn btn--solid" href={url('/calismalar/')} data-magnetic="0.25"
-            >see the works <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a
-          >
-        </p>
-      </article>
+      {
+        langs.map((l, i) => (
+          <article class="nd-text" lang={l.code} data-lang-panel={l.code} hidden={i > 0}>
+            {l.data.blocks.map((b) =>
+              b.type === 'end' ? (
+                <p class="nd-end">
+                  <Fragment set:html={html(b)} />
+                  <a class="btn btn--solid" href={url('/calismalar/')} data-magnetic="0.25">
+                    {l.data.button}{' '}
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M4 12h15M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                </p>
+              ) : (
+                <p class={cls[b.type] || undefined} set:html={html(b)} />
+              ),
+            )}
+          </article>
+        ))
+      }
     </div>
   </section>
 
   <!-- ===================================================== katkıda bulunanlar -->
+  {contributors.length > 0 && (
   <section class="band night nd-people" aria-labelledby="people-title">
     <div class="wrap">
       <div class="nd-people__head">
-        <h2 class="t-title" id="people-title" data-split>katkıda bulunanlar</h2>
-        <p class="mute" data-reveal="up">Yıllar içinde kontraya emek veren sanatçılar, yazarlar, öğrenciler, eğitimciler ve aktivistlerden bazıları.</p>
+        <h2 class="t-title" id="people-title" data-split>{ab.contributorsTitle}</h2>
+        <p class="mute" data-reveal="up" set:html={md(ab.contributorsText)} />
       </div>
       <p class="nd-names" data-names>
         <span class="mute">…</span>
@@ -191,35 +90,28 @@ const contributors =
     </div>
   </section>
 
+  )}
+
   <!-- ===================================================== dersi veren -->
+  {t.show && (
   <section class="band nd-teacher" aria-labelledby="teacher-title">
     <div class="wrap nd-teacher__grid">
-      <a class="nd-teacher__stone" href="https://ethemozguven.com" target="_blank" rel="noopener" data-cursor="site ↗" aria-label="ethemozguven.com">
-        <img src={url('/img/stone.webp')} width="700" height="457" alt="Üzerine balık resmedilmiş taş" loading="lazy" data-parallax="8" />
-      </a>
+      {t.image?.src && (
+        <a class="nd-teacher__stone" href={t.url || undefined} target="_blank" rel="noopener" data-cursor="site ↗" aria-label={t.linkLabel || t.name}>
+          <img src={url(t.image.src)} width={t.image.w} height={t.image.h} alt={t.image.alt || ''} loading="lazy" data-parallax="8" />
+        </a>
+      )}
       <div>
-        <p class="mute nd-teacher__kicker" data-reveal="up">dersi veren</p>
-        <h2 class="t-title" id="teacher-title" data-split>Ethem Özgüven</h2>
+        <p class="mute nd-teacher__kicker" data-reveal="up">{t.kicker}</p>
+        <h2 class="t-title" id="teacher-title" data-split>{t.name}</h2>
         <div class="nd-teacher__bio" data-reveal="up">
-          <p>
-            Anadolu Üniversitesi ve Marmara Üniversitesi’nde sinema ve televizyon okudu, İstanbul Bilgi Üniversitesi’nde ders veriyor. Belgeselci olarak 1990’lardan bu yana
-            siyasi ve çevresel direnişleri, insan hakları ve emek hakları hareketlerini izliyor. Video sanatçısı olarak çağdaş metropollerde insan hayatının meselelerini ele
-            alıyor: teknik ve görsel iktidar, bireyin yalnızlaşması, korku ve empati kaybı.
-          </p>
-          <p>
-            90’larda videonun görsel olanaklarını araştırırken ve o yıllarda yeni kurulan özel televizyonların gençlere ve devlet televizyonunda sesi duyulmayanlara verdiği
-            (hemen bozulan) çeşitlilik ve erişim vaadi karşısında KONTRA kavramını geliştirdi. Bu kavram ticari reklamcılığın pek çok öğesini kullanıyor; ancak ajansların
-            tüketim nesnelerine dayanan yıpranmış yollarını reddedip onların yerine toplumsal, çevresel ve haklarla ilgili meseleleri koyuyor.
-          </p>
-          <p>
-            Belgeselleri ve video çalışmaları 50’den fazla ülkede birçok önemli festival ve platformda gösterildi. BIFED – Uluslararası Bozcaada Ekolojik Belgesel Festivali’nin
-            koordinatörü.
-          </p>
-          <a class="btn" href="https://ethemozguven.com" target="_blank" rel="noopener" data-magnetic="0.25">ethemozguven.com ↗</a>
+          {t.bio.filter(Boolean).map((p) => <p set:html={md(p)} />)}
+          {t.url && <a class="btn" href={t.url} target="_blank" rel="noopener" data-magnetic="0.25">{t.linkLabel}</a>}
         </div>
       </div>
     </div>
   </section>
+  )}
 </Base>
 
 <style is:global>

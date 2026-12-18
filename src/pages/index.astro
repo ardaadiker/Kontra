@@ -1,21 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
-import { url, hero, years, totals, allVideos, allImages, duration } from '../lib/data';
+import { url, years, totals, allVideos, allImages, duration, site, md, fill } from '../lib/data';
+import { plain } from '../lib/text';
 
-// reklamın söylediği -> kontranın cevabı (metinler sitenin "nedir?" yazısından)
-const pairs: [string, string][] = [
-  ['sürekli daha fazla iste!', 'belki de daha az istemeliyiz.'],
-  ['ne istiyorsan al, tüket.', 'tüketimi azalt, paylaş.'],
-  ['kirlenmek güzeldir!', 'belki de kirlenmek güzel değildir.'],
-  ['sen özelsin, farklısın.', 'tüketim kültürü bizi aynılaştırıyor.'],
-  ['en güzeli, en güçlüsü, en büyüğü.', 'arkalarda kalanlar, mağdurlar.'],
-  ['kullanmazsan aptalsın.', 'dayanışma, paylaşma, örgütlenme.'],
-];
-const adWords = ['ne istiyorsan al', 'tüket', 'sürekli daha fazla iste', 'kirlenmek güzeldir', 'sen özelsin', 'kullanmazsan aptalsın', 'performans', 'verimlilik', 'başarı'];
-const kontraWords = ['daha az iste', 'paylaş', 'dayanışma', 'örgütlenme', 'barış', 'hakça paylaşım', 'ekolojik denge', 'mağdurun sesi'];
+const h = site.home;
+const show = h.show;
+const pairs = h.slogans.filter((x) => x.ad.trim() || x.answer.trim());
+const adWords = h.marqueeAds.filter(Boolean);
+const kontraWords = h.marqueeAnswers.filter(Boolean);
+const heroImg = h.heroImage;
+const forest = h.manifesto.image;
 
-// her dönemden bir spot: kapaklı ve kısa olanlar öne
+// her dönemden bir spot: kapaklı ve kısa olanlar öne (panelde elle seçilenler başa)
 const featured = (() => {
+  if (h.spots.mode === 'manual' && h.spots.picks.length) {
+    const byKey = new Map(allVideos.filter((v) => v.thumb).map((v) => [`${v.provider}:${v.id}`, v]));
+    const picked = h.spots.picks.map((k) => byKey.get(k)).filter((v): v is (typeof allVideos)[number] => !!v).slice(0, 9);
+    for (const v of allVideos) if (picked.length % 3 && v.thumb && !picked.includes(v)) picked.push(v);
+    return picked;
+  }
   const pool = allVideos.filter((v) => v.thumb).sort((a, b) => (a.duration && a.duration < 240 ? 0 : 1) - (b.duration && b.duration < 240 ? 0 : 1));
   const picked: typeof allVideos = [];
   const seenYears = new Set<number>();
@@ -41,20 +44,18 @@ const galleryPick = (() => {
 })().slice(0, 20);
 const columns = [0, 1, 2, 3].map((c) => galleryPick.filter((_, i) => i % 4 === c));
 
-const tasks = ['sorunu araştırmak', 'tanımlamak', 'metni oluşturmak', 'senaryo yazmak', 'iletişimleri sağlamak', 'fotoğrafları çekmek', 'basmak', 'web sayfasını yapmak'];
-const countries = ['Brezilya', 'İtalya', 'İspanya', 'Suriye', 'Fas', 'Fransa'];
+const tasks = h.join.tasks.filter(Boolean);
+const countries = h.join.countries.filter(Boolean);
 ---
 
 <Base loader bodyClass="home">
   <!-- ============================================================ hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__copy">
-      <p class="hero__kicker" data-hero-in>
-        İstanbul Bilgi Üniversitesi<br />TVJ 291–292 Kontra dersi
-      </p>
+      <p class="hero__kicker" data-hero-in set:html={md(h.kicker)} />
       <div class="slogans" data-hero-in aria-label="reklam sloganları ve kontra cevapları">
         {
-          pairs.map(([ad, answer], i) => (
+          pairs.map(({ ad, answer }, i) => (
             <p class="slogan" data-i={i} aria-hidden={i > 0 ? 'true' : undefined}>
               <span class="slogan__ad">
                 <span class="strike">{ad}</span>
@@ -64,27 +65,24 @@ const countries = ['Brezilya', 'İtalya', 'İspanya', 'Suriye', 'Fas', 'Fransa']
           ))
         }
       </div>
-      <p class="hero__lead" data-hero-in>
-        Öğrencilerin {totals.first}’den bu yana ürettiği antireklam spotları, afişleri ve kampanyaları. Tüketimi değil paylaşmayı, en güçlüyü değil arkada kalanı anlatan{' '}
-        {totals.works} çalışma.
-      </p>
+      <p class="hero__lead" data-hero-in set:html={md(h.lead)} />
       <div class="hero__cta" data-hero-in>
         <a class="btn btn--solid" href={url('/calismalar/')} data-magnetic="0.25">
-          çalışmalar
+          {h.primaryButton}
           <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
         </a>
-        <a class="btn" href={url('/nedir/')} data-magnetic="0.25">kontra nedir?</a>
+        <a class="btn" href={url('/nedir/')} data-magnetic="0.25">{h.secondaryButton}</a>
       </div>
     </div>
 
     <figure class="hero__media media">
       <img
-        src={url(hero.david.src)}
-        width={hero.david.w}
-        height={hero.david.h}
-        alt="Maskeli Davut heykeli kabartması, gri bir duvar üzerinde"
+        src={url(heroImg.src)}
+        width={heroImg.w}
+        height={heroImg.h}
+        alt={heroImg.alt || ''}
         fetchpriority="high"
-        style={`background:${hero.david.color}`}
+        style={`background:${heroImg.color}`}
       />
     </figure>
 
@@ -103,6 +101,7 @@ const countries = ['Brezilya', 'İtalya', 'İspanya', 'Suriye', 'Fas', 'Fransa']
   </section>
 
   <!-- ============================================================ marquee -->
+  {show.marquee && (adWords.length > 0 || kontraWords.length > 0) && (
   <section class="marquee" aria-label="reklam sloganları">
     <div class="marquee__row" data-dir="-1">
       <div class="marquee__track">
@@ -137,71 +136,69 @@ const countries = ['Brezilya', 'İtalya', 'İspanya', 'Suriye', 'Fas', 'Fransa']
       </div>
     </div>
   </section>
+  )}
 
   <!-- ============================================================ nedir -->
+  {show.manifesto && (
   <section class="manifesto night" id="nedir">
-    <div class="manifesto__bg media" aria-hidden="true">
-      <img src={url(hero.forest.src)} width={hero.forest.w} height={hero.forest.h} alt="" loading="lazy" data-parallax="10" />
-    </div>
+    {forest?.src && (
+      <div class="manifesto__bg media" aria-hidden="true">
+        <img src={url(forest.src)} width={forest.w} height={forest.h} alt="" loading="lazy" data-parallax="10" />
+      </div>
+    )}
     <div class="wrap manifesto__inner">
-      <h2 class="manifesto__label">nedir?</h2>
-      <p class="manifesto__text" data-scrub>
-        Reklamlar hep aynı cümlelerle özellikle çocuğun ama aslında bireyin ve tüm toplumun şekillenmesinde, belleğin; kültürel ve toplumsal belleğin oluşumunda, tarihin ve
-        ahlakın yeniden yaratımında ve yazılımında azımsanmayacak bir rol oynuyor. Çok basit olarak şunu söylüyor reklamlar:
-      </p>
+      <h2 class="manifesto__label">{h.manifesto.title}</h2>
+      <p class="manifesto__text" data-scrub>{fill(h.manifesto.text)}</p>
       <ul class="manifesto__ads" aria-label="reklamların söyledikleri">
-        <li><span class="strike is-pending">Ne istiyorsan al, tüket,</span></li>
-        <li><span class="strike is-pending">kişisel hazların dışında hiç bir şey önemli değildir.</span></li>
-        <li><span class="strike is-pending">Almak istediğin şeyi almak için her yolu kullanabilirsin.</span></li>
-        <li><span class="strike is-pending">Kullanmazsan bu aptallıktır. Kullanmazsan aptalsın.</span></li>
+        {h.manifesto.ads.filter(Boolean).map((a) => <li><span class="strike is-pending">{fill(a)}</span></li>)}
       </ul>
     </div>
   </section>
+  )}
 
   <!-- ============================================================ pinned statement -->
-  <section class="statement" aria-label="daha az istemeliyiz">
+  {show.statement && (
+  <section class="statement" aria-label={plain(`${h.statement.small} ${h.statement.lines.join(' ')}`)}>
     <div class="statement__pin">
-      <p class="statement__ad"><span class="strike is-pending" data-statement-strike>Sürekli daha fazla iste!</span></p>
+      <p class="statement__ad"><span class="strike is-pending" data-statement-strike>{h.statement.ad}</span></p>
       <p class="statement__answer">
-        <span class="statement__small">belki de</span>
-        <span class="statement__line"><span>Daha</span></span>
-        <span class="statement__line statement__line--az"><span>az</span></span>
-        <span class="statement__line"><span>istemeliyiz!</span></span>
+        <span class="statement__small">{h.statement.small}</span>
+        {h.statement.lines.filter(Boolean).map((l, i) => (
+          <span class:list={['statement__line', { 'statement__line--az': i === 1 }]}><span>{l}</span></span>
+        ))}
       </p>
     </div>
   </section>
+  )}
 
   <!-- ============================================================ definition -->
+  {show.define && (
   <section class="band define">
     <div class="wrap define__grid">
       <div>
-        <p class="t-lead define__text" data-split>
-          Özellikle kitle iletişim araçlarını kullanarak insanları etkilemeyi hedefleyen afişler, logolar, web sayfaları, radyo spotları ve genellikle bir dakikadan kısa{' '}
-          <em>antireklam</em> spotlarına bizim verdiğimiz ad <strong class="define__kontra">kontra</strong>.
-        </p>
-        <p class="define__sub" data-reveal="up">
-          Bu çalışmalar tüketimi azaltmayı, paylaşmayı öneriyor. En güzel olmayanı, en güçlü olmayanı, en büyük olmayanı, aksine arkalarda kalanları, mağduru özne edinen
-          kampanyalar, spotlar ve tasarımlar bunlar.
-        </p>
-        <a class="ulink define__more" href={url('/nedir/')} data-reveal="up">yazının tamamı →</a>
+        <p class="t-lead define__text" data-split set:html={md(h.define.text).replace(/<strong>/g, '<strong class="define__kontra">')} />
+        <p class="define__sub" data-reveal="up" set:html={md(h.define.sub)} />
+        {h.define.more && <a class="ulink define__more" href={url('/nedir/')} data-reveal="up">{h.define.more}</a>}
       </div>
       <dl class="figures">
-        <div data-reveal="up"><dt>çalışma</dt><dd data-count-to={totals.works}>{totals.works}</dd></div>
-        <div data-reveal="up"><dt>spot ve video</dt><dd data-count-to={totals.videos}>{totals.videos}</dd></div>
-        <div data-reveal="up"><dt>afiş ve fotoğraf</dt><dd data-count-to={totals.images}>{totals.images}</dd></div>
-        <div data-reveal="up"><dt>dönem, {totals.first}–{totals.last}</dt><dd data-count-to={totals.periods}>{totals.periods}</dd></div>
+        <div data-reveal="up"><dt>{fill(h.define.figures.works)}</dt><dd data-count-to={totals.works}>{totals.works}</dd></div>
+        <div data-reveal="up"><dt>{fill(h.define.figures.videos)}</dt><dd data-count-to={totals.videos}>{totals.videos}</dd></div>
+        <div data-reveal="up"><dt>{fill(h.define.figures.images)}</dt><dd data-count-to={totals.images}>{totals.images}</dd></div>
+        <div data-reveal="up"><dt>{fill(h.define.figures.periods)}</dt><dd data-count-to={totals.periods}>{totals.periods}</dd></div>
       </dl>
     </div>
   </section>
+  )}
 
   <!-- ============================================================ years (horizontal) -->
+  {show.years && (
   <section class="years night" aria-labelledby="years-title">
     <div class="years__pin">
       <div class="years__track">
         <div class="years__intro">
-          <h2 class="t-display" id="years-title">dönemler</h2>
-          <p class="years__intro-text">Her güz ve bahar dönemi yeni bir sınıf, yeni sorunlar, yeni kontralar. {totals.first}’den {totals.last}’e kadar arşiv.</p>
-          <span class="years__hint" aria-hidden="true">kaydırdıkça ilerle →</span>
+          <h2 class="t-display" id="years-title">{h.years.title}</h2>
+          <p class="years__intro-text" set:html={md(h.years.text)} />
+          <span class="years__hint" aria-hidden="true">{h.years.hint}</span>
         </div>
         {
           years.map((y) => (
@@ -226,21 +223,23 @@ const countries = ['Brezilya', 'İtalya', 'İspanya', 'Suriye', 'Fas', 'Fransa']
           ))
         }
         <a class="years__end" href={url('/donemler/')}>
-          <span class="t-title">tüm<br />dönemler</span>
+          <span class="t-title" set:html={md(h.years.end)} />
           <span class="years__end-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
+  )}
 
   <!-- ============================================================ spots -->
+  {show.spots && featured.length > 0 && (
   <section class="band spots" aria-labelledby="spots-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="t-display" id="spots-title" data-split>spotlar</h2>
+        <h2 class="t-display" id="spots-title" data-split>{h.spots.title}</h2>
         <div class="section-head__side" data-reveal="up">
-          <p>Genellikle bir dakikadan kısa, televizyon ve internet için üretilmiş antireklam filmleri.</p>
-          <a class="btn" href={url('/video/')} data-magnetic="0.25">tüm videolar ({totals.videos})</a>
+          <p set:html={md(h.spots.text)} />
+          <a class="btn" href={url('/video/')} data-magnetic="0.25">{fill(h.spots.button)}</a>
         </div>
       </div>
       <div class="spots__grid" data-lb-group>
@@ -280,8 +279,10 @@ const countries = ['Brezilya', 'İtalya', 'İspanya', 'Suriye', 'Fas', 'Fransa']
       </div>
     </div>
   </section>
+  )}
 
   <!-- ============================================================ gallery columns -->
+  {show.gallery && galleryPick.length > 0 && (
   <section class="gcols night" aria-labelledby="gcols-title">
     <div class="gcols__grid" aria-hidden="true">
       {
@@ -297,38 +298,35 @@ const countries = ['Brezilya', 'İtalya', 'İspanya', 'Suriye', 'Fas', 'Fransa']
       }
     </div>
     <div class="gcols__center">
-      <h2 class="t-display" id="gcols-title">afişler,<br />fotoğraflar,<br />kampanyalar</h2>
-      <a class="btn btn--light" href={url('/galeri/')} data-magnetic="0.25">galeriye git</a>
+      <h2 class="t-display" id="gcols-title" set:html={md(h.gallery.title)} />
+      <a class="btn btn--light" href={url('/galeri/')} data-magnetic="0.25">{h.gallery.button}</a>
     </div>
   </section>
+  )}
 
   <!-- ============================================================ join -->
+  {show.join && (
   <section class="band join" aria-labelledby="join-title">
     <div class="wrap join__grid">
       <div>
-        <h2 class="t-title" id="join-title" data-split>Herkes için yapacak bir iş var:</h2>
+        <h2 class="t-title" id="join-title" data-split>{h.join.title}</h2>
         <div class="rotator" aria-live="off">
           <div class="rotator__list">
             {tasks.map((t) => <span class="rotator__item">{t}</span>)}
           </div>
         </div>
-        <p class="join__text" data-reveal="up">
-          Ekolojik ve etik sorunları gerçek anlamda önemsiyor, bu kavramlardan “sosyal sorumluluk”, “misyon”, “insani bir borç” değil de, hakikaten gerçek bir soruna dair bir
-          yaratım sürecinin parçası olmak anlamında etkileniyor ve size benzer insanlarla birlikte olmayı anlamlı buluyorsanız bize katılabilirsiniz.
-        </p>
+        <p class="join__text" data-reveal="up" set:html={md(h.join.text)} />
       </div>
       <div class="reach" data-reveal="up">
-        <p class="reach__lead">
-          Kampanyalar ve spotlar neredeyse tüm ulusal medyada, ana akım ve yerel televizyonlarda gösterildi. Uluslararası alanda festivaller, STK’lar ve üniversiteler
-          tarafından kullanıldı, kullanılıyor:
-        </p>
+        <p class="reach__lead" set:html={md(h.join.reach)} />
         <ul class="reach__list">
           {countries.map((c) => <li>{c}</li>)}
-          <li class="mute">ve birçok farklı ülke</li>
+          {h.join.countriesMore && <li class="mute">{h.join.countriesMore}</li>}
         </ul>
       </div>
     </div>
   </section>
+  )}
 </Base>
 
 <style is:global>
