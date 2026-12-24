@@ -44,7 +44,7 @@ export default function About() {
         <Field label="Arama motoru açıklaması" hint="Google'da sayfanın altında görünen kısa açıklama.">
           <Textarea rows={2} value={a.description} onChange={(e) => up((x) => void (x.description = e.target.value))} />
         </Field>
-        <ImageField label="Başlığın yanındaki görsel" value={a.image} onChange={(img) => up((x) => void (x.image = img as A['image']))} nameHint="nedir" />
+        <ImageField label="Görsel" value={a.image} onChange={(img) => up((x) => void (x.image = img as A['image']))} nameHint="nedir" />
       </Section>
 
       <Section
@@ -89,7 +89,7 @@ export default function About() {
       <Section title="Hoca" description="Sayfanın sonunda hocayı tanıtan bölüm.">
         <SwitchRow label="Sayfada göster" checked={a.teacher.show} onChange={(v) => up((x) => void (x.teacher.show = v))} />
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="Üst küçük yazı" value={a.teacher.kicker} onChange={(v) => up((x) => void (x.teacher.kicker = v))} />
+          <TextField label="Adın altındaki küçük yazı" value={a.teacher.kicker} onChange={(v) => up((x) => void (x.teacher.kicker = v))} />
           <TextField label="Ad soyad" value={a.teacher.name} onChange={(v) => up((x) => void (x.teacher.name = v))} />
         </div>
         <ListField

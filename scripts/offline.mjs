@@ -31,6 +31,8 @@ rmSync(OUT, { recursive: true, force: true });
 cpSync(SRC, OUT, { recursive: true });
 // yönetim paneli internet (GitHub) ister; çevrimdışı kopyada işe yaramaz
 rmSync(join(OUT, 'admin'), { recursive: true, force: true });
+// eski dönem adreslerinin yönlendirmeleri; kopyada onlara bağlantı yok
+rmSync(join(OUT, 'donemler'), { recursive: true, force: true });
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((n) => {
@@ -85,6 +87,14 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
     return `<script defer src="__OFFLINE_BUNDLE__"></script>`;
   });
   if (srcs.length) html = html.replace('__OFFLINE_BUNDLE__', rel(`/_astro/${bundleFor(srcs)}`, prefix, false));
+  // küçük sayfa betikleri HTML'in içinde gelir; içe aktarma yapmıyorlarsa gövdenin sonunda klasik betik olabilirler
+  let inline = '';
+  html = html.replace(/<script type="module">([\s\S]*?)<\/script>/g, (m, code) => {
+    if (/\bimport\b/.test(code)) return m;
+    inline += `<script>(()=>{${code}})()</script>`;
+    return '';
+  });
+  if (inline) html = html.replace('</body>', () => `${inline}</body>`);
   if (/<script type="module"/.test(html)) console.warn('  ! satır içi modül betiği kaldı:', file);
 
   // 2) kök yolları göreli yap (protokolsüz "//" adreslerine dokunma)

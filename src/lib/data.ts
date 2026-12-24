@@ -39,17 +39,6 @@ export function videoTitle(v: Video, fallback: string) {
   return t;
 }
 
-export function lowerTr(s: string) {
-  return s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
-}
-export function searchKey(s: string) {
-  return lowerTr(s)
-    .replace(/[çğıöşü]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' })[c] as string)
-    .replace(/[^a-z0-9 ]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 const yearNums = years.map((y) => y.year);
 export const totals = {
   works: works.length,
@@ -74,17 +63,7 @@ export const allVideos: VideoEntry[] = works.flatMap((w) =>
 export type ImageEntry = Img & { work: Work };
 export const allImages: ImageEntry[] = works.flatMap((w) => w.images.filter((i) => !i.fromVideo).map((i) => ({ ...i, work: w })));
 
-export function workBySlug(slug: string) {
-  return works.find((w) => w.slug === slug);
-}
-
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-export function embedUrl(v: { provider: string; id: string }, autoplay = true) {
-  return v.provider === 'vimeo'
-    ? `https://player.vimeo.com/video/${v.id}?dnt=1&title=0&byline=0&portrait=0${autoplay ? '&autoplay=1' : ''}`
-    : `https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1${autoplay ? '&autoplay=1' : ''}`;
-}
 
 /** İçerikteki video yer tutucularını zengin oynatıcıya, site içi yolları BASE'e çevirir. */
 export function enhanceHtml(w: Work) {
@@ -93,19 +72,13 @@ export function enhanceHtml(w: Work) {
     const ratio = v?.ratio || 16 / 9;
     const title = v ? videoTitle(v, w.title) : w.title;
     const thumb = v?.thumb;
-    return `<div class="k-video" data-provider="${provider}" data-id="${id}" data-cursor="izle" style="--ratio:${Math.max(0.56, Math.min(ratio, 2.4))}">
+    return `<div class="k-video" data-provider="${provider}" data-id="${id}" style="--ratio:${Math.max(0.56, Math.min(ratio, 2.4))}">
 <button type="button" class="k-video__btn" aria-label="${esc(title)} videosunu oynat">
-${thumb ? `<img src="${url(thumb.src)}" width="${thumb.w}" height="${thumb.h}" alt="" loading="lazy" decoding="async" style="background:${thumb.color}">` : `<span class="k-video__title">${esc(title)}</span>`}
+${thumb ? `<img src="${thumb.src}" width="${thumb.w}" height="${thumb.h}" alt="" loading="lazy" decoding="async" style="background:${thumb.color}">` : `<span class="k-video__title">${esc(title)}</span>`}
 <span class="k-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-<span class="k-video__meta"><span>${esc(title)}</span>${v?.duration ? `<span>${duration(v.duration)}</span>` : ''}</span>
 </button></div>`;
   });
   if (BASE) html = html.replace(/(src|href|data-thumb)="\/(?!\/)/g, `$1="${BASE}/`);
-  // ilk paragraf kısaysa giriş paragrafı gibi daha büyük dizilir
-  html = html.replace(/<p>([\s\S]*?)<\/p>/, (m, inner: string) => {
-    const text = inner.replace(/<[^>]+>/g, '').trim();
-    return text.length > 40 && text.length < 420 && !/^https?:|:\s*https?:/i.test(text) ? `<p class="lead">${inner}</p>` : m;
-  });
   return html;
 }
 
@@ -120,28 +93,17 @@ export type SiteImg = Img & { alt?: string };
 export type AboutBlock = { type: 'lead' | 'p' | 'pull' | 'ad' | 'statement' | 'end'; text: string };
 export type SiteContent = {
   seo: { title: string; titleSuffix: string; description: string; image: SiteImg };
-  menu: { about: string; works: string; years: string; video: string; gallery: string; home: string; footnote: string; teacherLabel: string; teacherUrl: string };
+  menu: { about: string; works: string; video: string; gallery: string };
   home: {
-    show: Record<'marquee' | 'manifesto' | 'statement' | 'define' | 'years' | 'spots' | 'gallery' | 'join', boolean>;
-    kicker: string;
+    show: { years: boolean; define: boolean };
     slogans: { ad: string; answer: string }[];
     lead: string;
-    primaryButton: string;
-    secondaryButton: string;
-    heroImage: SiteImg;
-    marqueeAds: string[];
-    marqueeAnswers: string[];
-    manifesto: { title: string; text: string; ads: string[]; image: SiteImg };
-    statement: { ad: string; small: string; lines: string[] };
-    define: { text: string; sub: string; more: string; figures: { works: string; videos: string; images: string; periods: string } };
-    years: { title: string; text: string; hint: string; end: string };
-    spots: { title: string; text: string; button: string; mode: 'auto' | 'manual'; picks: string[] };
-    gallery: { title: string; button: string };
-    join: { title: string; tasks: string[]; text: string; reach: string; countries: string[]; countriesMore: string };
+    heroImage: SiteImg | null;
+    years: { title: string };
+    define: { text: string; more: string };
   };
   pages: {
     works: { title: string; lead: string; search: string; description: string };
-    years: { title: string; lead: string; description: string };
     video: { title: string; lead: string; description: string };
     gallery: { title: string; lead: string; description: string };
     notFound: { title: string; text: string };
@@ -157,6 +119,6 @@ export type SiteContent = {
     contributors: string[];
     teacher: { show: boolean; kicker: string; name: string; bio: string[]; linkLabel: string; url: string; image: SiteImg };
   };
-  footer: { statement: string; aboutTitle: string; about: string[]; linksTitle: string; links: { label: string; url: string }[]; image: SiteImg };
+  footer: { statement: string; note: string; links: { label: string; url: string }[] };
   years: Record<string, YearNote>;
 };

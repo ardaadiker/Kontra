@@ -39,7 +39,7 @@ import Help from './screens/Help';
 const NAV = [
   { key: '', label: 'Genel bakış', short: 'Özet', icon: LayoutGrid },
   { key: 'calismalar', label: 'Çalışmalar', short: 'Çalışmalar', icon: FileText },
-  { key: 'donemler', label: 'Dönemler', short: 'Dönemler', icon: CalendarRange },
+  { key: 'donemler', label: 'Yıllar', short: 'Yıllar', icon: CalendarRange },
   { key: 'ana-sayfa', label: 'Ana sayfa', short: 'Ana sayfa', icon: House },
   { key: 'nedir', label: 'Nedir sayfası', short: 'Nedir', icon: BookOpen },
   { key: 'sayfalar', label: 'Sayfalar ve alt bilgi', short: 'Sayfalar', icon: PanelsTopLeft },

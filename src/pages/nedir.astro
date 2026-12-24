@@ -5,8 +5,7 @@ import { url, site, md, fill, type AboutBlock } from '../lib/data';
 const ab = site.about;
 const contributors = ab.contributors.map((c) => c.trim()).filter(Boolean);
 const t = ab.teacher;
-const cls: Record<AboutBlock['type'], string> = { lead: 'nd-lead', p: '', pull: 'nd-pull', ad: 'nd-pull nd-pull--ad', statement: 'nd-statement', end: 'nd-end' };
-const html = (b: AboutBlock) => (b.type === 'ad' ? `<span class="strike is-pending">${md(b.text, { strike: 'strike' })}</span>` : md(b.text, { strike: 'strike strike--thin is-pending', stagger: 0.1 }));
+const html = (b: AboutBlock) => (b.type === 'ad' ? `<span class="strike is-pending">${md(b.text)}</span>` : md(b.text));
 const langs = [
   { code: 'tr', label: 'türkçe', data: ab.tr },
   { code: 'en', label: 'english', data: ab.en },
@@ -14,14 +13,17 @@ const langs = [
 ---
 
 <Base title={ab.title} description={fill(ab.description)} image={ab.image?.src ? url(ab.image.src) : undefined}>
-  <section class="page-head nd-head">
-    <div class="wrap page-head__row">
-      <h1 class="t-giant" data-split="now">{ab.title}</h1>
+  <div class="axis about">
+    <header class="phead main">
+      <h1>{ab.title}</h1>
+    </header>
+
+    <div class="side">
       {
         langs.length > 1 && (
-          <div class="nd-lang" role="group" aria-label="dil seçimi" data-reveal="up">
+          <div class="types" role="group" aria-label="dil">
             {langs.map((l, i) => (
-              <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-lang={l.code}>
+              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-lang={l.code} lang={l.code}>
                 {l.label}
               </button>
             ))}
@@ -29,289 +31,152 @@ const langs = [
         )
       }
     </div>
-  </section>
 
-  <section class="nd-body">
-    <div class="wrap nd-grid">
-      <aside class="nd-aside">
-        {
-          ab.image?.src && (
-            <figure class="nd-figure media" data-reveal="clip">
-              <img src={url(ab.image.src)} width={ab.image.w} height={ab.image.h} alt={ab.image.alt || ''} style={`background:${ab.image.color}`} />
-            </figure>
-          )
-        }
-      </aside>
-
+    <div class="main">
       {
         langs.map((l, i) => (
-          <article class="nd-text" lang={l.code} data-lang-panel={l.code} hidden={i > 0}>
-            {l.data.blocks.map((b) =>
-              b.type === 'end' ? (
-                <p class="nd-end">
-                  <Fragment set:html={html(b)} />
-                  <a class="btn btn--solid" href={url('/calismalar/')} data-magnetic="0.25">
-                    {l.data.button}{' '}
-                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <path d="M4 12h15M13 6l6 6-6 6" />
-                    </svg>
-                  </a>
-                </p>
-              ) : (
-                <p class={cls[b.type] || undefined} set:html={html(b)} />
-              ),
+          <article class="prose" lang={l.code} data-lang-panel={l.code} hidden={i > 0}>
+            {l.data.blocks.map((b, n) => (
+              <>
+                <p class={`b-${b.type}`} set:html={html(b)} />
+                {n === 0 && ab.image?.src && (
+                  <img class="about__img" src={url(ab.image.src)} width={ab.image.w} height={ab.image.h} alt={ab.image.alt || ''} style={`background:${ab.image.color}`} />
+                )}
+              </>
+            ))}
+            {l.data.button && (
+              <p>
+                <a href={url('/calismalar/')}>{l.data.button}</a>
+              </p>
             )}
           </article>
         ))
       }
     </div>
-  </section>
+  </div>
 
-  <!-- ===================================================== katkıda bulunanlar -->
-  {contributors.length > 0 && (
-  <section class="band night nd-people" aria-labelledby="people-title">
-    <div class="wrap">
-      <div class="nd-people__head">
-        <h2 class="t-title" id="people-title" data-split>{ab.contributorsTitle}</h2>
-        <p class="mute" data-reveal="up" set:html={md(ab.contributorsText)} />
-      </div>
-      <p class="nd-names" data-names>
-        <span class="mute">…</span>
-        {
-          contributors.map((n, i) => (
-            <>
-              <span class="nd-name">{n}</span>
-              {i < contributors.length - 1 ? ', ' : ''}
-            </>
-          ))
-        }
-        <span class="mute">…</span>
-      </p>
-    </div>
-  </section>
-
-  )}
-
-  <!-- ===================================================== dersi veren -->
-  {t.show && (
-  <section class="band nd-teacher" aria-labelledby="teacher-title">
-    <div class="wrap nd-teacher__grid">
-      {t.image?.src && (
-        <a class="nd-teacher__stone" href={t.url || undefined} target="_blank" rel="noopener" data-cursor="site ↗" aria-label={t.linkLabel || t.name}>
-          <img src={url(t.image.src)} width={t.image.w} height={t.image.h} alt={t.image.alt || ''} loading="lazy" data-parallax="8" />
-        </a>
-      )}
-      <div>
-        <p class="mute nd-teacher__kicker" data-reveal="up">{t.kicker}</p>
-        <h2 class="t-title" id="teacher-title" data-split>{t.name}</h2>
-        <div class="nd-teacher__bio" data-reveal="up">
-          {t.bio.filter(Boolean).map((p) => <p set:html={md(p)} />)}
-          {t.url && <a class="btn" href={t.url} target="_blank" rel="noopener" data-magnetic="0.25">{t.linkLabel}</a>}
+  {
+    contributors.length > 0 && (
+      <section class="axis part" aria-labelledby="people-title">
+        <div class="main">
+          <h2 id="people-title">{ab.contributorsTitle}</h2>
+          <p class="soft part__text" set:html={md(ab.contributorsText)} />
+          <ul class="people">
+            {contributors.map((n) => (
+              <li>{n}</li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </div>
-  </section>
-  )}
+      </section>
+    )
+  }
+
+  {
+    t.show && (
+      <section class="axis part" aria-labelledby="teacher-title">
+        <div class="main teacher">
+          <div>
+            <h2 id="teacher-title">{t.name}</h2>
+            <p class="soft part__text">{t.kicker}</p>
+            <div class="prose">
+              {t.bio.filter(Boolean).map((p) => (
+                <p set:html={md(p)} />
+              ))}
+              {t.url && (
+                <p>
+                  <a href={t.url} target="_blank" rel="noopener">
+                    {t.linkLabel}
+                  </a>
+                </p>
+              )}
+            </div>
+          </div>
+          {t.image?.src && <img src={url(t.image.src)} width={t.image.w} height={t.image.h} alt={t.image.alt || ''} loading="lazy" />}
+        </div>
+      </section>
+    )
+  }
 </Base>
 
-<style is:global>
-  .nd-head .page-head__row {
-    align-items: end;
+<style>
+  .b-lead {
+    font-size: var(--t-lead);
+    font-weight: 280;
+    line-height: 1.45;
+    letter-spacing: -0.008em;
   }
-  .nd-lang {
-    display: flex;
-    gap: 8px;
-    padding-bottom: 1.4vw;
-  }
-  .nd-body {
-    padding: 0 var(--gutter) clamp(80px, 10vw, 160px);
-  }
-  .nd-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: clamp(32px, 6vw, 120px);
-    align-items: start;
-  }
-  .nd-aside {
-    position: sticky;
-    top: calc(var(--header-h) + 24px);
-  }
-  .nd-figure {
-    margin: 0;
-    aspect-ratio: 4 / 5;
-  }
-  .nd-text {
-    font-size: clamp(18px, 0.5vw + 15px, 21px);
-    line-height: 1.7;
-    max-width: 720px;
-  }
-  .nd-text p {
-    margin: 0 0 1.2em;
-  }
-  .nd-text em {
-    font-style: italic;
-  }
-  .nd-text strong {
-    font-weight: 500;
-  }
-  .nd-lead {
-    font-size: clamp(24px, 2.1vw, 34px);
+  .b-pull,
+  .b-ad,
+  .b-statement {
+    font-size: clamp(30px, 2.9vw, 46px);
     font-weight: 200;
-    line-height: 1.32;
-    letter-spacing: -0.01em;
+    line-height: 1.16;
+    letter-spacing: -0.022em;
+    margin-block: 1.35em 1em !important;
+    text-wrap: balance;
   }
-  .nd-lead em {
+  .b-ad {
     font-weight: 300;
   }
-  .nd-pull {
-    font-size: clamp(36px, 4.4vw, 72px);
-    font-weight: 100;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    margin: 0.9em 0 0.7em !important;
+  .b-pull :global(strong),
+  .b-statement :global(strong) {
+    font-weight: inherit;
   }
-  .nd-pull strong {
-    font-weight: 200;
+  .about__img {
+    width: min(960px, calc(100vw - var(--rail) - 2 * var(--gutter)));
+    max-width: none;
+    margin-block: clamp(48px, 5vw, 80px) !important;
   }
-  .nd-pull em {
-    color: var(--red);
+  .part {
+    padding-top: clamp(96px, 12vw, 190px);
   }
-  .nd-pull--ad {
-    font-weight: 600;
+  .part h2 {
+    font-size: var(--t-title);
   }
-  .nd-statement {
-    font-size: clamp(26px, 2.6vw, 42px);
-    font-weight: 200;
-    line-height: 1.22;
-    letter-spacing: -0.015em;
-    border-top: 1px solid var(--ink);
-    padding-top: 0.7em;
-    margin-top: 1.6em !important;
+  .part__text {
+    margin-top: 14px;
+    max-width: 46ch;
   }
-  .nd-statement strong {
-    font-weight: 200;
-    background: linear-gradient(var(--red), var(--red)) no-repeat 0 92% / 100% 0.07em;
+  .people {
+    margin-top: clamp(32px, 4vw, 56px);
+    columns: 4 180px;
+    column-gap: 32px;
+    line-height: 1.75;
   }
-  .nd-end {
+  .teacher {
     display: grid;
-    gap: 24px;
-    justify-items: start;
-    margin-top: 2em !important;
-    padding-top: 1.2em;
-    border-top: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(220px, 24vw, 380px));
+    gap: 48px clamp(40px, 6vw, 110px);
+    align-items: start;
   }
-  @media (max-width: 900px) {
-    .nd-grid {
+  .teacher .prose {
+    margin-top: 28px;
+  }
+  @media (max-width: 820px) {
+    .about .side {
+      display: block;
+      position: static;
+      padding: 0 0 8px;
+    }
+    .about__img {
+      width: 100%;
+    }
+    .teacher {
       grid-template-columns: minmax(0, 1fr);
     }
-    .nd-aside {
-      position: relative;
-      top: 0;
-    }
-    .nd-figure {
-      aspect-ratio: 16 / 10;
-    }
-    .nd-figure img {
-      object-position: 60% 40%;
-    }
-  }
-
-  .nd-people__head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
-    align-items: end;
-    gap: 16px 48px;
-    margin-bottom: clamp(32px, 4vw, 64px);
-  }
-  .nd-names {
-    font-size: clamp(22px, 2.3vw, 38px);
-    font-weight: 100;
-    line-height: 1.32;
-    letter-spacing: -0.01em;
-    color: #8d8d8d;
-    margin: 0;
-  }
-  .nd-name {
-    transition: color 0.3s;
-  }
-  .nd-name.is-lit,
-  .nd-name:hover {
-    color: #fff;
-  }
-  @media (max-width: 760px) {
-    .nd-people__head {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  .nd-teacher__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(32px, 6vw, 120px);
-    align-items: center;
-  }
-  .nd-teacher__stone {
-    display: block;
-    overflow: hidden;
-    padding: 8% 0;
-  }
-  .nd-teacher__stone img {
-    width: 100%;
-  }
-  .nd-teacher__kicker {
-    margin-bottom: 10px;
-  }
-  .nd-teacher__bio {
-    margin-top: clamp(20px, 2.4vw, 36px);
-    max-width: 62ch;
-    color: var(--ink-2);
-  }
-  .nd-teacher__bio .btn {
-    margin-top: 12px;
-    color: var(--ink);
-  }
-  @media (max-width: 860px) {
-    .nd-teacher__grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .nd-teacher__stone {
-      max-width: 340px;
+    .teacher img {
+      max-width: 260px;
     }
   }
 </style>
 
 <script>
-  import { gsap, ScrollTrigger, reduced, ready } from '../scripts/core';
-
-  // dil seçimi
   const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-lang]')];
   const panels = [...document.querySelectorAll<HTMLElement>('[data-lang-panel]')];
   btns.forEach((b) =>
     b.addEventListener('click', () => {
-      const lang = b.dataset.lang!;
       btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      panels.forEach((p) => {
-        const show = p.dataset.langPanel === lang;
-        p.hidden = !show;
-        if (show && !reduced) gsap.fromTo(p.children, { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.8 });
-      });
-      ScrollTrigger.refresh();
+      panels.forEach((p) => (p.hidden = p.dataset.langPanel !== b.dataset.lang));
     }),
   );
-
-  // isimler: kaydırdıkça sırayla yanar
-  ready.then(() => {
-    if (reduced) return;
-    const names = [...document.querySelectorAll<HTMLElement>('.nd-name')];
-    const box = document.querySelector('[data-names]');
-    ScrollTrigger.create({
-      trigger: box,
-      start: 'top 75%',
-      end: 'bottom 35%',
-      onUpdate: (self) => {
-        const n = Math.floor(self.progress * names.length);
-        names.forEach((el, i) => el.classList.toggle('is-lit', i <= n && i > n - 12));
-      },
-    });
-  });
 </script>

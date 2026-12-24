@@ -1,5 +1,5 @@
 // Sitenin derlemede yaptığı hesapları panelde de yap: sayılar, kapaklar, dönem özetleri.
-import { deriveWork, deriveYears, videoKey, type Work, type WorkSource, type Year } from '../../lib/content';
+import { deriveWork, deriveYears, type Work, type WorkSource, type Year } from '../../lib/content';
 import type { Counts } from '../../lib/text';
 import { useStore, type State } from './store';
 
@@ -25,12 +25,3 @@ export function derive(s: State): Derived {
 }
 
 export const useDerived = () => useStore(derive);
-
-export function allVideoOptions(s: State) {
-  const out: { key: string; title: string; work: string; year: number; thumb: string | null }[] = [];
-  for (const w of derive(s).live)
-    for (const v of w.videos) {
-      out.push({ key: videoKey(v), title: v.title || w.title, work: w.title, year: w.year, thumb: v.thumb?.thumb || v.thumb?.src || null });
-    }
-  return out;
-}

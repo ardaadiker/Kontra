@@ -1,62 +1,23 @@
 ---
-import { url, years, totals, site, md } from '../lib/data';
+import { site, md } from '../lib/data';
 const f = site.footer;
-const m = site.menu;
+const links = f.links.filter((l) => l.label && l.url);
 ---
 
-<footer class="site-footer">
-  <div class="wrap">
-    {
-      f.image?.src && (
-        <a class="footer-stone" href={m.teacherUrl || undefined} target="_blank" rel="noopener" aria-label={m.teacherLabel || 'bağlantı'} data-parallax="18" style="pointer-events:auto" data-cursor="ethem özgüven">
-          <img src={url(f.image.src)} width={f.image.w} height={f.image.h} alt="" loading="lazy" />
-        </a>
-      )
-    }
-    <p class="footer-statement" data-split set:html={md(f.statement)} />
-
-    <div class="footer-grid">
-      <div class="footer-about">
-        <h3>{f.aboutTitle}</h3>
-        {f.about.filter(Boolean).map((p) => <p set:html={md(p)} />)}
-      </div>
-      <div>
-        <h3>site</h3>
-        <ul>
-          <li><a class="hlink" href={url('/nedir/')}>{m.about}</a></li>
-          <li><a class="hlink" href={url('/calismalar/')}>{m.works}</a></li>
-          <li><a class="hlink" href={url('/video/')}>{m.video}</a></li>
-          <li><a class="hlink" href={url('/galeri/')}>{m.gallery}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>{m.years}</h3>
-        <ul style="grid-template-columns:repeat(2,max-content);column-gap:28px">
-          {years.map((y) => <li><a class="hlink" href={url(`/donemler/${y.year}/`)}>{y.year}</a></li>)}
-        </ul>
-      </div>
+<footer class="site-footer axis">
+  <div class="main">
+    <p set:html={md(f.statement)} />
+    <ul>
+      {f.note && <li>{f.note}</li>}
       {
-        f.links.length > 0 && (
-          <div>
-            <h3>{f.linksTitle}</h3>
-            <ul>
-              {f.links.filter((l) => l.label && l.url).map((l) => (
-                <li>
-                  <a class="hlink" href={l.url} target={/^https?:/.test(l.url) ? '_blank' : undefined} rel="noopener">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
+        links.map((l) => (
+          <li>
+            <a href={l.url} target={/^https?:/.test(l.url) ? '_blank' : undefined} rel="noopener">
+              {l.label}
+            </a>
+          </li>
+        ))
       }
-    </div>
-
-    <div class="footer-bottom">
-      <span>kontra {totals.first}–{totals.last}</span>
-      <button class="to-top hlink" type="button" data-top>başa dön ↑</button>
-    </div>
+    </ul>
   </div>
-  <div class="footer-mark" aria-hidden="true"><span class="footer-mark__k">k</span>kontra</div>
 </footer>

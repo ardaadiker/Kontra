@@ -82,7 +82,7 @@ export const SITE_SECTIONS: Record<keyof SiteContent, { label: string; route: st
   footer: { label: 'Alt bilgi', route: '#/sayfalar' },
   menu: { label: 'Menü', route: '#/sayfalar' },
   seo: { label: 'Arama motoru bilgileri', route: '#/sayfalar' },
-  years: { label: 'Dönem notları', route: '#/donemler' },
+  years: { label: 'Yıl notları', route: '#/donemler' },
 };
 
 const workStr = (w: WorkSource) => JSON.stringify(w);
@@ -277,7 +277,6 @@ export function setYearNote(year: number, note: YearNote) {
     s.years = s.years || {};
     const clean: YearNote = {};
     if (note.text?.trim()) clean.text = note.text;
-    if (note.cover) clean.cover = note.cover;
     if (Object.keys(clean).length) s.years[String(year)] = clean;
     else delete s.years[String(year)];
   });
@@ -428,6 +427,6 @@ export function allImages(s: State = state): Img[] {
     }
   }
   const site = s.site;
-  [site.seo.image, site.home.heroImage, site.home.manifesto.image, site.about.image, site.about.teacher.image, site.footer.image].forEach(add);
+  [site.seo.image, site.home.heroImage, site.about.image, site.about.teacher.image].forEach(add);
   return [...seen.values()];
 }

@@ -4,7 +4,8 @@
 Eski WordPress sitesinin (kontratvrp.wordpress.com) yerine, WordPress'e bağlı olmayan, baştan yazılmış statik bir site.
 
 - 83 çalışma, 11 dönem (2012–2025), 65 video, 116 görsel
-- Tasarım dili ethemozguven.com ile uyumlu: beyaz zemin, siyah Josefin Sans, küçük harfli menü, aynalı "k" logosu
+- Tasarım dili ethemozguven.com ile uyumlu: beyaz zemin, ince Josefin Sans, küçük harfler, bol boşluk. Tek renk var: reklam sözünün üstünü çizen kırmızı
+- Çalışmalar tek sayfada, yıl yıl: solda hep görünen yıllar, başlıkta ve metnin içinde arama, video / görsel / yazı süzgeci
 - Fikir: **antireklam**. Reklam sloganları kırmızı bir çizgiyle üstü çiziliyor, yerine kontra'nın cevabı geliyor
 
 ## Teknoloji
@@ -12,7 +13,7 @@ Eski WordPress sitesinin (kontratvrp.wordpress.com) yerine, WordPress'e bağlı 
 | | |
 |---|---|
 | Site | [Astro](https://astro.build) (statik HTML, sunucu ya da veritabanı yok) |
-| Animasyon | GSAP (ScrollTrigger, SplitText, Flip) + Lenis (yumuşak kaydırma) |
+| Hareket | Kütüphane yok; CSS geçişleri ve küçük betikler |
 | Sayfa geçişleri | Tarayıcının kendi View Transitions özelliği |
 | Yazı tipi | Josefin Sans (siteyle birlikte gelir, Türkçe karakter destekli) |
 | Yönetim paneli | `/admin`: React + Tailwind, sunucusuz; kayıtları doğrudan GitHub'a yazar |
@@ -45,7 +46,7 @@ Yayına hazır site `dist/` klasörüne çıkar. `npm run preview` ile kontrol e
 npm run build:offline
 ```
 
-`dist-offline/` klasörü çıkar; içindeki `index.html` çift tıklanınca tüm site animasyonlarıyla çalışır. Bu kopya herhangi bir sunucuya da olduğu gibi yüklenebilir.
+`dist-offline/` klasörü çıkar; içindeki `index.html` çift tıklanınca tüm site çalışır. Bu kopya herhangi bir sunucuya da olduğu gibi yüklenebilir.
 
 ## Yönetim paneli
 
@@ -55,8 +56,8 @@ Sitenin her yazısı, görseli ve bölümü **https://ardaadiker.github.io/Kontr
 |---|---|
 | Genel bakış | Kısayollar, sayılar, kapaksız ya da taslak çalışmalar, son kayıtlar |
 | Çalışmalar | Arama, yıl/tür/durum süzgeci; yeni çalışma; metin, görsel, galeri, video, kapak, tarih, dönem, dil; taslak / yayında / arşiv |
-| Dönemler | Her yıla tanıtım yazısı ve farklı kapak |
-| Ana sayfa | Bütün yazılar, sloganlar, görseller; her bölümü gizle / göster; öne çıkan videoları elle seç |
+| Yıllar | Her yıla kısa not (çalışmalar sayfasında yılın altında görünür) |
+| Ana sayfa | Üstü çizilen sözler, giriş yazısı, görsel, yıllar ve tanım bölümü |
 | Nedir sayfası | Türkçe ve İngilizce metin, katkıda bulunanlar, hoca bölümü |
 | Sayfalar ve alt bilgi | Sayfa başlıkları, menü adları, alt bilgi, 404 sayfası, arama motoru bilgileri |
 | Ayarlar | GitHub bağlantısı |

@@ -1,448 +1,248 @@
 ---
 import Base from '../../layouts/Base.astro';
-import WorkCard from '../../components/WorkCard.astro';
-import { works, years, url, typeLabel, searchKey, site, md, fill } from '../../lib/data';
-const pg = site.pages.works;
+import Years from '../../components/Years.astro';
+import { works, years, url, typeLabel, site, md, fill, type WorkType } from '../../lib/data';
 
-const typeCounts = {
-  video: works.filter((w) => w.types.includes('video')).length,
-  gorsel: works.filter((w) => w.types.includes('gorsel')).length,
-  yazi: works.filter((w) => w.types.includes('yazi')).length,
-};
+const pg = site.pages.works;
+const kinds = (Object.keys(typeLabel) as WorkType[]).filter((t) => works.some((w) => w.types.includes(t)));
 ---
 
 <Base title={pg.title} description={fill(pg.description)}>
-  <section class="page-head">
-    <div class="wrap page-head__row page-head__row--stack">
-      <h1 class="t-giant" style={`--chars:${Math.max(6, [...pg.title].length)}`} data-split="now">{pg.title}</h1>
-      <p class="page-head__lead" data-reveal="up" set:html={md(pg.lead).replace(`<strong>${works.length}</strong>`, `<strong data-result-count>${works.length}</strong>`)} />
-    </div>
-  </section>
+  <div class="axis">
+    <header class="phead main">
+      <h1>{pg.title}</h1>
+      <p set:html={md(pg.lead)} />
+    </header>
+  </div>
 
-  <section class="archive" data-archive>
-    <div class="wrap">
-      <div class="filters" data-reveal="up">
-        <div class="filters__row">
-          <span class="filters__label">dönem</span>
-          <div class="chips" role="group" aria-label="döneme göre süz">
-            <button type="button" class="chip" data-filter-year="" aria-pressed="true">hepsi</button>
-            {
-              years.map((y) => (
-                <button type="button" class="chip" data-filter-year={y.year} aria-pressed="false">
-                  {y.year}
-                  <sup>{y.count}</sup>
-                </button>
-              ))
-            }
-          </div>
-        </div>
-        <div class="filters__row">
-          <span class="filters__label">tür</span>
-          <div class="chips" role="group" aria-label="türe göre süz">
-            <button type="button" class="chip" data-filter-type="" aria-pressed="true">hepsi</button>
-            {
-              (Object.keys(typeCounts) as (keyof typeof typeCounts)[]).map((t) => (
-                <button type="button" class="chip" data-filter-type={t} aria-pressed="false">
-                  {typeLabel[t]}
-                  <sup>{typeCounts[t]}</sup>
-                </button>
-              ))
-            }
-          </div>
-          <div class="filters__tools">
-            <label class="search">
-              <span class="sr-only">çalışmalarda ara</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
-              <input type="search" id="archive-search" placeholder={pg.search} autocomplete="off" />
-            </label>
-            <div class="view-toggle" role="group" aria-label="görünüm">
-              <button type="button" data-view="grid" aria-pressed="true" aria-label="ızgara görünümü">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="6.5" height="6.5"></rect><rect x="13.5" y="4" width="6.5" height="6.5"></rect><rect x="4" y="13.5" width="6.5" height="6.5"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5"></rect></svg>
-              </button>
-              <button type="button" data-view="list" aria-pressed="false" aria-label="liste görünümü">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid archive__grid" data-items data-view-mode="grid">
+  <div class="axis arch" data-archive data-index={url('/calismalar/ara.json')}>
+    <div class="side">
+      <label class="search">
+        <span class="sr-only">çalışmalarda ara</span>
+        <input type="search" placeholder={pg.search} autocomplete="off" spellcheck="false" enterkeyhint="search" />
+      </label>
+      <div class="types" role="group" aria-label="türe göre süz">
+        <button type="button" data-type="" aria-pressed="true">hepsi</button>
         {
-          works.map((w, i) => (
-            <div
-              class="archive__item"
-              data-year={w.year}
-              data-types={w.types.join(' ')}
-              data-search={searchKey(`${w.title} ${w.excerpt} ${w.year}`)}
-              data-cover={w.cover ? url(w.cover.thumb) : ''}
-            >
-              <WorkCard work={w} eager={i < 6} reveal={false} />
-              <a class="row" href={url(`/calismalar/${w.slug}/`)} tabindex="-1" aria-hidden="true">
-                <span class="row__year">{w.year}</span>
-                <span class="row__title">{w.title}</span>
-                <span class="row__types">{w.types.map((t) => typeLabel[t]).join(', ')}</span>
-                <span class="row__arrow">→</span>
-              </a>
-            </div>
+          kinds.map((t) => (
+            <button type="button" data-type={t} aria-pressed="false">
+              {typeLabel[t]}
+            </button>
           ))
         }
       </div>
-      <p class="archive__empty" hidden data-empty>
-        Bu süzgeçle eşleşen çalışma yok. <button type="button" class="ulink" data-reset>Süzgeçleri temizle</button>
-      </p>
+      <Years years={years.map((y) => y.year)} />
     </div>
-    <div class="hover-img" aria-hidden="true"><img alt="" /></div>
-  </section>
+
+    <div class="arch__main main">
+      <div class="lists">
+        <p class="arch__count soft" role="status" data-count></p>
+        {
+          years.map((y) => (
+            <section class="year" id={String(y.year)} aria-labelledby={`y-${y.year}`}>
+              <h2 class="year__num" id={`y-${y.year}`}>
+                {y.year}
+              </h2>
+              {y.text && <p class="year__note" set:html={md(y.text)} />}
+              <ul class="rows">
+                {works
+                  .filter((w) => w.year === y.year)
+                  .map((w) => (
+                    <li data-slug={w.slug} data-types={w.types.join(' ')}>
+                      <a
+                        class="row"
+                        href={url(`/calismalar/${w.slug}/`)}
+                        data-img={w.cover ? url(w.cover.thumb) : undefined}
+                        data-ratio={w.cover ? `${w.cover.w}/${w.cover.h}` : undefined}
+                        data-text={w.excerpt.length > 150 ? `${w.excerpt.slice(0, 150).replace(/\s+\S*$/, '')}…` : w.excerpt || undefined}
+                      >
+                        <span>
+                          <span class="row__title low" lang={w.lang}>
+                            {w.title}
+                          </span>
+                          <span class="row__hit" data-hit hidden />
+                        </span>
+                        <span class="row__kind">{typeLabel[w.types[0]]}</span>
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+
+      <aside class="peek" aria-hidden="true" data-peek>
+        <img alt="" hidden />
+        <p class="soft" hidden></p>
+      </aside>
+    </div>
+  </div>
 </Base>
 
-<style is:global>
-  .archive {
-    padding: 0 var(--gutter) clamp(96px, 12vw, 180px);
-  }
-  .filters {
+<style>
+  .arch__main {
     display: grid;
-    gap: 14px;
-    padding-block: 20px 28px;
-    margin-bottom: clamp(32px, 4vw, 56px);
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr);
   }
-  .filters__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 18px;
+  .arch__count:empty {
+    display: none;
   }
-  .filters__label {
-    width: 72px;
-    font-size: 12px;
-    font-weight: 450;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--mute);
+  .arch__count {
+    margin-bottom: 40px;
   }
-  .filters__tools {
-    margin-left: auto;
-    display: flex;
-    gap: 10px;
-    align-items: center;
+  .peek {
+    display: none;
   }
-  .search {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    height: 44px;
-    padding: 0 16px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    width: min(340px, 100%);
-    transition: border-color 0.3s;
-  }
-  .search:focus-within {
-    border-color: var(--ink);
-  }
-  .search svg {
-    width: 18px;
-    flex: none;
-  }
-  .search input {
-    border: 0;
-    outline: 0;
-    background: transparent;
-    font: inherit;
-    font-size: 16px;
-    width: 100%;
-    color: inherit;
-  }
-  .view-toggle {
-    display: flex;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 3px;
-  }
-  .view-toggle button {
-    width: 38px;
-    height: 36px;
-    border-radius: 999px;
-    display: grid;
-    place-items: center;
-    transition: background 0.3s, color 0.3s;
-  }
-  .view-toggle button svg {
-    width: 18px;
-  }
-  .view-toggle button[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  @media (max-width: 760px) {
-    .filters__label {
-      width: 100%;
+  /* üzerine gelinen çalışmanın kapağı: ekranda hep tek görsel */
+  @media (min-width: 1100px) {
+    .arch__main {
+      grid-template-columns: minmax(0, 1fr) minmax(0, clamp(240px, 23vw, 370px));
+      column-gap: clamp(48px, 7vw, 130px);
     }
-    .filters__tools {
-      margin-left: 0;
-      width: 100%;
+    .peek {
+      display: grid;
+      gap: 16px;
+      position: sticky;
+      top: calc(var(--header-h) + 14px);
+      align-self: start;
+      font-size: var(--t-small);
+      line-height: 1.5;
+      opacity: 0;
+      transition: opacity 0.4s;
     }
-    .search {
-      flex: 1;
+    .peek:global(.is-on) {
+      opacity: 1;
+    }
+    .peek img {
       width: auto;
-    }
-    .filters .chips {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin-inline: calc(var(--gutter) * -1);
-      padding-inline: var(--gutter);
-      -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
-      mask-image: linear-gradient(to right, #000 82%, transparent);
-    }
-    .filters .chip {
-      flex: none;
-    }
-  }
-
-  .archive__item .row {
-    display: none;
-  }
-  [data-view-mode='list'] {
-    display: block;
-    border-top: 1px solid var(--line);
-  }
-  [data-view-mode='list'] .archive__item .card {
-    display: none;
-  }
-  [data-view-mode='list'] .archive__item .row {
-    display: grid;
-  }
-  .row {
-    grid-template-columns: 80px minmax(0, 1fr) minmax(0, 220px) 40px;
-    gap: 16px;
-    align-items: baseline;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-    transition: padding 0.5s var(--ease), color 0.4s;
-  }
-  .row::before {
-    content: '';
-    position: absolute;
-    inset: 0 calc(var(--gutter) * -1);
-    background: var(--ink);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.5s var(--ease);
-    z-index: -1;
-  }
-  .row:hover {
-    color: #fff;
-    padding-left: 16px;
-  }
-  .row:hover::before {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  .archive__item {
-    position: relative;
-    isolation: isolate;
-  }
-  .row__year {
-    font-size: 16px;
-    color: var(--mute);
-  }
-  .row__title {
-    font-size: clamp(22px, 2.4vw, 38px);
-    font-weight: 200;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
-  }
-  .row__types {
-    font-size: 15px;
-    color: var(--mute);
-  }
-  .row__arrow {
-    font-size: 22px;
-    text-align: right;
-    transition: transform 0.5s var(--ease);
-  }
-  .row:hover .row__arrow {
-    transform: translateX(-8px) rotate(-45deg);
-    color: var(--red);
-  }
-  @media (max-width: 760px) {
-    .row {
-      grid-template-columns: 52px minmax(0, 1fr) 24px;
-    }
-    .row__types {
-      display: none;
-    }
-  }
-  .archive__empty {
-    padding: 64px 0;
-    font-size: 22px;
-    font-weight: 200;
-  }
-  .hover-img {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 300px;
-    aspect-ratio: 4 / 3;
-    pointer-events: none;
-    z-index: 40;
-    overflow: hidden;
-    border-radius: 2px;
-    opacity: 0;
-    display: none;
-  }
-  .hover-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .hover-img {
-      display: block;
+      max-height: 56vh;
+      background: var(--line);
     }
   }
 </style>
 
 <script>
-  import { gsap, Flip, ScrollTrigger, reduced, ready } from '../../scripts/core';
+  import { fold } from '../../lib/fold';
+  import { initYears } from '../../scripts/years';
 
   const root = document.querySelector<HTMLElement>('[data-archive]')!;
-  const list = root.querySelector<HTMLElement>('[data-items]')!;
-  const items = [...list.querySelectorAll<HTMLElement>('.archive__item')];
-  const yearBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-filter-year]')];
-  const typeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-filter-type]')];
-  const viewBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-view]')];
-  const input = root.querySelector<HTMLInputElement>('#archive-search')!;
-  const empty = root.querySelector<HTMLElement>('[data-empty]')!;
-  const countEl = document.querySelector<HTMLElement>('[data-result-count]');
+  const input = root.querySelector<HTMLInputElement>('input')!;
+  const count = root.querySelector<HTMLElement>('[data-count]')!;
+  const typeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-type]')];
+  const secs = [...root.querySelectorAll<HTMLElement>('.year')];
+  const items = [...root.querySelectorAll<HTMLElement>('[data-slug]')].map((el) => {
+    const title = el.querySelector('.row__title')!.textContent!.trim();
+    return { el, row: el.querySelector<HTMLElement>('.row')!, hit: el.querySelector<HTMLElement>('[data-hit]')!, slug: el.dataset.slug!, types: el.dataset.types!.split(' '), title: fold(title), year: el.closest('section')!.id, text: '', folded: '' };
+  });
+  const rail = initYears();
 
-  const norm = (s: string) =>
-    s
-      .replace(/İ/g, 'i')
-      .replace(/I/g, 'ı')
-      .toLowerCase()
-      .replace(/[çğıöşü]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' })[c] as string)
-      .replace(/[^a-z0-9 ]+/g, ' ')
-      .trim();
+  // çalışmaların tam metni yalnızca aramaya başlanınca iner
+  let loading: Promise<void> | null = null;
+  const loadText = () =>
+    (loading ??= fetch(root.dataset.index!)
+      .then((r) => r.json())
+      .then((d: Record<string, string>) => {
+        for (const it of items) {
+          it.text = d[it.slug] || '';
+          it.folded = fold(it.text);
+        }
+      })
+      .catch(() => {}));
 
-  // tarayıcı depolama/geçmiş erişimine izin vermezse (gizli sekme, dosyadan açma) sessizce geç
-  const store = {
-    get: () => {
-      try {
-        return localStorage.getItem('kontra-view');
-      } catch {
-        return null;
-      }
-    },
-    set: (v: string) => {
-      try {
-        localStorage.setItem('kontra-view', v);
-      } catch {}
-    },
-  };
   const params = new URLSearchParams(location.search);
-  const state = { year: params.get('yil') || '', type: params.get('tur') || '', q: params.get('q') || '', view: store.get() || 'grid' };
-  input.value = state.q;
+  let type = params.get('tur') || '';
+  input.value = params.get('ara') || '';
 
-  const press = (btns: HTMLButtonElement[], attr: string, val: string) => btns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset[attr] || '') === val)));
+  const snippet = (it: (typeof items)[number], word: string) => {
+    const at = it.folded.indexOf(word);
+    if (at < 0) return false;
+    const from = Math.max(0, at - 34);
+    const to = Math.min(it.text.length, at + word.length + 46);
+    const mark = document.createElement('mark');
+    mark.textContent = it.text.slice(at, at + word.length);
+    it.hit.replaceChildren((from ? '…' : '') + it.text.slice(from, at).replace(/^\S*\s/, ''), mark, it.text.slice(at + word.length, to).replace(/\s\S*$/, '') + '…');
+    return true;
+  };
 
-  function apply(animate = true) {
-    press(yearBtns, 'filterYear', state.year);
-    press(typeBtns, 'filterType', state.type);
-    press(viewBtns, 'view', state.view);
-    const q = norm(state.q);
-    const flipState = animate && !reduced ? Flip.getState(items.filter((i) => !i.hidden)) : null;
+  function apply() {
+    const words = fold(input.value).split(' ').filter(Boolean);
     let n = 0;
-    items.forEach((el) => {
-      const ok =
-        (!state.year || el.dataset.year === state.year) && (!state.type || el.dataset.types!.split(' ').includes(state.type)) && (!q || el.dataset.search!.includes(q));
-      el.hidden = !ok;
+    for (const it of items) {
+      const head = `${it.title} ${it.year}`;
+      const ok = (!type || it.types.includes(type)) && words.every((w) => head.includes(w) || it.folded.includes(w));
+      it.el.hidden = !ok;
       if (ok) n++;
-    });
-    list.dataset.viewMode = state.view;
-    empty.hidden = n > 0;
-    if (countEl) countEl.textContent = String(n);
-    if (flipState) {
-      Flip.from(flipState, {
-        duration: 0.7,
-        ease: 'expo.inOut',
-        absolute: true,
-        stagger: 0.012,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.94, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, stagger: 0.02, ease: 'expo.out' }),
-        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.94, duration: 0.4, ease: 'power2.in' }),
-        onComplete: () => ScrollTrigger.refresh(),
-      });
-    } else ScrollTrigger.refresh();
+      // başlıkta geçmiyorsa neden bulunduğunu göster
+      const inText = ok && words.find((w) => !head.includes(w));
+      it.hit.hidden = !(inText && snippet(it, inText));
+    }
+    secs.forEach((s) => (s.hidden = !s.querySelector('[data-slug]:not([hidden])')));
+    typeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === type)));
+    count.textContent = !words.length ? '' : n ? `${n} çalışma bulundu` : `“${input.value.trim()}” için bir şey bulunamadı`;
+    rail.refresh();
     const p = new URLSearchParams();
-    if (state.year) p.set('yil', state.year);
-    if (state.type) p.set('tur', state.type);
-    if (state.q) p.set('q', state.q);
+    if (type) p.set('tur', type);
+    if (input.value.trim()) p.set('ara', input.value.trim());
     try {
-      history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+      history.replaceState(null, '', (p.size ? `?${p}` : location.pathname) + (p.size ? '' : location.hash));
     } catch {}
   }
 
-  yearBtns.forEach((b) => b.addEventListener('click', () => ((state.year = b.dataset.filterYear || ''), apply())));
-  typeBtns.forEach((b) => b.addEventListener('click', () => ((state.type = b.dataset.filterType || ''), apply())));
-  viewBtns.forEach((b) =>
+  /** Süzünce liste kısalır: okur listenin başında kalsın, boşlukta değil. */
+  const toTop = () => {
+    const y = root.getBoundingClientRect().top + scrollY - 88;
+    if (scrollY > y) scrollTo({ top: y, behavior: 'instant' });
+  };
+  input.addEventListener('focus', loadText, { once: true });
+  input.addEventListener('input', () => {
+    apply();
+    toTop();
+    loadText().then(apply);
+  });
+  typeBtns.forEach((b) =>
     b.addEventListener('click', () => {
-      state.view = b.dataset.view!;
-      store.set(state.view);
-      apply(false);
-      if (!reduced) gsap.from(items.filter((i) => !i.hidden).slice(0, 14), { opacity: 0, y: 24, stagger: 0.03, duration: 0.8 });
+      type = b.dataset.type!;
+      apply();
+      toTop();
     }),
   );
-  let t: number | undefined;
-  input.addEventListener('input', () => {
-    clearTimeout(t);
-    t = window.setTimeout(() => ((state.q = input.value), apply()), 160);
-  });
-  root.querySelector('[data-reset]')!.addEventListener('click', () => {
-    state.year = state.type = state.q = '';
-    input.value = '';
-    apply();
-  });
+  if (type || input.value) apply();
+  if (input.value) loadText().then(apply);
 
-  apply(false);
-
-  // ilk görünüm: kartlar sırayla gelir
-  ready.then(() => {
-    if (reduced) return;
-    ScrollTrigger.batch(items, {
-      start: 'top 94%',
-      once: true,
-      onEnter: (els) => gsap.from(els, { opacity: 0, y: 50, stagger: 0.06, duration: 1.1, ease: 'expo.out', clearProps: 'opacity,transform' }),
+  // tek görsellik önizleme
+  const peek = root.querySelector<HTMLElement>('[data-peek]')!;
+  const pImg = peek.querySelector('img')!;
+  const pText = peek.querySelector('p')!;
+  let shown: HTMLElement | null = null;
+  const show = (row: HTMLElement) => {
+    if (row === shown || getComputedStyle(peek).display === 'none') return;
+    shown = row;
+    const { img, ratio, text } = row.dataset;
+    pImg.hidden = !img;
+    if (img) {
+      pImg.src = img;
+      pImg.style.aspectRatio = ratio || '';
+    }
+    pText.hidden = !text;
+    pText.textContent = text || '';
+    peek.classList.add('is-on');
+    peek.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+  };
+  let wait = 0;
+  for (const it of items) {
+    it.row.addEventListener('pointerenter', () => {
+      clearTimeout(wait);
+      wait = window.setTimeout(() => show(it.row), 70);
     });
-  });
-
-  // liste görünümünde imleci izleyen kapak
-  const hover = root.querySelector<HTMLElement>('.hover-img')!;
-  const hoverImg = hover.querySelector('img')!;
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
-    const xTo = gsap.quickTo(hover, 'x', { duration: 0.6, ease: 'power3' });
-    const yTo = gsap.quickTo(hover, 'y', { duration: 0.6, ease: 'power3' });
-    const rTo = gsap.quickTo(hover, 'rotation', { duration: 0.8, ease: 'power3' });
-    let lastX = 0;
-    list.addEventListener('pointermove', (e) => {
-      if (list.dataset.viewMode !== 'list') return;
-      xTo(e.clientX + 24);
-      yTo(e.clientY - 110);
-      rTo(Math.max(-8, Math.min(8, (e.clientX - lastX) * 0.6)));
-      lastX = e.clientX;
-    });
-    items.forEach((el) => {
-      const row = el.querySelector('.row')!;
-      row.addEventListener('pointerenter', () => {
-        const src = el.dataset.cover;
-        if (!src) return gsap.to(hover, { opacity: 0, scale: 0.9, duration: 0.3 });
-        if (hoverImg.getAttribute('src') !== src) hoverImg.src = src;
-        gsap.to(hover, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3' });
-      });
-      row.addEventListener('pointerleave', () => gsap.to(hover, { opacity: 0, scale: 0.9, duration: 0.3 }));
-    });
+    it.row.addEventListener('focus', () => show(it.row));
   }
+  const clear = () => {
+    clearTimeout(wait);
+    shown = null;
+    peek.classList.remove('is-on');
+  };
+  const lists = root.querySelector<HTMLElement>('.lists')!;
+  lists.addEventListener('pointerleave', clear);
+  lists.addEventListener('focusout', (e) => !lists.contains(e.relatedTarget as Node) && clear());
 </script>

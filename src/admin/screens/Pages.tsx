@@ -9,10 +9,9 @@ import { setQuery, useRoute } from '../lib/router';
 
 const TOKEN_HINT = '{calisma}, {donem}, {ilk}, {son} gibi ifadeler sitede güncel sayıyla değişir.';
 
-type PageKey = 'works' | 'years' | 'video' | 'gallery';
+type PageKey = 'works' | 'video' | 'gallery';
 const PAGE_LABELS: Record<PageKey, { label: string; path: string }> = {
   works: { label: 'Çalışmalar sayfası', path: '/calismalar/' },
-  years: { label: 'Dönemler sayfası', path: '/donemler/' },
   video: { label: 'Video sayfası', path: '/video/' },
   gallery: { label: 'Galeri sayfası', path: '/galeri/' },
 };
@@ -61,19 +60,12 @@ export default function Pages() {
         </TabsContent>
 
         <TabsContent value="menu" className="flex flex-col gap-6">
-          <Section title="Menüdeki adlar" description="Sağ üstteki menü düğmesine basınca açılan bağlantılar.">
+          <Section title="Menüdeki adlar" description="Her sayfanın üstünde duran dört bağlantı.">
             <div className="grid gap-4 sm:grid-cols-2">
-              <TextField label="Ana sayfa" value={site.menu.home} onChange={(v) => up((s) => void (s.menu.home = v))} />
               <TextField label="Nedir" value={site.menu.about} onChange={(v) => up((s) => void (s.menu.about = v))} />
               <TextField label="Çalışmalar" value={site.menu.works} onChange={(v) => up((s) => void (s.menu.works = v))} />
-              <TextField label="Dönemler" value={site.menu.years} onChange={(v) => up((s) => void (s.menu.years = v))} />
               <TextField label="Video" value={site.menu.video} onChange={(v) => up((s) => void (s.menu.video = v))} />
               <TextField label="Galeri" value={site.menu.gallery} onChange={(v) => up((s) => void (s.menu.gallery = v))} />
-            </div>
-            <TextField label="Menünün altındaki küçük yazı" value={site.menu.footnote} onChange={(v) => up((s) => void (s.menu.footnote = v))} />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <TextField label="Hoca bağlantısının yazısı" value={site.menu.teacherLabel} onChange={(v) => up((s) => void (s.menu.teacherLabel = v))} />
-              <TextField label="Hoca bağlantısının adresi" value={site.menu.teacherUrl} onChange={(v) => up((s) => void (s.menu.teacherUrl = v))} placeholder="https://" />
             </div>
           </Section>
         </TabsContent>
@@ -81,9 +73,7 @@ export default function Pages() {
         <TabsContent value="alt" className="flex flex-col gap-6">
           <Section title="Alt bilgi" description="Her sayfanın en altında görünen bölüm.">
             <RichText label="Büyük cümle" value={site.footer.statement} onChange={(v) => up((s) => void (s.footer.statement = v))} hint="Üstü çizili sözcük kırmızı çizgiyle çizilir." />
-            <TextField label="Tanıtım başlığı" value={site.footer.aboutTitle} onChange={(v) => up((s) => void (s.footer.aboutTitle = v))} />
-            <ListField label="Tanıtım paragrafları" items={site.footer.about} onChange={(v) => up((s) => void (s.footer.about = v))} make={() => ''} addLabel="Paragraf ekle" render={(t, set) => <RichText value={t} onChange={set} />} />
-            <TextField label="Bağlantılar başlığı" value={site.footer.linksTitle} onChange={(v) => up((s) => void (s.footer.linksTitle = v))} />
+            <TextField label="Küçük yazı" value={site.footer.note} onChange={(v) => up((s) => void (s.footer.note = v))} hint="Bağlantıların solunda durur." />
             <ListField
               label="Bağlantılar"
               items={site.footer.links}
@@ -97,7 +87,6 @@ export default function Pages() {
                 </div>
               )}
             />
-            <ImageField label="Taş görseli" hint="Alt bilginin solundaki görsel; hocanın sitesine bağlanır." value={site.footer.image} onChange={(img) => up((s) => void (s.footer.image = img as SiteContent['footer']['image']))} nameHint="alt-bilgi" />
           </Section>
         </TabsContent>
 

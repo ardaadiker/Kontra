@@ -106,7 +106,7 @@ export default function Overview() {
           }}
         />
         <Action icon={<PenLine />} title="Bir çalışmayı düzenle" text="Metni, görselleri ya da videoyu değiştirin." href="#/calismalar" />
-        <Action icon={<House />} title="Ana sayfa metinleri" text="Sloganlar, giriş yazısı, bölümleri gizle ya da göster." href="#/ana-sayfa" />
+        <Action icon={<House />} title="Ana sayfa metinleri" text="Üstü çizilen sözler, giriş yazısı, görsel ve kısa tanım." href="#/ana-sayfa" />
         <Action icon={<BookOpen />} title="Nedir sayfası" text="Kontra'yı anlatan yazı, katkıda bulunanlar, hoca bilgisi." href="#/nedir" />
       </div>
 
@@ -114,7 +114,7 @@ export default function Overview() {
         <Kpi icon={<FileText />} label="Yayındaki çalışma" value={d.counts.calisma} href="#/calismalar?durum=yayinda" />
         <Kpi icon={<Clapperboard />} label="Video" value={d.counts.video} href="#/calismalar?tur=video" />
         <Kpi icon={<ImageIcon />} label="Görsel" value={d.counts.gorsel} href="#/calismalar?tur=gorsel" />
-        <Kpi icon={<CalendarRange />} label="Dönem" value={d.counts.donem} href="#/donemler" />
+        <Kpi icon={<CalendarRange />} label="Yıl" value={d.counts.donem} href="#/donemler" />
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">

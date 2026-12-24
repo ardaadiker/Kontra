@@ -52,7 +52,7 @@ export type Work = {
   status: WorkStatus;
 };
 
-export type YearNote = { text?: string; cover?: Img | null };
+export type YearNote = { text?: string };
 export type Year = { year: number; count: number; videos: number; images: number; cover: Img | null; titles: string[]; text: string };
 
 // ---------------------------------------------------------------- yardımcılar
@@ -245,7 +245,7 @@ export function deriveYears(works: Work[], notes: Record<string, YearNote> = {})
         count: ws.length,
         videos: ws.reduce((n, w) => n + w.videos.length, 0),
         images: ws.reduce((n, w) => n + w.images.length, 0),
-        cover: note.cover?.src ? note.cover : ws.find((w) => w.cover)?.cover || null,
+        cover: ws.find((w) => w.cover)?.cover || null,
         titles: ws.slice(0, 6).map((w) => w.title),
         text: note.text || '',
       };

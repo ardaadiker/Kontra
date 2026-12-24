@@ -1,41 +1,21 @@
 ---
-import { url, years, site } from '../lib/data';
+import { url, site } from '../lib/data';
 const m = site.menu;
 const path = Astro.url.pathname;
 const links = [
   { href: '/nedir/', label: m.about },
   { href: '/calismalar/', label: m.works },
-  { href: '/donemler/', label: m.years },
   { href: '/video/', label: m.video },
   { href: '/galeri/', label: m.gallery },
 ];
-const current = (href: string) => path.startsWith(url(href));
 ---
 
 <a class="skip" href="#main">içeriğe geç</a>
-<div class="progress" aria-hidden="true"></div>
 <header class="site-header">
-  <a href={url('/')} class="logo" aria-label="kontra ana sayfa" data-magnetic="0.2">
-    <span class="logo__k" aria-hidden="true">k</span>kontra
-  </a>
-  <nav class="nav" aria-label="ana menü">
-    {links.map((l) => <a href={url(l.href)} aria-current={current(l.href) ? 'page' : undefined}>{l.label}</a>)}
-  </nav>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="overlay-menu">
-    <span class="menu-btn__label">menü</span><span class="menu-btn__lines" aria-hidden="true"></span>
-  </button>
+  <div class="axis">
+    <a href={url('/')} class="logo" aria-label="kontra, ana sayfa"><span aria-hidden="true">k</span>kontra</a>
+    <nav class="nav" aria-label="ana menü">
+      {links.map((l) => <a href={url(l.href)} aria-current={path.startsWith(url(l.href)) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+  </div>
 </header>
-
-<div class="overlay-menu" id="overlay-menu">
-  <nav aria-label="mobil menü">
-    <a href={url('/')}><span>{m.home}</span></a>
-    {links.map((l) => <a href={url(l.href)}><span>{l.label}</span></a>)}
-  </nav>
-  <div class="overlay-menu__years">
-    {years.map((y) => <a href={url(`/donemler/${y.year}/`)}>{y.year}</a>)}
-  </div>
-  <div class="overlay-menu__foot">
-    <span>{m.footnote}</span>
-    {m.teacherUrl && <a href={m.teacherUrl} target="_blank" rel="noopener">{m.teacherLabel}</a>}
-  </div>
-</div>

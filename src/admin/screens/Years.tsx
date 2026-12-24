@@ -5,7 +5,7 @@ import { useStore } from '../lib/store';
 import { useDerived } from '../lib/derive';
 import { Badge, Button, Card, Dialog, EmptyState, PageHeader } from '../ui';
 import { RichText } from '../ui/RichText';
-import { ImageField, Thumb } from '../ui/Media';
+import { Thumb } from '../ui/Media';
 import type { YearNote } from '../../lib/content';
 
 export default function Years() {
@@ -16,10 +16,10 @@ export default function Years() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Dönemler" description="Her yılın sayfası, o yıl yapılan çalışmalardan otomatik oluşur. Buradan bir yıla kısa bir tanıtım yazısı ve farklı bir kapak görseli verebilirsiniz." />
+      <PageHeader title="Yıllar" description="Yıllar, çalışmalardan otomatik oluşur. Buradan bir yıla kısa bir not yazabilirsiniz; not, çalışmalar sayfasında o yılın başlığının altında görünür." />
       {d.years.length === 0 ? (
         <Card>
-          <EmptyState icon={<CalendarRange />} title="Henüz yayında çalışma yok" description="Çalışma eklenince dönemler burada görünür." />
+          <EmptyState icon={<CalendarRange />} title="Henüz yayında çalışma yok" description="Çalışma eklenince yıllar burada görünür." />
         </Card>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -39,8 +39,7 @@ export default function Years() {
                         {y.videos > 0 && <span className="text-text-secondary"> · {y.videos} video</span>}
                       </div>
                       <div className="mt-1 flex flex-wrap gap-1.5">
-                        {n?.text ? <Badge tone="info">Tanıtım yazısı var</Badge> : <Badge>Yazı yok</Badge>}
-                        {n?.cover && <Badge tone="info">Özel kapak</Badge>}
+                        {n?.text ? <Badge tone="info">Not var</Badge> : <Badge>Not yok</Badge>}
                       </div>
                     </div>
                     <span className="flex size-10 items-center justify-center rounded-full border border-border text-text-secondary">
@@ -53,23 +52,22 @@ export default function Years() {
           })}
         </div>
       )}
-      {year && <YearDialog year={year.year} autoCover={d.years.find((y) => y.year === year.year)} note={notes[String(year.year)] || {}} titles={year.titles} onClose={() => setEdit(null)} />}
+      {year && <YearDialog year={year.year} note={notes[String(year.year)] || {}} titles={year.titles} onClose={() => setEdit(null)} />}
     </div>
   );
 }
 
-function YearDialog({ year, note, titles, onClose }: { year: number; note: YearNote; titles: string[]; autoCover: unknown; onClose: () => void }) {
+function YearDialog({ year, note, titles, onClose }: { year: number; note: YearNote; titles: string[]; onClose: () => void }) {
   const [text, setText] = React.useState(note.text || '');
-  const [cover, setCover] = React.useState(note.cover || null);
   const done = () => {
-    store.setYearNote(year, { text, cover });
+    store.setYearNote(year, { text });
     onClose();
   };
   return (
     <Dialog
       open
       onOpenChange={(o) => !o && onClose()}
-      title={`${year} dönemi`}
+      title={String(year)}
       description={`Bu yılın çalışmaları: ${titles.slice(0, 4).join(', ')}${titles.length > 4 ? '…' : ''}`}
       footer={
         <>
@@ -81,8 +79,7 @@ function YearDialog({ year, note, titles, onClose }: { year: number; note: YearN
       }
     >
       <div className="flex flex-col gap-5">
-        <RichText label="Tanıtım yazısı" hint="Dönem sayfasının başında görünür. Boş bırakabilirsiniz." value={text} onChange={setText} placeholder="Bu dönemde öğrenciler…" />
-        <ImageField label="Kapak görseli" hint="Boş bırakırsanız o yılın ilk çalışmasının kapağı kullanılır." value={cover} onChange={setCover} nameHint={`kontra-${year}`} />
+        <RichText label="Yıl notu" hint="Çalışmalar sayfasında yılın altında görünür. Boş bırakabilirsiniz." value={text} onChange={setText} placeholder="Bu dönemde öğrenciler…" />
       </div>
     </Dialog>
   );

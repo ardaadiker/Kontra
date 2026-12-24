@@ -1,204 +1,197 @@
 ---
 import Base from '../layouts/Base.astro';
+import Years from '../components/Years.astro';
 import { allVideos, years, url, duration, site, md, fill } from '../lib/data';
 const pg = site.pages.video;
-const yearsWithVideo = years.filter((y) => y.videos > 0);
+const withVideo = years.filter((y) => y.videos > 0);
+const first = allVideos.find((v) => v.thumb) || allVideos[0];
 ---
 
 <Base title={pg.title} description={fill(pg.description)}>
-  <div class="night vpage" data-dark>
-    <section class="page-head">
-      <div class="wrap page-head__row">
-        <h1 class="t-giant" data-split="now">{pg.title}</h1>
-        <p class="page-head__lead" data-reveal="up" set:html={md(pg.lead).replace(`<strong>${allVideos.length}</strong>`, `<strong data-vcount>${allVideos.length}</strong>`)} />
-      </div>
-    </section>
-
-    <section class="vlist">
-      <div class="wrap">
-        <div class="chips vfilter" role="group" aria-label="döneme göre süz" data-reveal="up">
-          <button type="button" class="chip" data-vyear="" aria-pressed="true">hepsi</button>
-          {
-            yearsWithVideo.map((y) => (
-              <button type="button" class="chip" data-vyear={y.year} aria-pressed="false">
-                {y.year}
-                <sup>{y.videos}</sup>
-              </button>
-            ))
-          }
-        </div>
-
-        <div class="vgrid" data-lb-group>
-          {
-            allVideos.map((v) => (
-              <button
-                type="button"
-                class="vcard"
-                data-year={v.work.year}
-                data-lb="video"
-                data-provider={v.provider}
-                data-id={v.id}
-                data-ratio={v.ratio}
-                data-caption={v.label}
-                data-href={url(`/calismalar/${v.work.slug}/`)}
-                data-work={v.work.title}
-                data-cursor="izle"
-              >
-                <span class="vcard__media media bw">
-                  {v.thumb ? (
-                    <img src={url(v.thumb.thumb)} width="640" height={Math.round((640 / v.thumb.w) * v.thumb.h)} alt="" loading="lazy" style={`background:${v.thumb.color}`} />
-                  ) : (
-                    <span class="vcard__noimg">{v.label}</span>
-                  )}
-                  {v.duration > 0 && <span class="vcard__dur">{duration(v.duration)}</span>}
-                  <span class="card__play" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </span>
-                </span>
-                <span class="vcard__meta">
-                  <span class="vcard__title">{v.label}</span>
-                  <span class="vcard__sub">
-                    {v.work.year}
-                    {v.label !== v.work.title ? `, ${v.work.title}` : ''}
-                  </span>
-                </span>
-              </button>
-            ))
-          }
-        </div>
-      </div>
-    </section>
+  <div class="axis">
+    <header class="phead main">
+      <h1>{pg.title}</h1>
+      <p set:html={md(pg.lead)} />
+    </header>
   </div>
+
+  {
+    first && (
+      <div class="axis vid" data-video>
+        <div class="side">
+          <Years years={withVideo.map((y) => y.year)} />
+        </div>
+        <div class="main vid__main">
+          <div class="stage" data-stage>
+            <div class="stage__box" data-box>
+              <button type="button" class="k-video__play" aria-label="oynat" data-play>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+              <img alt="" data-still />
+            </div>
+            <p class="stage__cap">
+              <span class="low" data-title />
+              <a class="link soft" data-link>
+                çalışmaya git
+              </a>
+            </p>
+          </div>
+          <div class="lists">
+            {withVideo.map((y) => (
+              <section class="year" id={String(y.year)} aria-labelledby={`y-${y.year}`}>
+                <h2 class="year__num" id={`y-${y.year}`}>
+                  {y.year}
+                </h2>
+                <ul class="rows">
+                  {allVideos
+                    .filter((v) => v.work.year === y.year)
+                    .map((v) => (
+                      <li>
+                        <button
+                          type="button"
+                          class="row"
+                          data-provider={v.provider}
+                          data-id={v.id}
+                          data-still={v.thumb ? url(v.thumb.src) : undefined}
+                          data-href={url(`/calismalar/${v.work.slug}/`)}
+                          aria-current={v === first ? 'true' : undefined}
+                        >
+                          <span class="row__title low" lang={v.work.lang}>
+                            {v.label}
+                          </span>
+                          {v.duration > 0 && <span class="row__kind">{duration(v.duration)}</span>}
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
 </Base>
 
-<style is:global>
-  .vpage {
-    padding-bottom: clamp(96px, 12vw, 180px);
-  }
-  .vpage .page-head__lead {
-    color: #bdbdbd;
-  }
-  .vlist {
-    padding: 0 var(--gutter);
-  }
-  .vfilter {
-    padding-block: 20px 28px;
-    border-top: 1px solid #fff;
-    margin-bottom: clamp(32px, 4vw, 56px);
-  }
-  .vpage .chip {
-    border-color: var(--night-line);
-  }
-  .vpage .chip:hover {
-    border-color: #fff;
-  }
-  .vgrid {
+<style>
+  .vid__main {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-    gap: clamp(32px, 3vw, 48px) clamp(16px, 1.8vw, 28px);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    column-gap: clamp(40px, 5vw, 96px);
   }
-  .vcard {
-    display: grid;
-    gap: 12px;
-    text-align: left;
-    align-content: start;
+  .lists {
+    grid-column: 1;
+    grid-row: 1;
   }
-  .vcard[hidden] {
-    display: none;
+  .row[aria-current] {
+    font-weight: 500;
   }
-  .vcard__media {
-    aspect-ratio: 16 / 10;
-    border-radius: 2px;
-    background: var(--night-2);
+  .stage {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--header-h) + 14px);
+    align-self: start;
   }
-  .vcard__media img {
+  .stage__box {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    overflow: hidden;
+  }
+  .stage__box img,
+  .stage__box :global(iframe) {
     position: absolute;
     inset: 0;
-    opacity: 0.85;
-    transition: transform 1.2s var(--ease-out), opacity 0.5s;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
   }
-  .vcard:hover .vcard__media img {
-    transform: scale(1.06);
-    opacity: 1;
+  .stage__box .k-video__play {
+    z-index: 1;
   }
-  .vcard:hover .card__play {
-    transform: scale(1.12);
-    background: var(--red);
-    color: #fff;
-  }
-  .vcard__noimg {
+  .stage__box .k-video__play::before {
+    content: '';
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    text-align: center;
-    font-size: 26px;
-    font-weight: 100;
-    line-height: 1.05;
-    color: #bbb;
+    inset: -100vh -100vw;
   }
-  .vcard__dur {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    font-size: 14px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    font-variant-numeric: tabular-nums;
+  .stage__cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    margin-top: 16px;
   }
-  .vcard__meta {
-    display: grid;
-    gap: 2px;
+  .stage__cap a {
+    flex: none;
+    font-size: var(--t-small);
   }
-  .vcard__title {
-    font-size: 19px;
-    font-weight: 300;
-    line-height: 1.25;
+  @media (max-width: 1080px) {
+    .vid__main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stage {
+      grid-column: 1;
+      grid-row: 1;
+      top: var(--header-h);
+      z-index: 11;
+      background: var(--paper);
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+    }
+    .lists {
+      grid-row: 2;
+    }
   }
-  .vcard__sub {
-    font-size: 15px;
-    color: #8f8f8f;
+  @media (max-width: 820px) {
+    /* telefonda ekranda kalan şey video; yıllar listenin başında */
+    .vid :global(.years) {
+      position: static;
+      margin-bottom: 24px;
+    }
+    .vid .year {
+      scroll-margin-top: calc(56vw + 90px);
+    }
   }
 </style>
 
 <script>
-  import { gsap, Flip, ScrollTrigger, reduced, ready } from '../scripts/core';
-  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-vyear]')];
-  const cards = [...document.querySelectorAll<HTMLElement>('.vcard')];
-  const count = document.querySelector('[data-vcount]');
-  btns.forEach((b) =>
-    b.addEventListener('click', () => {
-      const y = b.dataset.vyear || '';
-      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      const st = reduced ? null : Flip.getState(cards.filter((c) => !c.hidden));
-      let n = 0;
-      cards.forEach((c) => {
-        c.hidden = !!y && c.dataset.year !== y;
-        if (!c.hidden) n++;
-      });
-      if (count) count.textContent = String(n);
-      if (st)
-        Flip.from(st, {
-          duration: 0.7,
-          ease: 'expo.inOut',
-          absolute: true,
-          onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.02 }),
-          onLeave: (els) => gsap.to(els, { opacity: 0, duration: 0.3 }),
-          onComplete: () => ScrollTrigger.refresh(),
-        });
-    }),
-  );
-  ready.then(() => {
-    if (reduced) return;
-    ScrollTrigger.batch(cards, {
-      start: 'top 94%',
-      once: true,
-      onEnter: (els) => gsap.from(els, { opacity: 0, y: 50, stagger: 0.06, duration: 1.1, clearProps: 'opacity,transform' }),
-    });
-  });
+  import { initYears } from '../scripts/years';
+  import { player } from '../scripts/main';
+
+  const root = document.querySelector<HTMLElement>('[data-video]');
+  if (root) {
+    initYears();
+    const box = root.querySelector<HTMLElement>('[data-box]')!;
+    const still = root.querySelector<HTMLImageElement>('[data-still]')!;
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const title = root.querySelector<HTMLElement>('[data-title]')!;
+    const link = root.querySelector<HTMLAnchorElement>('[data-link]')!;
+    const rows = [...root.querySelectorAll<HTMLButtonElement>('button.row')];
+    let row = rows.find((r) => r.hasAttribute('aria-current')) || rows[0];
+
+    const select = (r: HTMLButtonElement) => {
+      row.removeAttribute('aria-current');
+      row = r;
+      r.setAttribute('aria-current', 'true');
+      const t = r.querySelector('.row__title')!;
+      title.textContent = t.textContent!.trim();
+      title.lang = (t as HTMLElement).lang;
+      link.href = r.dataset.href!;
+    };
+    const play = () => box.replaceChildren(player(row.dataset.provider!, row.dataset.id!, title.textContent!));
+    select(row);
+    if (row.dataset.still) still.src = row.dataset.still;
+    else still.remove();
+    playBtn.addEventListener('click', play);
+    rows.forEach((r) =>
+      r.addEventListener('click', () => {
+        select(r);
+        play();
+      }),
+    );
+  }
 </script>

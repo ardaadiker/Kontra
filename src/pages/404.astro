@@ -5,42 +5,18 @@ const nf = site.pages.notFound;
 ---
 
 <Base title="sayfa bulunamadı">
-  <section class="nf">
-    <p class="nf__code" aria-hidden="true">404</p>
-    <h1 class="nf__title" set:html={md(nf.title).replace('class="strike is-pending"', 'class="strike is-pending" data-delay="0.6"')} />
-    <p class="nf__text" set:html={md(nf.text)} />
-    <div class="nf__cta">
-      <a class="btn btn--solid" href={url('/')} data-magnetic="0.25">{site.menu.home}</a>
-      <a class="btn" href={url('/calismalar/')} data-magnetic="0.25">{site.menu.works}</a>
-    </div>
-  </section>
+  <div class="axis">
+    <header class="phead main">
+      <h1 set:html={md(nf.title)} />
+      <p set:html={md(nf.text)} />
+      <a class="link" href={url('/calismalar/')}>{site.menu.works}</a>
+    </header>
+  </div>
 </Base>
 
-<style is:global>
-  .nf {
-    min-height: 100svh;
-    display: grid;
-    align-content: center;
-    gap: 24px;
-    padding: calc(var(--header-h) + 40px) var(--gutter) 80px;
-  }
-  .nf__code {
-    font-size: clamp(120px, 30vw, 460px);
-    font-weight: 100;
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    margin: 0 0 0 -0.05em;
-  }
-  .nf__title {
-    font-size: clamp(32px, 4.4vw, 72px);
-    font-weight: 200;
-  }
-  .nf__text {
-    color: var(--ink-2);
-  }
-  .nf__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+<style>
+  a {
+    display: inline-block;
+    margin-top: 28px;
   }
 </style>

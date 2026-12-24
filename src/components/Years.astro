@@ -1,0 +1,11 @@
+---
+// Yıllar sütunu: çalışmalar, video ve galeri sayfalarında aynı yerde, aynı şekilde durur.
+interface Props {
+  years: number[];
+}
+const { years } = Astro.props;
+---
+
+<nav class="years" aria-label="yıllar" data-years>
+  {years.map((y) => <a href={`#${y}`}>{y}</a>)}
+</nav>
