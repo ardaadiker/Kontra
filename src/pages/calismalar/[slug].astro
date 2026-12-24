@@ -113,11 +113,14 @@ const metaDesc = w.excerpt || `${w.title}: Kontra ${w.year} dönemi çalışmas�
     border-top: 1px solid var(--ink);
   }
   .work__meta dt {
-    font-size: 14px;
+    font-size: 12px;
+    font-weight: 450;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--mute);
   }
   .work__meta dd {
-    margin: 2px 0 0;
+    margin: 6px 0 0;
     font-size: 18px;
   }
   .work__cover {
@@ -157,7 +160,7 @@ const metaDesc = w.excerpt || `${w.title}: Kontra ${w.year} dönemi çalışmas�
     z-index: -1;
   }
   .work-nav__link:hover {
-    color: #fff;
+    color: var(--paper);
   }
   .work-nav__link:hover::before {
     transform: none;
@@ -168,8 +171,16 @@ const metaDesc = w.excerpt || `${w.title}: Kontra ${w.year} dönemi çalışmas�
   }
   .work-nav__label,
   .work-nav__year {
-    font-size: 15px;
+    font-size: 13px;
+    font-weight: 450;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--mute);
+    transition: color 0.5s var(--ease);
+  }
+  .work-nav__link:hover .work-nav__label,
+  .work-nav__link:hover .work-nav__year {
+    color: #a8a39b;
   }
   .work-nav__title {
     font-size: clamp(24px, 3vw, 48px);

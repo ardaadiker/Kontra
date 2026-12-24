@@ -101,6 +101,11 @@ ${thumb ? `<img src="${url(thumb.src)}" width="${thumb.w}" height="${thumb.h}" a
 </button></div>`;
   });
   if (BASE) html = html.replace(/(src|href|data-thumb)="\/(?!\/)/g, `$1="${BASE}/`);
+  // ilk paragraf kısaysa giriş paragrafı gibi daha büyük dizilir
+  html = html.replace(/<p>([\s\S]*?)<\/p>/, (m, inner: string) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    return text.length > 40 && text.length < 420 && !/^https?:|:\s*https?:/i.test(text) ? `<p class="lead">${inner}</p>` : m;
+  });
   return html;
 }
 

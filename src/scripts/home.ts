@@ -58,10 +58,10 @@ function startSlogans() {
   splits.forEach(({ el, ad, answer, strike }) => {
     const t = gsap.timeline();
     t.set(el, { visibility: 'visible' })
-      .set(strike, { '--s': 0, color: '#0b0b0b' })
+      .set(strike, { '--s': 0, color: '#141312' })
       .fromTo(ad.words, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.06, duration: 0.8, ease: 'expo.out' })
       .to(strike, { '--s': 1, duration: 0.7, ease: 'expo.inOut' }, '+=0.9')
-      .to(strike, { color: '#a3a3a3', duration: 0.5, ease: 'power2.out' }, '-=0.2')
+      .to(strike, { color: '#a29d95', duration: 0.5, ease: 'power2.out' }, '-=0.2')
       .to(answer.words, { yPercent: 0, stagger: 0.07, duration: 0.9, ease: 'expo.out' }, '-=0.25')
       .to({}, { duration: 2.3 })
       .to([ad.words, answer.words], { yPercent: -170, opacity: 0, stagger: 0.02, duration: 0.55, ease: 'expo.in' })

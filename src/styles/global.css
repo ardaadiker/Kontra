@@ -6,14 +6,16 @@
    LAYOUT  laptop: type left, photograph right; phone: type, photograph, actions stacked */
 
 :root {
-  --paper: #ffffff;
-  --ink: #0b0b0b;
-  --ink-2: #3a3a3a;
-  --mute: #8a8a8a;
-  --line: #e4e4e4;
-  --night: #0b0b0b;
-  --night-2: #161616;
-  --night-line: #2a2a2a;
+  /* sıcak kâğıt, mürekkep siyahı: saf beyaz/siyah yerine baskı hissi */
+  --paper: #f3f1ec;
+  --paper-2: #e8e5de;
+  --ink: #141312;
+  --ink-2: #3b3834;
+  --mute: #6f6a62;
+  --line: #d9d5cc;
+  --night: #0f0e0d;
+  --night-2: #1a1917;
+  --night-line: #2c2a27;
   --red: #e4002b;
   --gutter: max(5vw, 18px);
   --wide: 1440px;
@@ -34,6 +36,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  background: var(--paper);
+  scrollbar-width: thin;
+  scrollbar-color: #b8b3a9 transparent;
 }
 html.lenis,
 html.lenis body {
@@ -51,7 +56,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: 'Josefin Sans Variable', 'Josefin Sans', 'Futura', 'Century Gothic', system-ui, sans-serif;
-  font-weight: 300;
+  /* Josefin 300 ekranda fazla ince kalıyordu: okuma metni bir tık daha dolgun */
+  font-weight: 340;
   font-size: clamp(17px, 0.35vw + 15.6px, 20px);
   line-height: 1.6;
   overflow-x: clip;
@@ -143,10 +149,10 @@ p {
 }
 .night {
   background: var(--night);
-  color: #f1f1f1;
+  color: #f1efea;
   --line: var(--night-line);
-  --mute: #8f8f8f;
-  --ink-2: #c9c9c9;
+  --mute: #959089;
+  --ink-2: #cdc9c2;
 }
 
 /* ------------------------------------------------------------------ type scale */
@@ -180,6 +186,53 @@ p {
 }
 .mute {
   color: var(--mute);
+}
+/* künye yazısı: tarih, tür, sayı gibi bilgiler için aralıklı büyük harf */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+/* bölüm numarası: 01 ———— 05 */
+.sec-index {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+  margin: 0 0 clamp(28px, 3.4vw, 52px);
+}
+.sec-index::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  order: 1;
+}
+.sec-index b {
+  font-weight: 450;
+  color: var(--ink);
+}
+.night .sec-index b {
+  color: #f1efea;
+}
+.sec-index > span:last-child {
+  order: 2;
+}
+.sec-index--bare {
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+}
+.sec-index--bare::after {
+  display: none;
 }
 
 /* ------------------------------------------------------------------ strike (the kontra mark) */
@@ -304,7 +357,7 @@ p {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(243, 241, 236, 0.94);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
@@ -312,7 +365,7 @@ p {
   transition: opacity 0.5s var(--ease), background 0.5s var(--ease);
 }
 .site-header.on-dark::before {
-  background: rgba(11, 11, 11, 0.9);
+  background: rgba(15, 14, 13, 0.9);
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 .site-header.is-scrolled::before {
@@ -352,13 +405,13 @@ p {
   font-weight: 300;
   padding: 4px clamp(18px, 1.8vw, 26px);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(243, 241, 236, 0.74);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
   transition: background 0.5s var(--ease);
 }
 .on-dark .nav {
-  background: rgba(20, 20, 20, 0.6);
+  background: rgba(26, 25, 23, 0.62);
 }
 .nav a {
   position: relative;
@@ -389,14 +442,14 @@ p {
   height: 44px;
   padding: 0 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(243, 241, 236, 0.74);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   transition: background 0.5s var(--ease);
 }
 .on-dark .menu-btn,
 .menu-open .menu-btn {
-  background: rgba(20, 20, 20, 0.6);
+  background: rgba(26, 25, 23, 0.62);
 }
 .menu-open .site-header {
   color: #fff;
@@ -675,32 +728,65 @@ html.no-loader .loader {
 .card:hover .card__media img {
   transform: scale(1.07);
 }
+/* kapaksız çalışma: boş kutu yerine dizgi afişi */
 .card__type {
   display: grid;
-  place-items: center;
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
-  padding: 22px;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  padding: clamp(16px, 1.6vw, 24px);
+  background: var(--paper-2);
+  color: var(--ink);
   transition: background 0.6s var(--ease), color 0.6s var(--ease);
 }
-.card__type span {
-  font-size: clamp(26px, 2.4vw, 38px);
+.card__type-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: 0.16em;
+  color: var(--mute);
+  transition: color 0.6s var(--ease);
+}
+.card__type-k {
+  display: inline-block;
+  transform: scaleX(-1);
+  font-size: 28px;
   font-weight: 100;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-align: center;
+  letter-spacing: 0;
+  line-height: 0.6;
+  transition: transform 0.7s var(--ease), color 0.6s var(--ease);
+}
+.card__type-title {
+  align-self: end;
+  font-size: clamp(26px, 2.3vw, 38px);
+  font-weight: 200;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  padding-bottom: 0.06em;
 }
 .card:hover .card__type {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
+}
+.card:hover .card__type-top {
+  color: #a8a39b;
+}
+.card:hover .card__type-k {
+  transform: scaleX(1);
+  color: var(--red);
 }
 .night .card__type {
   background: var(--night-2);
+  color: #f1efea;
+}
+.night .card:hover .card__type {
+  background: #f1efea;
+  color: var(--ink);
 }
 .card__play {
   position: absolute;
@@ -734,8 +820,6 @@ html.no-loader .loader {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  font-size: 15px;
-  color: var(--mute);
 }
 .card__title {
   font-size: clamp(21px, 1.6vw, 26px);
@@ -825,8 +909,11 @@ html.no-loader .loader {
 .crumbs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 16px;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--mute);
   margin-bottom: clamp(20px, 3vw, 40px);
 }
@@ -850,6 +937,13 @@ html.no-loader .loader {
 }
 .prose p + p {
   margin-top: 1.05em;
+}
+.prose > .lead {
+  font-size: 1.24em;
+  font-weight: 300;
+  line-height: 1.42;
+  letter-spacing: -0.008em;
+  margin-bottom: 0.6em;
 }
 .prose h2,
 .prose h3,
@@ -1169,10 +1263,34 @@ html.no-loader .loader {
 /* ------------------------------------------------------------------ footer */
 .site-footer {
   background: var(--night);
-  color: #f1f1f1;
-  padding: clamp(72px, 10vw, 150px) var(--gutter) 28px;
+  color: #f1efea;
+  padding: clamp(72px, 10vw, 150px) var(--gutter) 0;
   position: relative;
   overflow: hidden;
+}
+/* kapanış: sayfanın altından taşan dev, silik imza */
+.footer-mark {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: clamp(40px, 6vw, 96px) calc(var(--gutter) * -1) 0;
+  font-size: 23.5vw;
+  font-weight: 100;
+  line-height: 0.72;
+  letter-spacing: -0.05em;
+  color: #22201e;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  /* alt kısmı kesilsin: harflerin üst üçte ikisi görünür */
+  height: 0.6em;
+  overflow: hidden;
+}
+.footer-mark__k {
+  display: inline-block;
+  transform: scaleX(-1);
+  color: #191816;
+  margin-right: 0.01em;
 }
 .footer-statement {
   font-size: clamp(42px, 8.6vw, 150px);
@@ -1191,11 +1309,13 @@ html.no-loader .loader {
   font-size: 16px;
 }
 .footer-grid h3 {
-  font-size: 15px;
-  font-weight: 300;
-  color: #8f8f8f;
-  margin-bottom: 14px;
-  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: #8f8a82;
+  margin-bottom: 16px;
 }
 .footer-grid ul {
   list-style: none;
@@ -1205,7 +1325,7 @@ html.no-loader .loader {
   gap: 8px;
 }
 .footer-about p {
-  color: #bdbdbd;
+  color: #bfbab2;
   max-width: 34ch;
 }
 .footer-bottom {
@@ -1214,8 +1334,11 @@ html.no-loader .loader {
   justify-content: space-between;
   gap: 12px 24px;
   margin-top: 56px;
-  font-size: 15px;
-  color: #8a8a8a;
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8f8a82;
 }
 .footer-stone {
   position: absolute;

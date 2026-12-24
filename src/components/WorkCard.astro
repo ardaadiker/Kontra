@@ -31,7 +31,11 @@ const isVideo = w.types.includes('video');
         />
       ) : (
         <div class="card__type">
-          <span>{w.title}</span>
+          <span class="card__type-top">
+            <span>{w.year}</span>
+            <span class="card__type-k" aria-hidden="true">k</span>
+          </span>
+          <span class="card__type-title">{w.title}</span>
         </div>
       )
     }
@@ -46,7 +50,7 @@ const isVideo = w.types.includes('video');
     }
   </div>
   <div class="card__body">
-    <div class="card__meta">
+    <div class="card__meta eyebrow">
       {showYear && <span>{w.year}</span>}
       <span>{w.types.map((t) => typeLabel[t]).join(', ')}</span>
       {w.lang === 'en' && <span>english</span>}
